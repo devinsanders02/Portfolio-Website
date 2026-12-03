@@ -315,10 +315,6 @@
       e.preventDefault();
       if (await copy(addr)) say('Email copied'); else location.href = a.href;
     });
-    if (a.classList.contains('contact__mail')) {
-      const hint = document.createElement('p'); hint.className = 'label contact__hint'; hint.textContent = 'Click to copy';
-      a.closest('p, div').after(hint);
-    }
   });
   if (new URLSearchParams(location.search).has('clean')) doc.classList.add('hide-interim');
 })();
