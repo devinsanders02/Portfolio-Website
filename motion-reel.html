@@ -43,6 +43,11 @@
     .mr-break { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) clamp(14px, 2vw, 32px); }
     .mr-break-head { max-width: 62ch; margin-bottom: clamp(28px, 4vw, 56px); border-top: 1px solid var(--rule); padding-top: 18px; }
     .mr-break-h { font-family: var(--f-cond); font-weight: 700; text-transform: uppercase; font-size: clamp(40px, 5vw, 84px); line-height: .92; margin: 10px 0 0; }
+    .mr-final { margin: clamp(70px, 9vw, 130px) 0 0; }
+    .mr-final__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-bottom: 20px; }
+    .mr-final__head .label { flex-basis: 100%; }
+    .mr-final__head p { margin: 0; color: var(--ink-soft); }
+    .mr-final video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; }
     .mr-break-head p { margin: 12px 0 0; color: var(--ink-soft); }
     .mr-break h3 { font-family: var(--f-cond); text-transform: uppercase; font-size: clamp(22px, 2vw, 32px); margin: 4px 0 4px; }
     .mr-break .label { display: block; margin-top: 16px; color: var(--accent); }
@@ -121,6 +126,10 @@
           <li class="reveal"><div class="slot on-dark" data-asset="mo-break-3" data-zoom></div><span class="label">03</span><h3>The type</h3><p>The letters, built from the same lines as the bikes.</p></li>
           <li class="reveal" style="--d: 100ms"><div class="slot on-dark" data-asset="mo-break-4" data-zoom></div><span class="label">04</span><h3>The logo lands</h3><p>Where everything settles: the logo, in cool blue.</p></li>
         </ol>
+        <figure class="mr-final reveal" id="final-bumper">
+          <div class="mr-final__head"><span class="label label--accent">The finished piece</span><h3 class="mr-break-h" style="font-size: clamp(30px, 3.4vw, 56px);">The final bumper</h3><p>All 10 seconds, with sound.</p></div>
+          <video src="MotionReel/TRON-Bumper.mp4" poster="MotionReel/TRON-Bumper-poster.webp" controls playsinline preload="none" aria-label="The finished Tron-style AMC+ bumper, 10 seconds"></video>
+        </figure>
       </div>
     </section>
 
