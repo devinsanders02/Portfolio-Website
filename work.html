@@ -32,7 +32,8 @@
     .index li[hidden] { display: none; }
     .index .i-tag { color: var(--accent); }
     .w-group { margin-top: clamp(64px, 8vw, 120px); }
-    .w-group[hidden] { display: none; }
+    .w-group[hidden], .index[hidden] { display: none; }
+    .w-group.is-first { margin-top: 0; }
   </style>
 </head>
 <body>
@@ -110,6 +111,10 @@
       const f = b.dataset.f;
       document.querySelectorAll('.index li').forEach(li => { li.hidden = f !== 'all' && !li.dataset.tags.split(' ').includes(f); });
       document.querySelectorAll('.w-group').forEach(g => { g.hidden = !g.querySelector('li:not([hidden])'); });
+      const main = document.querySelector('.wrap > .index');
+      const empty = !main.querySelector('li:not([hidden])');
+      main.hidden = empty;
+      document.querySelectorAll('.w-group').forEach(g => g.classList.toggle('is-first', empty));
     }));
   </script>
 </body>

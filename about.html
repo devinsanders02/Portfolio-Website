@@ -23,10 +23,14 @@
   <script src="assets/manifest.js" defer></script>
   <script src="js/site.js" defer></script>
   <style>
-    .a-hero { position: relative; padding: calc(var(--nav-h) + clamp(60px, 10vh, 120px)) 0 clamp(60px, 8vw, 120px); overflow: hidden; }
-    .a-hero .topo { --topo-opacity: .7; }
-    .a-hero__grid { position: relative; }
-    .a-hero__statement { font-size: clamp(24px, 2.4vw, 40px); line-height: 1.2; font-weight: 500; letter-spacing: -.01em; max-width: 26ch; margin: clamp(28px, 4vw, 48px) 0 0; color: var(--accent); }
+    .a-hero { position: relative; padding: calc(var(--nav-h) + clamp(56px, 9vh, 110px)) 0 clamp(56px, 7vw, 100px); border-bottom: 1px solid var(--rule); }
+    .a-hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(32px, 6vw, 110px); align-items: end; }
+    .a-hero__title { margin: 18px 0 0; font-size: clamp(34px, 4.4vw, 72px); line-height: 1.04; font-weight: 500; letter-spacing: -.02em; max-width: 18ch; text-wrap: balance; }
+    .a-card { margin: 0; border-top: 2px solid var(--ink); }
+    .a-card div { display: grid; grid-template-columns: 9ch 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .a-card dt { margin: 0; padding-top: 3px; }
+    .a-card dd { margin: 0; font-weight: 500; }
+    .a-card dd span { color: var(--ink-soft); font-weight: 400; }
     @media (max-width: 900px) { .a-hero__grid { grid-template-columns: 1fr; } }
     .a-story { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 5vw, 90px); }
     .a-story .prose { font-size: clamp(19px, 1.3vw,22px); }
@@ -59,15 +63,18 @@
 
   <main id="main">
     <section class="a-hero" data-tone="light" aria-labelledby="title">
-      <div class="topo" data-src="assets/topo/terrain.svg" aria-hidden="true"></div>
       <div class="wrap a-hero__grid">
         <div>
-          <span class="label">Denver, CO · <span class="coord">39.5826° N 105.6688° W</span></span>
-          <h1 class="display display--xl" id="title" style="margin-top: 14px; line-height: .8;">Devin<br>Sanders</h1>
-          <p class="label" style="margin-top: 18px;">Graphic designer · RIPPL</p>
-          <!-- DRAFT: trimmed from your old About page. Change anything that doesn't sound like you. -->
-          <p class="a-hero__statement">I like starting from a blank page and ending up with a whole system.</p>
+          <span class="label label--accent">About</span>
+          <h1 class="a-hero__title" id="title">I like starting from a blank page and ending up with a whole system.</h1>
         </div>
+        <dl class="a-card">
+          <div><dt class="label">Name</dt><dd>Devin Sanders</dd></div>
+          <div><dt class="label">Role</dt><dd>Ecommerce Visual Designer at RIPPL</dd></div>
+          <div><dt class="label">Based</dt><dd>Denver, Colorado</dd></div>
+          <div><dt class="label">Studied</dt><dd>Graphic Design, BYU–Idaho</dd></div>
+          <div><dt class="label">Into</dt><dd>Information design</dd></div>
+        </dl>
       </div>
     </section>
 

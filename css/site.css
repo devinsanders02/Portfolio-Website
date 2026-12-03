@@ -549,3 +549,8 @@ body[class*="p-"] :is(.nav, .footer, .p-hero, .kb-hero, .next, .picker, .contact
 
 /* One title size for every project hero; long names may wrap to two lines. */
 .display.p-title { font-size: clamp(52px, 8vw, 144px); line-height: .88; white-space: normal; text-wrap: balance; }
+
+/* Copy-email toast */
+.toast { position: fixed; left: 50%; bottom: 28px; z-index: 200; transform: translate(-50%, 12px); padding: 11px 18px; border-radius: 999px; background: var(--night, #121A23); color: #fff; font: 600 13px/1 'Barlow', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+.contact__hint { margin: 14px 0 0; color: var(--ink-soft); }

@@ -294,5 +294,31 @@
 
   /* ----------------------------------------------------------------- misc */
   $$('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
+
+  /* ------------------------------------------------- copy email on click */
+  const toast = document.createElement('div');
+  toast.className = 'toast'; toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toast);
+  let toastT;
+  const say = msg => { toast.textContent = msg; toast.classList.add('is-on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('is-on'), 1800); };
+  const copy = async text => {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+      const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} t.remove(); return ok;
+    }
+  };
+  $$('a[href^="mailto:"]').forEach(a => {
+    const addr = a.getAttribute('href').slice(7).split('?')[0];
+    a.title = 'Click to copy ' + addr;
+    a.addEventListener('click', async e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      if (await copy(addr)) say('Email copied'); else location.href = a.href;
+    });
+    if (a.classList.contains('contact__mail')) {
+      const hint = document.createElement('p'); hint.className = 'label contact__hint'; hint.textContent = 'Click to copy';
+      a.closest('p, div').after(hint);
+    }
+  });
   if (new URLSearchParams(location.search).has('clean')) doc.classList.add('hide-interim');
 })();
