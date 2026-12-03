@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AboutFace — Editorial Typography — Devin Sanders</title>
-  <meta name="description" content="AboutFace: five journal covers, each one unlocking one more typographic variable. Editorial typography by Devin Sanders.">
+  <meta name="description" content="AboutFace: five journal covers, each designed under its own limit on type weights and sizes. Editorial typography by Devin Sanders.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Devin Sanders">
   <meta property="og:title" content="AboutFace — Editorial Typography — Devin Sanders">
-  <meta property="og:description" content="AboutFace: five journal covers, each one unlocking one more typographic variable. Editorial typography by Devin Sanders.">
+  <meta property="og:description" content="AboutFace: five journal covers, each designed under its own limit on type weights and sizes. Editorial typography by Devin Sanders.">
   <meta property="og:url" content="https://bysanders.com/about-face">
   <meta property="og:image" content="https://bysanders.com/AboutFace/AF-Hero2.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -63,19 +63,19 @@
     .af-row img { width: 100%; box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .4); }
     @media (max-width: 760px) { .af-row { grid-template-columns: repeat(5, 46vw); overflow-x: auto; scroll-snap-type: x mandatory; } .af-row > * { scroll-snap-align: start; } }
     .af-lead { font-size: clamp(19px, 1.5vw, 24px); line-height: 1.4; margin: 0; }
-    .af-unlock { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 8px; }
-    .af-unlock li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
-    .af-bar { display: block; width: var(--w); min-width: 52px; background: var(--accent); color: #fff; padding: 8px 10px; transform-origin: 0 50%; }
-    .af-bar b { font-weight: 700; font-size: 14px; letter-spacing: .04em; }
-    .af-unlock li:last-child .af-bar { background: #111; }
-    .af-bar__t { font-size: 14px; color: var(--ink-soft); }
-    .af-unlock__cap { margin: 14px 0 0; font-size: 15px; color: var(--ink-soft); }
-    @media (prefers-reduced-motion: no-preference) {
-      .js .af-unlock .af-bar { transform: scaleX(0); transition: transform 900ms var(--ease); }
-      .js .reveal.is-in .af-unlock .af-bar { transform: none; }
-      .js .af-unlock li:nth-child(2) .af-bar { transition-delay: 100ms; } .js .af-unlock li:nth-child(3) .af-bar { transition-delay: 200ms; }
-      .js .af-unlock li:nth-child(4) .af-bar { transition-delay: 300ms; } .js .af-unlock li:nth-child(5) .af-bar { transition-delay: 400ms; }
-    }
+    .af-rules { width: 100%; border-collapse: collapse; font-family: var(--f-guest); }
+    .af-rules caption { text-align: left; padding-bottom: 12px; color: var(--ink-soft); }
+    .af-rules th, .af-rules td { text-align: left; padding: 12px 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+    .af-rules thead th { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); padding-top: 0; }
+    .af-rules tbody th { width: 3.5em; font-size: 14px; font-weight: 700; color: var(--accent); }
+    .af-rules tbody tr:first-child th, .af-rules tbody tr:first-child td { border-top: 2px solid #111; }
+    .af-g { display: inline-flex; align-items: baseline; gap: 6px; min-width: 76px; margin-right: 10px; }
+    .af-g .g { font-size: 24px; line-height: 1; font-weight: 400; }
+    .af-g .g--b { font-weight: 700; }
+    .af-g .g--l { font-size: 38px; }
+    .af-n { font-size: 15px; color: var(--ink-soft); }
+    .af-rules .is-free td .af-n { color: var(--ink); font-weight: 700; }
+    .af-intro .af-unlock__cap { margin: 14px 0 0; font-family: var(--f-guest); font-size: 15px; line-height: 1.4; max-width: none; color: var(--ink-soft); }
   </style>
 </head>
 <body class="p-af">
@@ -98,7 +98,7 @@
         <div class="p-hero__kicker"><span class="label">10 / Typography</span></div>
         <h1 class="display p-title" id="title">AboutFace</h1>
         <p class="label" style="margin: 18px 0 clamp(28px, 5vh, 52px); color: rgba(255,255,255,.85); font-size: 14px;">Editorial design · Typographic constraint · Five journals</p>
-        <dl class="meta" style="border-color: rgba(255,255,255,.25)"><div><dt class="label">Client</dt><dd>Concept</dd></div><div><dt class="label">Year</dt><dd>2025</dd></div><div><dt class="label">Format</dt><dd>Five-part journal series</dd></div><div><dt class="label">Rule</dt><dd>One new variable per issue</dd></div></dl>
+        <dl class="meta" style="border-color: rgba(255,255,255,.25)"><div><dt class="label">Client</dt><dd>Concept</dd></div><div><dt class="label">Year</dt><dd>2025</dd></div><div><dt class="label">Format</dt><dd>Five-part journal series</dd></div><div><dt class="label">Rule</dt><dd>Set weights and sizes per issue</dd></div></dl>
       </div>
     </section>
 
@@ -106,12 +106,12 @@
       <div class="wrap brief__grid">
         <div>
           <p class="lede brief__lede reveal">A five-part journal series about how much hierarchy, rhythm and tension you can build when the basic typographic variables are locked.</p>
-          <div class="brief__note reveal" style="--d: 120ms"><span class="label label--accent">The rule</span><p>Each issue unlocks one more variable. The first gets one weight and one size. By the fifth, everything is open.</p></div>
-          <div class="brief__stats reveal" style="--d: 180ms"><div><b>5</b><span>journals in the series</span></div><div><b>1</b><span>new variable unlocked per issue</span></div><div><b>2</b><span>weights and 2 sizes, at most, until issue 05</span></div></div>
+          <div class="brief__note reveal" style="--d: 120ms"><span class="label label--accent">The rule</span><p>Each issue had its own limit on type weights and sizes. The first got one weight and one size. The fifth could use any weights and sizes, plus rules and shapes. Everything stayed black and white.</p></div>
+          <div class="brief__stats reveal" style="--d: 180ms"><div><b>5</b><span>journals in the series</span></div><div><b>1</b><span>palette: black and white throughout</span></div><div><b>2</b><span>weights and 2 sizes, at most, until issue 05</span></div></div>
         </div>
         <div class="reveal" style="--d: 200ms">
           <span class="label">What I did</span>
-          <ol class="role-list" style="margin-top: 16px;"><li>Set the rule: one new variable per issue</li><li>Designed all five covers inside it</li><li>Mocked each one up in print</li></ol>
+          <ol class="role-list" style="margin-top: 16px;"><li>Designed all five covers, each inside its own weight and size limit</li><li>Mocked each one up in print</li></ol>
         </div>
       </div>
     </section>
@@ -120,7 +120,12 @@
       <div class="wrap af-intro">
         <h2 class="af-h reveal" style="font-size: clamp(48px, 7vw, 130px);">Less to work<br>with, on purpose.</h2>
         <div class="reveal" style="--d: 120ms">
-          <ol class="af-unlock" aria-label="Each issue unlocks one more variable"><li style="--w: 20%"><span class="af-bar"><b>01</b></span><span class="af-bar__t">1 weight, 1 size</span></li><li style="--w: 40%"><span class="af-bar"><b>02</b></span><span class="af-bar__t">+ a second size</span></li><li style="--w: 60%"><span class="af-bar"><b>03</b></span><span class="af-bar__t">+ a second weight</span></li><li style="--w: 80%"><span class="af-bar"><b>04</b></span><span class="af-bar__t">+ color & position</span></li><li style="--w: 100%"><span class="af-bar"><b>05</b></span><span class="af-bar__t">Full freedom</span></li></ol>
+          <table class="af-rules">
+            <caption class="label">The limits, issue by issue</caption>
+            <thead><tr><th scope="col">Issue</th><th scope="col">Weights</th><th scope="col">Sizes</th></tr></thead>
+            <tbody><tr><th scope="row">01</th><td><span class="af-g"><span class="g">Aa</span></span><span class="af-n">1 weight</span></td><td><span class="af-g"><span class="g">A</span></span><span class="af-n">1 size</span></td></tr><tr><th scope="row">02</th><td><span class="af-g"><span class="g">Aa</span></span><span class="af-n">1 weight</span></td><td><span class="af-g"><span class="g">A</span><span class="g g--l">A</span></span><span class="af-n">2 sizes</span></td></tr><tr><th scope="row">03</th><td><span class="af-g"><span class="g">Aa</span><span class="g g--b">Aa</span></span><span class="af-n">2 weights</span></td><td><span class="af-g"><span class="g">A</span></span><span class="af-n">1 size</span></td></tr><tr><th scope="row">04</th><td><span class="af-g"><span class="g">Aa</span><span class="g g--b">Aa</span></span><span class="af-n">2 weights</span></td><td><span class="af-g"><span class="g">A</span><span class="g g--l">A</span></span><span class="af-n">2 sizes</span></td></tr><tr class="is-free"><th scope="row">05</th><td colspan="2"><span class="af-n">Any weights, any sizes, plus rules and shapes</span></td></tr></tbody>
+          </table>
+          <p class="af-unlock__cap">Black and white in every issue. Position was open throughout.</p>
         </div>
       </div>
     </section>
