@@ -5,8 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Interface concepts — Devin Sanders</title>
   <meta name="description" content="Self-initiated UI and UX concepts by Devin Sanders, with clickable Figma prototypes.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Devin Sanders">
   <meta property="og:title" content="Interface concepts — Devin Sanders">
   <meta property="og:description" content="Self-initiated UI and UX concepts by Devin Sanders, with clickable Figma prototypes.">
+  <meta property="og:url" content="https://bysanders.com/ui-ux">
+  <meta property="og:image" content="https://bysanders.com/UI-UX/UI-Hero.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F4F5F7">
   <link rel="icon" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,8 +75,9 @@
     .ui-case { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 72px); align-items: center; }
     .ui-case:nth-child(even) .ui-case__img { order: 2; }
     .ui-case__img { margin: 0; background: var(--paper-2); padding: clamp(16px, 3vw, 48px); }
-    .ui-case__img { aspect-ratio: 1 / 1; display: grid; place-items: center; }
-    .ui-case__img img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .ui-case__img { position: relative; aspect-ratio: 4 / 3; }
+    .ui-case__img img { position: absolute; inset: clamp(20px, 3.4vw, 56px); width: calc(100% - 2 * clamp(20px, 3.4vw, 56px)); height: calc(100% - 2 * clamp(20px, 3.4vw, 56px)); max-height: none; object-fit: contain; }
+    .ui-case:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
     .ui-case p { color: var(--ink-soft); max-width: 40ch; }
     .ui-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
     .ui-links .btn { height: 44px; padding: 0 18px; font-size: 15px; }
@@ -81,7 +87,7 @@
     .ui-lab__img { aspect-ratio: 4 / 3; background: #1B2530; display: grid; place-items: center; padding: 18px; }
     .ui-lab__img img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .ui-lab h3 { margin: 16px 0 6px; } .ui-lab p { margin: 0 0 10px; color: rgba(233, 237, 242, .7); }
-    @media (max-width: 900px) { .ui-case { grid-template-columns: 1fr; } .ui-case:nth-child(even) .ui-case__img { order: 0; } .ui-labs { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .ui-case, .ui-case:nth-child(even) { grid-template-columns: 1fr; } .ui-case:nth-child(even) .ui-case__img { order: 0; } .ui-labs { grid-template-columns: 1fr; } }
 
     /* Interface concepts: Manrope, a clean UI face */
     .p-ui main > section:not(.p-hero):not(.contact):not(.ui-head):not(.screen) { --f-sans: 'Manrope', sans-serif; --f-cond: 'Manrope', sans-serif; --f-label: 'Manrope', sans-serif; --f-guest: 'Manrope', sans-serif; --f-num: 'Manrope', sans-serif; font-family: 'Manrope', sans-serif; }
@@ -92,7 +98,7 @@
 <body class="p-ui">
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav" data-tone="dark">
-    <a class="nav__brand" href="index.html" aria-label="Devin Sanders, home"><svg class="mark" viewBox="0 0 236 428" aria-hidden="true"><use href="assets/logo/mark.svg#m"/></svg><span class="nav__name">Devin Sanders</span><span class="nav__coord">More work / Interface</span></a>
+    <a class="nav__brand" href="index.html" aria-label="Devin Sanders, home"><svg class="mark" viewBox="0 0 236 428" aria-hidden="true"><use href="assets/logo/mark.svg#m"/></svg><span class="nav__name">Devin Sanders</span><span class="nav__coord">More work / Interface concepts</span></a>
     <nav aria-label="Main"><ul class="nav__links">
       <li><a href="work.html"><span class="idx">01</span><span class="txt">Work</span></a></li>
       <li><a href="about.html"><span class="idx">02</span><span class="txt">About</span></a></li>
