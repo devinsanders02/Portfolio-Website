@@ -23,7 +23,7 @@
     const nav = document.createElement('nav');
     nav.className = 'picker'; nav.setAttribute('aria-label', 'All projects');
     nav.innerHTML = '<div class="wrap"><div class="picker__head"><span class="label label--accent">Or pick any project</span><a class="label u-line" href="work.html">All work</a></div><ul>' +
-      PROJECTS.map(([u, n, img]) => `<li><a href="${u}"${u === here ? ' aria-current="page"' : ''}><img src="${img}" alt="" loading="lazy" decoding="async"><b>${n}</b></a></li>`).join('') + '</ul></div>';
+      PROJECTS.filter(([u]) => u !== here).map(([u, n, img]) => `<li><a href="${u}"><img src="${img}" alt="" loading="lazy" decoding="async"><b>${n}</b></a></li>`).join('') + '</ul></div>';
     nextLink.after(nav);
   }
 

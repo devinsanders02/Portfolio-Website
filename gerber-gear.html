@@ -25,7 +25,7 @@
        Forest floor and kraft board. The page moves like opening the box:
        product first, then how it is built (the dielines), then the store shelf.
        Guest face: Archivo, the face used on the packaging. */
-    body.p-gerber { --night: #1C221D; --paper: #EFE9DE; --kraft: #C6A574; --kraft-2: #B38F5C; --ink: #1F241F; --ink-soft: rgba(31, 36, 31, .66); --rule: rgba(31, 36, 31, .2); --accent: #E0582A; --f-guest: 'Archivo', var(--f-sans); background: var(--paper); color: var(--ink); }
+    body.p-gerber { --night: #1C221D; --paper: #EFE9DE; --kraft: #C6A574; --kraft-2: #B38F5C; --ink: #1F241F; --ink-soft: rgba(31, 36, 31, .66); --rule: rgba(31, 36, 31, .2); --accent: #8A6A3C; --f-guest: 'Archivo', var(--f-sans); --f-body: 'Archivo', var(--f-sans); background: var(--paper); color: var(--ink); }
     .g-h { font-family: var(--f-guest); font-weight: 800; font-stretch: 75%; text-transform: uppercase; line-height: .9; letter-spacing: -.005em; margin: 0; }
     .p-gerber .tone-dark { background: var(--night); }
     .g-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 110px); }
@@ -44,13 +44,11 @@
     @media (max-width: 900px) { .g-unit { grid-template-columns: 1fr; } .g-unit__text { position: relative; top: 0; } }
 
     /* Dielines on kraft: the flat construction drawings */
-    .g-dielines { background: #34373A; color: #F2EEE6; --ink-soft: rgba(242, 238, 230, .72); } /* onyx */
-    .g-dielines .label { color: rgba(242, 238, 230, .7); }
-    .g-dielines__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 24px); }
+    .g-dielines { background: #E2D9C8; color: var(--ink); --ink-soft: rgba(31, 36, 31, .7); --rule: rgba(31, 36, 31, .2); } /* a step darker than the page */
+    .g-dielines__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 56px); align-items: center; }
     .g-dielines__row figure { margin: 0; }
-    /* Printed sheets laid on a dark table: the white reads as paper, not as a box */
-    .g-dielines__row img { aspect-ratio: 3 / 2; object-fit: contain; width: 100%; background: #F6F2EA; padding: clamp(10px, 1.2vw, 18px); box-shadow: 0 30px 50px -24px rgba(0, 0, 0, .7), 0 2px 0 rgba(0, 0, 0, .25); }
-    .g-dielines__row figcaption { color: rgba(242, 238, 230, .78); margin-top: 18px; }
+    .g-dielines__row img { width: 100%; height: auto; filter: drop-shadow(0 14px 18px rgba(31, 36, 31, .18)); }
+    .g-dielines__row figcaption { color: var(--ink-soft); margin-top: 18px; }
     @media (max-width: 900px) { .g-dielines__row { grid-template-columns: 1fr; } }
 
     .g-bleed { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
@@ -66,6 +64,9 @@
     .g-unbox-sec { padding-bottom: clamp(48px, 6vw, 90px); }
     .g-unbox img { width: 100%; object-fit: cover; }
     @media (max-width: 900px) { .g-unbox { grid-template-columns: 1fr; } .g-unbox__main, .g-unbox__main img { height: auto; } }
+    .g-family { margin: 0 auto; max-width: 1080px; }
+    .g-family img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .g-family figcaption { margin-top: 14px; color: var(--ink-soft); }
   </style>
 </head>
 <body class="p-gerber">
@@ -88,12 +89,7 @@
         <div class="p-hero__kicker"><span class="label" style="color: var(--kraft)">03 / Packaging</span><span class="label">School project</span></div>
         <h1 class="display display--xl" id="title">Gerber Gear</h1>
         <p class="label" style="margin: 18px 0 clamp(28px, 5vh, 52px); color: rgba(255,255,255,.82); font-size: 14px;">Structural packaging · Prototyping · Retail display</p>
-        <dl class="meta" style="border-color: rgba(255,255,255,.2)">
-          <div><dt class="label">Brand</dt><dd>Gerber Gear</dd></div>
-          <div><dt class="label">Products</dt><dd>Knife · Hatchet · Paracord</dd></div>
-          <div><dt class="label">Material</dt><dd>Cardboard · heavy paper stock</dd></div>
-          <div><dt class="label">Year</dt><dd>2026</dd></div>
-        </dl>
+        <dl class="meta" style="border-color: rgba(255,255,255,.2)"><div><dt class="label">Client</dt><dd>School project</dd></div><div><dt class="label">Year</dt><dd>2026</dd></div><div><dt class="label">Products</dt><dd>Knife · Hatchet · Paracord</dd></div><div><dt class="label">Material</dt><dd>Cardboard · heavy paper stock</dd></div></dl>
       </div>
     </section>
 
@@ -109,6 +105,15 @@
           <span class="label">What I did</span>
           <ol class="role-list" style="margin-top: 16px;"><li>Designed the structure and graphics for all three packages</li><li>Built every piece as a working prototype from cardboard and heavy paper</li><li>Laser-engraved the layered insert that holds the knife</li><li>Designed a counter display that holds the whole set</li></ol>
         </div>
+      </div>
+    </section>
+
+    <section data-tone="light" aria-label="The family" style="padding-bottom: clamp(20px, 3vw, 40px);">
+      <div class="wrap">
+        <figure class="g-family" data-gallery>
+          <div class="reveal-img"><img src="GerberGear/GG-Packages.webp" alt="All three Gerber packages together on the forest floor" loading="lazy" data-lightbox></div>
+          <figcaption class="cap">The family: knife, hatchet and paracord, side by side.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -138,7 +143,7 @@
       </div>
     </section>
 
-    <section class="section g-dielines" data-tone="dark" aria-labelledby="die-title">
+    <section class="section g-dielines" data-tone="light" aria-labelledby="die-title">
       <div class="wrap">
         <div class="sec-head">
           <h2 class="g-h" id="die-title" style="font-size: clamp(44px, 6vw, 110px); letter-spacing: .02em;">Flat, before<br>it’s a box</h2>
@@ -175,10 +180,6 @@
       </div>
     </section>
 
-    <section class="g-bleed" data-tone="dark" aria-label="The family">
-      <img src="GerberGear/GG-Packages.webp" alt="All three Gerber packages together in the forest" loading="lazy">
-      <div class="g-bleed__body"><span class="label" style="color: var(--kraft)">The family</span></div>
-    </section>
 
     <a class="next" href="rexburg-rapids.html" data-tone="dark">
       <div class="next__media"><img src="RexburgRapids-Hero.webp" alt="" loading="lazy"></div>
@@ -192,7 +193,6 @@
   <footer class="footer">
     <div class="wrap">
       <a class="footer__brand" href="index.html"><svg class="mark" viewBox="0 0 236 428" aria-hidden="true"><use href="assets/logo/mark.svg#m"/></svg><span class="label">© <span data-year>2026</span> Devin Sanders · Denver, Colorado</span></a>
-      <span class="label footer__sign" title="The contour lines on the homepage are this mountain"><span class="coord">39.5826° N 105.6688° W</span> · Mt. Bierstadt, 14,060 ft · My first fourteener</span>
       <ul class="label">
         <li><a class="u-line" href="https://www.linkedin.com/in/devin-sanders-6a43a41b6/" rel="noopener">LinkedIn</a></li>
         <li><a class="u-line" href="Resume.pdf">Resume</a></li>

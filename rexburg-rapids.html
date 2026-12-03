@@ -25,7 +25,7 @@
        Loud and sunny, like the park. Big fields of the brand blue, yellow as the
        spark, and a bento grid of applications that feels like a day pass full of
        stops. Guest faces are the identity's own: Plus Jakarta Sans and Rubik. */
-    body.p-rr { --blue: #0066CC; --sky: #2DD4FF; --sun: #FFC93C; --night: #0A2A55; --paper: #F4F8FC; --ink: #0B2341; --ink-soft: rgba(11, 35, 65, .66); --rule: rgba(11, 35, 65, .16); --accent: #0066CC; --f-guest: 'Plus Jakarta Sans', var(--f-sans); background: var(--paper); color: var(--ink); }
+    body.p-rr { --blue: #0066CC; --sky: #2DD4FF; --sun: #FFC93C; --night: #0A2A55; --paper: #F4F8FC; --ink: #0B2341; --ink-soft: rgba(11, 35, 65, .66); --rule: rgba(11, 35, 65, .16); --accent: #0066CC; --f-body: 'Rubik', var(--f-sans); --f-guest: 'Plus Jakarta Sans', var(--f-sans); background: var(--paper); color: var(--ink); }
     .rr-h { font-family: var(--f-guest); font-weight: 800; letter-spacing: -.03em; line-height: .92; margin: 0; }
     .rr-blue { background: var(--blue); color: #fff; }
     .rr-blue .label { color: rgba(255, 255, 255, .72); }
@@ -82,12 +82,7 @@
         <div class="p-hero__kicker"><span class="label" style="color: var(--sun)">04 / Identity</span></div>
         <h1 class="display display--xl" id="title">Rexburg Rapids</h1>
         <p class="label" style="margin: 18px 0 clamp(28px, 5vh, 52px); color: rgba(255,255,255,.85); font-size: 14px;">Brand identity · Guidelines · Signage · Merch</p>
-        <dl class="meta" style="border-color: rgba(255,255,255,.25)">
-          <div><dt class="label">Brand</dt><dd>Rexburg Rapids waterpark</dd></div>
-          <div><dt class="label">Scope</dt><dd>Logo to wristbands</dd></div>
-          <div><dt class="label">Type</dt><dd>Plus Jakarta Sans · Rubik</dd></div>
-          <div><dt class="label">Year</dt><dd>2026</dd></div>
-        </dl>
+        <dl class="meta" style="border-color: rgba(255,255,255,.25)"><div><dt class="label">Client</dt><dd>Rexburg Rapids</dd></div><div><dt class="label">Year</dt><dd>2026</dd></div><div><dt class="label">Scope</dt><dd>Logo to wristbands</dd></div><div><dt class="label">Type</dt><dd>Plus Jakarta Sans · Rubik</dd></div></dl>
       </div>
     </section>
 
@@ -96,17 +91,20 @@
         <div>
           <p class="lede brief__lede reveal">A rebrand for Rexburg Rapids, the town’s summer waterpark. Loud, blue and yellow, and it had to work on everything from a billboard to a wristband.</p>
           <div class="brief__note reveal" style="--d: 120ms"><span class="label label--accent">The setup</span><p>A class project with a real client. I worked with them directly, and they gave feedback along the way.</p></div>
-          <div class="brief__stats reveal" style="--d: 180ms"><div><b>3</b><span>core colours</span></div><div><b>2</b><span>typefaces</span></div><div><b>12</b><span>pieces around the park</span></div></div>
+          <div class="brief__stats reveal" style="--d: 180ms"><div><b>3</b><span>core colors</span></div><div><b>2</b><span>typefaces</span></div><div><b>12</b><span>pieces around the park</span></div></div>
         </div>
         <div class="reveal" style="--d: 200ms">
           <span class="label">What I did</span>
-          <ol class="role-list" style="margin-top: 16px;"><li>Designed the logo and the R mark</li><li>Built the colour and type system</li><li>Put it all into a guidelines book, the Rapids Rulebook</li><li>Applied it to signs, passes, wristbands, merch, billboards and social</li></ol>
+          <ol class="role-list" style="margin-top: 16px;"><li>Designed the logo and the R mark</li><li>Built the color and type system</li><li>Put it all into a guidelines book, the Rapids Rulebook</li><li>Applied it to signs, passes, wristbands, merch, billboards and social</li></ol>
         </div>
       </div>
     </section>
 
-    <section class="section--tight" data-tone="light" aria-label="Moodboard" style="padding-top: 0;">
-      <div class="wrap"><figure class="reveal-img" style="margin: 0;"><img src="RexburgRapids-Swatch.webp" alt="Moodboard for the Rexburg Rapids identity" loading="lazy" data-lightbox><figcaption class="cap">Moodboard · the feeling I was going for before drawing anything</figcaption></figure></div>
+    <section class="section--tight" data-tone="light" aria-labelledby="glance-title" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom: clamp(20px, 3vw, 36px);"><div><span class="label label--accent">First look</span><h2 class="rr-h" id="glance-title" style="font-size: clamp(34px, 4vw, 68px); margin-top: 10px;">The brand at a glance</h2></div><p>The finished pieces on one board: the logo, colors, type and how it all sits together. A quick feel for the brand before the details below.</p></div>
+        <figure class="reveal-img" style="margin: 0;"><img src="RexburgRapids-Swatch.webp" alt="Overview board of the finished Rexburg Rapids identity: logo, colors, type and applications" loading="lazy" data-lightbox></figure>
+      </div>
     </section>
 
     <section class="rr-mark rr-blue" data-tone="dark" aria-labelledby="mark-title">
@@ -142,7 +140,7 @@
       </div>
     </section>
 
-    <section aria-label="Colour palette" data-tone="dark">
+    <section aria-label="Color palette" data-tone="dark">
       <div class="rr-palette">
         <div class="rr-swatch" style="background: var(--blue); color: #fff;"><div><span class="label" style="color: rgba(255,255,255,.75)">Primary</span><h3>Deep Blue</h3><p style="margin: 8px 0 0; opacity: .8;">Wayfinding and signage base</p></div><dl><dt>HEX</dt><dd>#0066CC</dd><dt>PMS</dt><dd>285 C</dd><dt>RGB</dt><dd>0 · 102 · 204</dd><dt>CMYK</dt><dd>100 · 50 · 0 · 0</dd></dl></div>
         <div class="rr-swatch" style="background: var(--sky); color: var(--ink);"><div><span class="label">Secondary</span><h3>Light Blue</h3><p style="margin: 8px 0 0; opacity: .8;">Highlights and water rails</p></div><dl><dt>HEX</dt><dd>#2DD4FF</dd><dt>PMS</dt><dd>298 C</dd><dt>RGB</dt><dd>45 · 212 · 255</dd><dt>CMYK</dt><dd>60 · 0 · 0 · 0</dd></dl></div>
@@ -173,7 +171,6 @@
   <footer class="footer">
     <div class="wrap">
       <a class="footer__brand" href="index.html"><svg class="mark" viewBox="0 0 236 428" aria-hidden="true"><use href="assets/logo/mark.svg#m"/></svg><span class="label">© <span data-year>2026</span> Devin Sanders · Denver, Colorado</span></a>
-      <span class="label footer__sign" title="The contour lines on the homepage are this mountain"><span class="coord">39.5826° N 105.6688° W</span> · Mt. Bierstadt, 14,060 ft · My first fourteener</span>
       <ul class="label">
         <li><a class="u-line" href="https://www.linkedin.com/in/devin-sanders-6a43a41b6/" rel="noopener">LinkedIn</a></li>
         <li><a class="u-line" href="Resume.pdf">Resume</a></li>

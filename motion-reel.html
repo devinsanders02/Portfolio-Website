@@ -59,7 +59,8 @@
 
     /* Motion: Bungee headings and Share Tech text (its original pair) */
     .p-mr main > section:not(.p-hero):not(.contact):not(.ui-head):not(.screen) { --f-cond: 'Bungee', sans-serif; --f-label: 'Share Tech', sans-serif; --f-guest: 'Bungee', sans-serif; --f-num: 'Share Tech', sans-serif; }
-    .p-mr main > section:not(.p-hero):not(.contact):not(.ui-head):not(.screen) p { font-family: 'Share Tech', sans-serif; font-size: 1.05em; }
+    .p-mr main > section:not(.p-hero):not(.contact):not(.ui-head):not(.screen) p:not(.lede) { font-family: 'Share Tech', sans-serif; font-size: 1.05em; }
+    .p-mr .brief__lede { font-family: 'Share Tech', sans-serif; font-size: clamp(26px, 2.7vw, 46px); line-height: 1.12; }
     .p-mr main > section:not(.p-hero):not(.contact):not(.ui-head):not(.screen) :is(h2, h3) { font-weight: 400; letter-spacing: 0; }
     /* the hero title stays in Barlow Condensed, as it was */
   </style>
@@ -86,7 +87,7 @@
       </div>
       <div class="screen__head">
         <div><span class="label label--accent">06 / Motion</span><h1 class="display display--xl" id="title" style="margin-top: 10px;">Motion Reel</h1></div>
-        <p class="label">After Effects · Illustrator · 2026</p>
+        <dl class="meta" style="border-color: rgba(255,255,255,.2); margin-top: 22px;"><div><dt class="label">Client</dt><dd>School project</dd></div><div><dt class="label">Year</dt><dd>2026</dd></div><div><dt class="label">Tools</dt><dd>After Effects · Illustrator</dd></div><div><dt class="label">Length</dt><dd>0:38 reel · 0:10 bumper</dd></div></dl>
       </div>
     </section>
 
@@ -94,7 +95,8 @@
       <div class="wrap brief__grid">
         <div>
           <p class="lede brief__lede reveal">A reel of logo animation and kinetic type, with every cut timed to the music.</p>
-          <div class="brief__note reveal" style="--d: 120ms"><span class="label label--accent">How it’s made</span><p>After Effects and Illustrator. Most of my time goes into the easing, honestly.</p></div>
+          <div class="brief__note reveal" style="--d: 120ms"><span class="label label--accent">Where it came from</span><p>A 13-week After Effects class. The reel pulls snippets from my projects and from the exercises we did along the way, each one meant to teach a different part of the program. Most of my time went into the easing, honestly.</p></div>
+          <div class="brief__stats reveal" style="--d: 180ms"><div><b>13</b><span>weeks learning After Effects</span></div><div><b>10+</b><span>exercises along the way</span></div><div><b>3</b><span>projects, the Tron bumper was the third</span></div></div>
         </div>
         <div class="reveal" style="--d: 200ms">
           <span class="label">What I did</span>
@@ -145,7 +147,6 @@
   <footer class="footer">
     <div class="wrap">
       <a class="footer__brand" href="index.html"><svg class="mark" viewBox="0 0 236 428" aria-hidden="true"><use href="assets/logo/mark.svg#m"/></svg><span class="label">© <span data-year>2026</span> Devin Sanders · Denver, Colorado</span></a>
-      <span class="label footer__sign" title="The contour lines on the homepage are this mountain"><span class="coord">39.5826° N 105.6688° W</span> · Mt. Bierstadt, 14,060 ft · My first fourteener</span>
       <ul class="label">
         <li><a class="u-line" href="https://www.linkedin.com/in/devin-sanders-6a43a41b6/" rel="noopener">LinkedIn</a></li>
         <li><a class="u-line" href="Resume.pdf">Resume</a></li>
