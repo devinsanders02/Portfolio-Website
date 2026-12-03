@@ -172,7 +172,7 @@ h1, h2, h3, .h2, .h3, .lede { text-wrap: balance; }
 .nav__brand { display: flex; align-items: center; gap: 16px; }
 .mark { width: auto; height: 28px; fill: currentColor; flex: none; }
 .nav .mark { height: 42px; width: 23px; transition: color var(--t-fast) linear, transform var(--t-med) var(--ease); }
-.nav__brand:hover .mark { color: var(--accent); transform: translateY(-2px) rotate(-4deg); }
+.nav__brand:hover .mark { color: var(--accent); }
 .nav__name { font-family: var(--f-cond); font-weight: 700; font-size: 22px; letter-spacing: .02em; text-transform: uppercase; }
 .nav__coord { font-family: var(--f-label); font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; padding-left: 16px; border-left: 1px solid color-mix(in srgb, currentColor 35%, transparent); line-height: 1.2; opacity: .85; }
 .nav__links { display: flex; gap: clamp(18px, 2.4vw, 40px); list-style: none; margin: 0; padding: 0; }
@@ -510,3 +510,11 @@ html.hide-interim .slot__interim { display: none; }
 @media (hover: none) {
   .filmstrip, .story__row, .w-story__row, .w-phones, .hscroll__track, .af-row { touch-action: pan-x pinch-zoom; overscroll-behavior-x: contain; }
 }
+
+/* Variant: lede on the left, facts as a quiet list on the right (no big numbers) */
+.case-intro--split .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 90px); align-items: start; }
+.case-intro--split .case-intro__grid { grid-template-columns: 1fr; gap: 0; margin-top: 0; border-top: 1px solid var(--rule); }
+.case-intro--split .ci { display: grid; grid-template-columns: minmax(0, 10ch) minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 16px 0; border-top: 0; border-bottom: 1px solid var(--rule); }
+.case-intro--split .ci__n { display: none; }
+.case-intro--split .ci .label { margin: 0; font-size: clamp(16px, 1.2vw, 19px); }
+@media (max-width: 860px) { .case-intro--split .wrap { grid-template-columns: 1fr; } }

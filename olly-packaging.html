@@ -11,7 +11,11 @@
   <link rel="icon" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="assets/manifest.js" defer></script>
@@ -74,11 +78,11 @@
       </div>
     </section>
 
-    <section class="section case-intro" data-tone="light" aria-label="Overview">
+    <section class="section case-intro case-intro--split" data-tone="light" aria-label="Overview">
       <div class="wrap">
         <!-- DRAFT COPY: check it sounds like you. -->
         <p class="case-intro__lede reveal">A concept packaging line: what if OLLY made single-serve drink mix-ins?</p>
-        <div class="case-intro__grid"><div class="ci reveal" style="--d: 0ms"><span class="ci__n">01</span><span class="label">One box</span><p>Every box shares the same dieline and the OLLY brand on a white front panel.</p></div><div class="ci reveal" style="--d: 90ms"><span class="ci__n">02</span><span class="label">Three audiences</span><p>The colour, the lid pattern and which benefits come first change for kids, young adults and seniors.</p></div><div class="ci reveal" style="--d: 180ms"><span class="ci__n">03</span><span class="label">Made for real</span><p>All three were built as physical mockups, not just flat renders.</p></div></div>
+        <div class="case-intro__grid"><div class="ci reveal" style="--d: 0ms"><span class="ci__n">01</span><span class="label">One box</span><p>Every box shares the same dieline and the OLLY brand on a white front panel.</p></div><div class="ci reveal" style="--d: 90ms"><span class="ci__n">02</span><span class="label">Three audiences</span><p>The colour, the lid pattern and which benefits come first change for kids, young adults and seniors.</p></div><div class="ci reveal" style="--d: 180ms"><span class="ci__n">03</span><span class="label">Made for real</span><p>I built all three as physical mockups.</p></div></div>
       </div>
     </section>
     <section class="ol-tier" data-tone="light" style="--tier: #D6337A; --tint: #FCE8F0;" aria-labelledby="tier01">
@@ -95,7 +99,7 @@
     </section>
     <section class="ol-tier" data-tone="light" style="--tier: #2E86C1; --tint: #E3F0F8;" aria-labelledby="tier03">
       <div class="wrap ol-tier__grid">
-        <div class="ol-tier__text reveal"><span class="ol-tier__no">03</span><span class="label">Seniors</span><h2 class="h2" id="tier03" style="margin-top: 8px;">Prime Care</h2><p>Calm blue, swirl patterns and much bigger type, so it is easy to read without glasses.</p></div>
+        <div class="ol-tier__text reveal"><span class="ol-tier__no">03</span><span class="label">Seniors</span><h2 class="h2" id="tier03" style="margin-top: 8px;">Prime Care</h2><p>Calm blue, swirls, and much bigger type so you don’t need your glasses.</p></div>
         <div class="ol-tier__figs ol-n4" data-gallery><figure class="reveal" style="--d: 0ms"><img src="Olly/Olly-Senior1.webp" alt="Prime Care box, front" loading="lazy" decoding="async" data-lightbox></figure><figure class="reveal" style="--d: 80ms"><img src="Olly/Olly-Senior2.webp" alt="Prime Care front flavor callout" loading="lazy" decoding="async" data-lightbox></figure><figure class="reveal" style="--d: 160ms"><img src="Olly/Olly-Senior3.webp" alt="Prime Care back benefit panel" loading="lazy" decoding="async" data-lightbox></figure><figure class="reveal" style="--d: 240ms"><img src="Olly/Olly-Senior4.webp" alt="Prime Care side nutrition panel" loading="lazy" decoding="async" data-lightbox></figure></div>
       </div>
     </section>

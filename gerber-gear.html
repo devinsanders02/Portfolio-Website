@@ -11,7 +11,11 @@
   <link rel="icon" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wdth,wght@62..125,500..900&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="assets/manifest.js" defer></script>
@@ -99,7 +103,7 @@
       <div class="wrap">
         <!-- DRAFT COPY: check it sounds like you. -->
         <p class="case-intro__lede reveal">Packaging for three Gerber field tools, a knife, a hatchet and a paracord spool, made to sell on their own and bundle as one set.</p>
-        <div class="case-intro__grid"><div class="ci reveal" style="--d: 0ms"><span class="ci__n">01</span><span class="label">The problem</span><p>Outdoor gear usually ships in plastic clamshells that can’t be recycled and hide what the tool feels like.</p></div><div class="ci reveal" style="--d: 90ms"><span class="ci__n">02</span><span class="label">Built from</span><p>Cardboard for the display and unboxing, thick paper stock for the packages. Every piece was a working prototype.</p></div><div class="ci reveal" style="--d: 180ms"><span class="ci__n">03</span><span class="label">Good to know</span><p>A school project. I’m not affiliated with Gerber: the tools, hatchet and sheath included, are theirs. The packaging is mine.</p></div></div>
+        <div class="case-intro__grid"><div class="ci reveal" style="--d: 0ms"><span class="ci__n">01</span><span class="label">The problem</span><p>Most outdoor gear comes in plastic clamshells. They can’t be recycled and you can’t really get a feel for the tool.</p></div><div class="ci reveal" style="--d: 90ms"><span class="ci__n">02</span><span class="label">Built from</span><p>Cardboard for the display and the unboxing, thick paper stock for the packages. I built every piece as a prototype.</p></div><div class="ci reveal" style="--d: 180ms"><span class="ci__n">03</span><span class="label">Good to know</span><p>A school project. I’m not affiliated with Gerber: the tools, hatchet and sheath included, are theirs. The packaging is mine.</p></div></div>
       </div>
     </section>
 
@@ -120,7 +124,7 @@
           </div>
         </article>
         <article class="g-unit">
-          <div class="g-unit__text"><div class="g-unit__no">03</div><span class="label">Spool sleeve</span><h2 class="g-h" style="font-size: clamp(30px, 3.4vw, 56px); margin-top: 10px;">Utility<br>Paracord</h2><p>A wraparound sleeve that locks around a 550 cord spool and leaves the cord exposed, so you can feel it on the shelf.</p></div>
+          <div class="g-unit__text"><div class="g-unit__no">03</div><span class="label">Spool sleeve</span><h2 class="g-h" style="font-size: clamp(30px, 3.4vw, 56px); margin-top: 10px;">Utility<br>Paracord</h2><p>A sleeve that wraps around the paracord spool and leaves the cord showing, so you can touch it on the shelf.</p></div>
           <div class="g-unit__media" data-gallery>
             <div class="wide reveal-img"><img src="GerberGear/GG-Paracord1.webp" alt="Paracord spool sleeve" loading="lazy" data-lightbox></div>
             <div class="wide reveal-img" data-from="left"><img src="GerberGear/GG-Paracord2.webp" alt="Paracord sleeve texture detail" loading="lazy" data-lightbox></div>
@@ -148,7 +152,7 @@
       <div class="g-bleed__body">
         <span class="label g-chip">On the shelf</span>
         <h2 class="g-h" id="pos-title" style="font-size: clamp(40px, 5vw, 92px); margin: 12px 0 14px;">Counter display</h2>
-        <p>A cardboard counter unit that holds all three tools, with tiered shelves so every package stays visible and easy to pick up.</p>
+        <p>A cardboard counter display for all three, with stepped shelves so you can see and grab each one.</p>
       </div>
     </section>
 

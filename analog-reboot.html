@@ -9,9 +9,10 @@
   <meta property="og:description" content="Twelve surface patterns sampled from vintage electronics, applied to apparel and accessories.">
   <meta name="theme-color" content="#F4F5F7">
   <link rel="icon" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="assets/manifest.js" defer></script>
@@ -33,18 +34,13 @@
     /* The pattern line's own colours: cream ground, deep blue for type, and the stripe colours as accents. No black, no house orange. */
     body.p-ar { --paper: #F7F2E6; --paper-2: #EDE6D4; --ink: #14254F; --ink-soft: rgba(20, 37, 79, .7); --rule: rgba(20, 37, 79, .18); --accent: #3D7CFF; --night: #14254F; --ar-red: #E0503C; --ar-yellow: #F2B33D; --ar-green: #4E9A5B; --ar-blue: #3D7CFF; --ar-pink: #F9968D; --ar-olive: #C5CA57; background: var(--paper); color: var(--ink); }
     .ar-dark { background: #14254F; }
-    .p-ar .case-intro .ci:nth-child(1) { border-color: var(--ar-red); } .p-ar .case-intro .ci:nth-child(1) .ci__n { color: var(--ar-red); }
-    .p-ar .case-intro .ci:nth-child(2) { border-color: var(--ar-yellow); } .p-ar .case-intro .ci:nth-child(2) .ci__n { color: #D69A22; }
-    .p-ar .case-intro .ci:nth-child(3) { border-color: var(--ar-green); } .p-ar .case-intro .ci:nth-child(3) .ci__n { color: var(--ar-green); }
+    .p-ar .case-intro .ci:nth-child(1) { border-left: 4px solid var(--ar-red); padding-left: 14px; } .p-ar .case-intro .ci:nth-child(1) .ci__n { color: var(--ar-red); }
+    .p-ar .case-intro .ci:nth-child(2) { border-left: 4px solid var(--ar-yellow); padding-left: 14px; } .p-ar .case-intro .ci:nth-child(2) .ci__n { color: #D69A22; }
+    .p-ar .case-intro .ci:nth-child(3) { border-left: 4px solid var(--ar-green); padding-left: 14px; } .p-ar .case-intro .ci:nth-child(3) .ci__n { color: var(--ar-green); }
     .ar-pal { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); min-height: clamp(260px, 38vh, 420px); }
     .ar-pal li { list-style: none; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; color: #fff; transform-origin: 50% 100%; }
     .ar-pal li b { font-family: var(--f-cond); font-weight: 700; font-size: clamp(18px, 1.6vw, 26px); text-transform: uppercase; line-height: 1; }
     .ar-pal li span { font-size: 13px; margin-top: 6px; opacity: .85; }
-    @media (prefers-reduced-motion: no-preference) {
-      .js .ar-pal li { transform: scaleY(.15); transition: transform 900ms var(--ease); }
-      .js .ar-pal.is-in li { transform: none; }
-      .js .ar-pal li:nth-child(2) { transition-delay: 70ms; } .js .ar-pal li:nth-child(3) { transition-delay: 140ms; } .js .ar-pal li:nth-child(4) { transition-delay: 210ms; } .js .ar-pal li:nth-child(5) { transition-delay: 280ms; } .js .ar-pal li:nth-child(6) { transition-delay: 350ms; }
-    }
     @media (max-width: 760px) { .ar-pal { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ar-pal li { min-height: 150px; } }
     .ar-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; background: rgba(247, 242, 230, .14); }
     .ar-grid figure { margin: 0; position: relative; background: #14254F; }
@@ -85,7 +81,7 @@
       </div>
     </section>
 
-    <section class="section case-intro" data-tone="light" aria-label="Overview">
+    <section class="section case-intro case-intro--split" data-tone="light" aria-label="Overview">
       <div class="wrap">
         <!-- DRAFT COPY: check it sounds like you. -->
         <p class="case-intro__lede reveal">Twelve surface patterns sampled from old electronics, made into a small apparel and accessories line.</p>

@@ -11,9 +11,10 @@
   <meta name="theme-color" content="#F4F5F7">
   <link rel="icon" href="favicon.svg">
   <link rel="apple-touch-icon" href="LogoBlue.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="assets/manifest.js" defer></script>
@@ -80,25 +81,37 @@
     .rail a.is-active::after { width: 30px; opacity: 1; background: var(--accent); }
     @media (max-width: 760px) { .rail { display: none; } }
 
-    .aside { position: relative; height: 100vh; height: 100svh; max-height: 900px; min-height: 560px; display: flex; align-items: center; padding: 0; background: var(--ink); color: #EEF1F4; overflow: hidden; }
-    .aside .wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 110px); align-items: center; }
-    .aside blockquote { margin: 22px 0 0; font-family: var(--f-sans); font-weight: 500; font-size: clamp(28px, 3.4vw, 56px); line-height: 1.04; letter-spacing: -.015em; max-width: 22ch; }
+    .aside { position: relative; padding: clamp(90px, 11vw, 160px) 0 0; background: var(--ink); color: #EEF1F4; overflow: hidden; }
+    .aside__top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 110px); align-items: end; }
+    .aside blockquote { margin: 22px 0 0; font-family: var(--f-sans); font-weight: 500; font-size: clamp(28px, 3.4vw, 54px); line-height: 1.06; letter-spacing: -.015em; max-width: 22ch; }
     .aside blockquote::before { content: '“'; display: block; font-family: var(--f-cond); font-weight: 700; font-size: 1.9em; line-height: .6; color: var(--accent); margin-bottom: .1em; }
     .aside .label { color: rgba(238, 241, 244, .6); }
-    .aside__foot { margin-top: clamp(36px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: center; }
-    /* The mark is taller than the band, so its top and bottom run off the edges */
-    .aside .wrap { width: 100%; }
-    .aside__mark { position: static; align-self: stretch; }
-    .aside__mark svg { position: absolute; top: -9%; height: 118%; width: auto; right: max(var(--gutter), calc((100vw - 1500px) / 2 + 2vw)); overflow: visible; }
-    .aside__mark path { stroke-width: 2.4; }
-    .aside__mark path { fill: none; stroke: var(--accent); stroke-width: 2.6; }
+    .now { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, .16); }
+    .now li { display: grid; grid-template-columns: 80px 1fr; gap: 16px; padding: 11px 0; line-height: 1.35; border-bottom: 1px solid rgba(255, 255, 255, .16); font-size: clamp(16px, 1.15vw, 19px); }
+    .aside__foot { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 18px 36px; align-items: center; }
+    /* Elevation profile */
+    .aside__profile { margin: clamp(60px, 8vw, 120px) 0 0; }
+    .pf-box { position: relative; height: clamp(170px, 24vw, 340px); margin-right: calc(var(--gutter) + 10px); }
+    .pf { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .pf-area { fill: rgba(255, 255, 255, .06); }
+    .pf-line { fill: none; stroke: var(--accent); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+    .pf-grid line { stroke: rgba(255, 255, 255, .14); stroke-dasharray: 3 5; vector-effect: non-scaling-stroke; }
+    .pf-grid text { display: none; }
+    .pf-pins { position: absolute; inset: 0; pointer-events: none; }
+    .pf-pin { position: absolute; display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: rgba(238, 241, 244, .75); white-space: nowrap; }
+    .pf-pin b { font-family: var(--f-label); font-weight: 600; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+    .pf-pin--start { transform: translate(var(--gutter), calc(-100% - 14px)); }
+    .pf-pin--top { transform: translate(calc(-100% - 16px), -50%); text-align: right; align-items: flex-end; }
+    .pf-pin--top::after { content: ''; position: absolute; right: -22px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--ink); }
+    .aside__profile figcaption { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 16px; padding-top: 18px; padding-bottom: clamp(40px, 5vw, 64px); border-top: 1px solid rgba(255, 255, 255, .16); font-size: 15px; color: rgba(238, 241, 244, .72); }
     @media (prefers-reduced-motion: no-preference) {
-      .js .aside__mark .base { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2800ms var(--ease-in-out) 200ms; }
-      .js .aside__mark.is-in .base { stroke-dashoffset: 0; }
+      .js .pf-line { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2400ms var(--ease-in-out) 150ms; }
+      .js .aside__profile.is-in .pf-line { stroke-dashoffset: 0; }
+      .js .pf-pin { opacity: 0; transition: opacity 500ms linear; }
+      .js .aside__profile.is-in .pf-pin--start { opacity: 1; transition-delay: 200ms; }
+      .js .aside__profile.is-in .pf-pin--top { opacity: 1; transition-delay: 2300ms; }
     }
-    .now { list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, .16); }
-    .now li { display: grid; grid-template-columns: 90px 1fr; gap: 16px; padding: 11px 0; line-height: 1.35; border-bottom: 1px solid rgba(255, 255, 255, .16); font-size: clamp(17px, 1.15vw,20px); }
-    @media (max-width: 860px) { .aside { height: auto; max-height: none; padding: 90px 0; } .aside .wrap { grid-template-columns: 1fr; position: relative; z-index: 1; } .aside__mark svg { height: 108%; top: -4%; right: -30vw; opacity: .45; } }
+    @media (max-width: 860px) { .aside__top { grid-template-columns: 1fr; } .aside__profile figcaption { grid-template-columns: 1fr; gap: 6px; } .pf-pin--start { transform: translate(var(--gutter), calc(-100% - 10px)); } }
   </style>
 </head>
 <body>
@@ -124,7 +137,7 @@
 
       <div class="home-hero__meta">
         <span class="loc">Denver, CO</span>
-        <span class="label coord" data-scramble title="Summit of Mount Bierstadt, 14,060 ft">39.5826° N · 105.6688° W</span>
+        <span class="label coord" title="Summit of Mount Bierstadt, 14,060 ft">39.5826° N · 105.6688° W</span>
         <span class="label label--accent">Graphic designer · information design, e-commerce, identity</span>
       </div>
 
@@ -132,7 +145,7 @@
 
       <div class="home-hero__foot">
         <!-- DRAFT COPY: rewrite in your own words. Built from your About page. -->
-        <p class="lede">I design infographics, Amazon storefronts and brand identities. My favorite part is watching a blank page turn into a whole system that actually works.</p>
+        <p class="lede">I design infographics, Amazon storefronts and brand identities. I like taking a lot of information and making it easy to read.</p>
         <a class="home-hero__cue label" href="#work"><i aria-hidden="true"></i>Selected work</a>
       </div>
     </section>
@@ -148,7 +161,7 @@
           <h2 class="display fit" id="ch1" style="--chars:6">WANDRD</h2>
           <div class="stage__info">
             <span class="label">Amazon Brand Store · Infographics · 2025</span>
-            <p>The live Amazon Brand Store, plus the product infographics and graphics around it.</p>
+            <p>Their Amazon Brand Store, the brand story, and infographics for the Rogue Sling V2.</p>
             <span class="link-arrow">View project</span>
           </div>
         </div>
@@ -164,7 +177,7 @@
         <h2 class="display fit" id="ch2" style="--chars:9">KleenBore</h2>
         <div class="stage__info">
             <span class="label">Amazon infographic system · 2026</span>
-            <p>Listing graphics for a firearm-cleaning brand, built from one template system and scaled across the catalog.</p>
+            <p>60+ listing images for a firearm-cleaning brand, all built off one template.</p>
             <span class="link-arrow">View project</span>
           </div>
       </div>
@@ -178,7 +191,7 @@
         <h2 class="display fit" id="ch3" style="--chars:11">Gerber Gear</h2>
         <div class="stage__info">
             <span class="label">Structural packaging · 2026</span>
-            <p>Laser-cut kraft packaging for three field tools: a pocket knife, a hatchet and paracord. No plastic clamshells.</p>
+            <p>Packaging for a knife, a hatchet and a paracord spool that bundle into one set.</p>
             <span class="link-arrow">View project</span>
           </div>
       </div>
@@ -192,7 +205,7 @@
         <h2 class="display fit" id="ch4" style="--chars:14">Rexburg Rapids</h2>
         <div class="stage__info">
             <span class="label">Brand identity · 2026</span>
-            <p>A full identity for a summer waterpark, from the R mark to the wristbands, signs and billboards.</p>
+            <p>A rebrand for Rexburg’s waterpark, from the logo down to the wristbands.</p>
             <span class="link-arrow">View project</span>
           </div>
       </div>
@@ -206,7 +219,7 @@
         <h2 class="display fit" id="ch5" style="--chars:9">AboutFace</h2>
         <div class="stage__info">
             <span class="label">Editorial typography · 2026</span>
-            <p>Five journal covers. Each one unlocks one more typographic variable, from a single size and weight to full freedom.</p>
+            <p>Five journal covers. Each one lets me use one more type variable than the last.</p>
             <span class="link-arrow">View project</span>
           </div>
       </div>
@@ -253,27 +266,40 @@
       </div>
     </section>
 
-    <!-- 04 ABOUT BAND ---------------------------------------------------->
+    <!-- 04 ABOUT BAND: a quick intro, and an elevation profile of his first fourteener -->
     <section class="aside" data-tone="dark" aria-label="About">
-      <div class="wrap">
+      <div class="wrap aside__top">
         <div>
           <span class="label">About</span>
-          <!-- Your own line, from the About page. -->
+          <!-- His own line, from the About page. -->
           <blockquote class="reveal">I am definitely that person who stops in grocery store aisles just to pick up a box and admire the packaging.</blockquote>
-          <ul class="now reveal" style="--d: 100ms">
+        </div>
+        <div class="reveal" style="--d: 100ms">
+          <ul class="now">
             <li><span class="label">Now</span><span>Graphic designer at RIPPL, working remotely</span></li>
             <li><span class="label">Based</span><span>Denver, Colorado</span></li>
-            <li><span class="label">Into</span><span>Information design: taking a lot of information and making it quick to read.</span></li>
+            <li><span class="label">Into</span><span>Information design</span></li>
           </ul>
-          <div class="aside__foot reveal" style="--d: 160ms">
+          <div class="aside__foot">
             <a class="btn" href="about.html">More about me</a>
             <a class="link-arrow u-line" href="Resume.pdf">Resume (PDF)</a>
           </div>
         </div>
-        <div class="aside__mark reveal" aria-hidden="true">
-          <svg viewBox="176 80 236 428"><path class="ghost" style="display:none" d="M403.77,303.53c-4.05-7.61-11.58-12.81-20.14-13.89l-169.32-21.4,43.26-85.82,26.47,21.91c2.87,2.37,6.38,3.56,9.88,3.56s7.02-1.19,9.88-3.56l26.47-21.91,39.59,78.54c3.85,7.64,13.18,10.72,20.82,6.86,7.64-3.85,10.72-13.17,6.86-20.82l-69.72-138.3c-6.49-12.88-19.48-20.88-33.91-20.88s-27.41,8-33.91,20.88l-76.21,151.16c-3.88,7.7-3.78,16.85.27,24.46,4.05,7.61,11.58,12.81,20.14,13.89l169.32,21.4-41.96,83.22-27.78-22.99c-5.73-4.75-14.03-4.75-19.77,0l-27.78,22.99-39.49-78.32c-3.85-7.64-13.17-10.72-20.82-6.86-7.64,3.85-10.72,13.17-6.86,20.82l70.92,140.69c6.49,12.88,19.48,20.88,33.91,20.88s27.41-8,33.91-20.88l76.21-151.17c3.88-7.7,3.78-16.84-.27-24.46ZM293.93,118.83c1.6,0,4.54.5,6.22,3.83l15.82,31.38-22.04,18.24-22.04-18.24,15.82-31.38c1.68-3.33,4.62-3.83,6.22-3.83ZM293.93,469.03c-1.6,0-4.54-.5-6.22-3.83l-17.13-33.97,23.35-19.33,23.35,19.33-17.13,33.97c-1.68,3.33-4.62,3.83-6.22,3.83Z"/><path class="base" pathLength="1" d="M403.77,303.53c-4.05-7.61-11.58-12.81-20.14-13.89l-169.32-21.4,43.26-85.82,26.47,21.91c2.87,2.37,6.38,3.56,9.88,3.56s7.02-1.19,9.88-3.56l26.47-21.91,39.59,78.54c3.85,7.64,13.18,10.72,20.82,6.86,7.64-3.85,10.72-13.17,6.86-20.82l-69.72-138.3c-6.49-12.88-19.48-20.88-33.91-20.88s-27.41,8-33.91,20.88l-76.21,151.16c-3.88,7.7-3.78,16.85.27,24.46,4.05,7.61,11.58,12.81,20.14,13.89l169.32,21.4-41.96,83.22-27.78-22.99c-5.73-4.75-14.03-4.75-19.77,0l-27.78,22.99-39.49-78.32c-3.85-7.64-13.17-10.72-20.82-6.86-7.64,3.85-10.72,13.17-6.86,20.82l70.92,140.69c6.49,12.88,19.48,20.88,33.91,20.88s27.41-8,33.91-20.88l76.21-151.17c3.88-7.7,3.78-16.84-.27-24.46ZM293.93,118.83c1.6,0,4.54.5,6.22,3.83l15.82,31.38-22.04,18.24-22.04-18.24,15.82-31.38c1.68-3.33,4.62-3.83,6.22-3.83ZM293.93,469.03c-1.6,0-4.54-.5-6.22-3.83l-17.13-33.97,23.35-19.33,23.35,19.33-17.13,33.97c-1.68,3.33-4.62,3.83-6.22,3.83Z"/></svg>
-        </div>
       </div>
+      <figure class="aside__profile reveal">
+        <div class="pf-box">
+          <svg class="pf" viewBox="0 -24 1000 224" preserveAspectRatio="none" role="img" aria-label="Elevation profile of the Mount Bierstadt hike: from about 11,650 feet at Guanella Pass to 14,060 feet at the summit">
+            <g class="pf-grid"><line x1="0" x2="1000" y1="156.8" y2="156.8"/><text x="1000" y="150.8">12,000 ft</text></g><g class="pf-grid"><line x1="0" x2="1000" y1="86.4" y2="86.4"/><text x="1000" y="80.4">13,000 ft</text></g><g class="pf-grid"><line x1="0" x2="1000" y1="16.1" y2="16.1"/><text x="1000" y="10.1">14,000 ft</text></g>
+            <path class="pf-area" d="M0.0 181.1L4.1 181.9L8.2 182.5L12.2 182.9L16.3 183.1L20.4 183.1L24.5 183.3L28.5 183.4L32.6 183.6L36.7 183.8L40.8 184.2L44.8 184.6L48.9 185.1L53.0 185.5L57.1 185.5L61.2 185.7L65.2 186.0L69.3 186.4L73.4 186.7L77.5 186.8L81.5 187.1L85.6 187.4L89.7 187.5L93.8 187.4L97.8 187.6L101.9 187.9L106.0 188.2L110.1 188.4L114.2 188.5L118.2 188.7L122.3 188.9L126.4 189.4L130.5 189.6L134.5 189.9L138.6 190.1L142.7 190.3L146.8 190.4L150.9 190.5L154.9 190.8L159.0 190.9L163.1 191.0L166.8 191.1L170.4 191.2L174.1 191.3L177.8 191.3L181.5 191.5L185.1 191.8L188.8 192.2L192.5 192.5L196.2 192.6L199.8 193.0L203.5 193.2L207.2 193.5L210.9 193.8L214.6 194.3L218.2 194.4L221.9 194.5L225.6 194.9L229.3 195.0L232.9 195.0L236.6 195.1L240.3 195.2L244.0 195.2L247.6 195.2L251.3 195.2L255.0 195.2L258.7 195.2L262.4 195.3L266.0 195.4L269.7 195.6L273.4 195.6L277.1 196.0L280.7 195.7L284.4 195.1L288.1 195.1L291.8 195.0L295.4 195.0L299.1 194.9L302.8 194.8L306.5 194.6L310.2 194.6L314.1 194.4L318.1 194.2L322.0 194.2L326.0 194.0L330.0 193.7L333.9 193.3L337.9 193.1L341.9 192.5L345.8 191.9L349.8 191.5L353.8 191.3L357.7 190.8L361.7 190.2L365.6 189.7L369.6 189.3L373.6 188.7L377.5 188.4L381.5 187.9L385.5 187.7L389.4 187.2L393.4 186.7L397.4 186.3L401.3 185.6L405.3 185.3L409.2 184.8L413.2 184.2L417.2 183.7L421.1 183.5L425.1 183.1L429.1 182.4L433.0 181.8L437.0 181.5L441.0 180.7L444.9 180.1L448.9 179.5L452.9 179.2L456.8 178.6L460.8 177.9L464.7 177.2L468.7 176.8L472.3 175.9L476.0 175.0L479.6 174.5L483.2 173.2L486.8 172.4L490.5 171.7L494.1 170.7L497.7 170.3L501.3 169.3L505.0 168.0L508.6 167.5L512.2 166.3L515.8 165.7L519.5 164.1L523.1 162.9L526.7 162.0L530.3 160.3L534.0 159.4L537.6 157.7L541.2 156.6L544.8 156.1L548.5 155.3L552.1 154.4L555.7 153.4L559.4 151.8L563.0 150.2L566.6 148.1L570.2 146.8L573.9 145.7L577.5 143.9L581.1 142.2L584.7 141.5L588.4 140.4L592.0 139.6L595.6 138.5L599.2 137.2L602.9 136.8L606.5 136.0L610.1 135.0L613.7 134.3L617.2 132.9L620.7 132.5L624.1 131.3L627.6 130.3L631.1 129.8L634.5 128.7L638.0 127.9L641.5 126.7L644.9 125.4L648.4 124.7L651.8 123.6L655.3 122.1L658.8 121.8L662.2 121.0L665.7 120.4L669.2 119.4L672.6 117.8L676.1 117.4L679.6 116.3L683.0 115.1L686.5 114.5L690.0 113.2L693.4 112.7L696.9 111.7L700.4 110.8L703.8 110.0L707.3 109.1L710.7 108.6L714.2 107.2L717.7 106.1L721.1 105.2L724.6 104.4L728.1 103.1L731.5 102.6L735.0 101.7L738.5 100.6L741.9 99.9L745.4 98.5L748.9 98.1L752.3 96.9L755.1 96.5L757.9 95.4L760.7 94.8L763.5 94.0L766.3 93.1L769.1 92.6L771.9 92.1L774.7 90.5L777.5 90.1L780.3 89.7L783.1 88.7L785.9 87.5L788.7 87.0L791.5 85.9L794.4 85.5L797.2 84.7L800.0 83.8L802.8 83.3L805.6 82.3L808.4 81.8L811.2 80.9L814.0 80.0L816.8 79.5L819.6 79.0L822.4 77.5L825.2 76.8L828.0 76.2L830.8 75.2L833.6 74.0L836.4 73.4L839.2 72.4L842.0 72.0L844.8 71.1L847.6 70.1L850.4 69.6L853.2 68.8L856.0 67.5L858.8 67.1L861.6 66.0L864.4 65.7L866.6 65.5L868.8 64.2L871.0 63.7L873.2 63.1L875.5 62.5L877.7 62.1L879.9 61.8L882.1 60.8L884.3 59.3L886.5 58.8L888.7 58.4L890.9 57.8L893.1 57.4L895.4 57.0L897.6 56.3L899.8 55.7L902.0 54.5L904.2 54.0L906.4 53.5L908.6 52.3L910.8 51.6L913.0 50.9L915.3 50.2L917.5 48.4L919.7 47.8L921.9 47.2L924.1 46.5L926.3 45.6L928.5 44.9L930.7 44.1L933.0 42.2L935.2 41.5L937.4 39.9L939.6 39.0L941.8 38.1L944.0 37.2L946.2 36.4L948.4 35.5L950.6 33.4L952.9 32.6L954.1 31.9L955.3 31.9L956.5 31.1L957.7 30.4L958.9 30.4L960.1 29.6L961.3 29.6L962.5 28.9L963.7 28.9L964.9 28.2L966.2 27.4L967.4 27.4L968.6 26.7L969.8 26.7L971.0 24.1L972.2 23.5L973.4 23.5L974.6 22.7L975.8 22.7L977.0 22.0L978.2 21.0L979.4 21.0L980.7 19.9L981.9 19.9L983.1 18.8L984.3 17.9L985.5 17.9L986.7 17.0L987.9 17.0L989.1 16.1L990.3 15.1L991.5 15.1L992.7 13.1L994.0 13.1L995.2 12.4L996.4 12.0L997.6 12.0L998.8 12.2L1000.0 12.2L1000.0 12.0L1000 200L0 200Z"/>
+            <path class="pf-line" pathLength="1" d="M0.0 181.1L4.1 181.9L8.2 182.5L12.2 182.9L16.3 183.1L20.4 183.1L24.5 183.3L28.5 183.4L32.6 183.6L36.7 183.8L40.8 184.2L44.8 184.6L48.9 185.1L53.0 185.5L57.1 185.5L61.2 185.7L65.2 186.0L69.3 186.4L73.4 186.7L77.5 186.8L81.5 187.1L85.6 187.4L89.7 187.5L93.8 187.4L97.8 187.6L101.9 187.9L106.0 188.2L110.1 188.4L114.2 188.5L118.2 188.7L122.3 188.9L126.4 189.4L130.5 189.6L134.5 189.9L138.6 190.1L142.7 190.3L146.8 190.4L150.9 190.5L154.9 190.8L159.0 190.9L163.1 191.0L166.8 191.1L170.4 191.2L174.1 191.3L177.8 191.3L181.5 191.5L185.1 191.8L188.8 192.2L192.5 192.5L196.2 192.6L199.8 193.0L203.5 193.2L207.2 193.5L210.9 193.8L214.6 194.3L218.2 194.4L221.9 194.5L225.6 194.9L229.3 195.0L232.9 195.0L236.6 195.1L240.3 195.2L244.0 195.2L247.6 195.2L251.3 195.2L255.0 195.2L258.7 195.2L262.4 195.3L266.0 195.4L269.7 195.6L273.4 195.6L277.1 196.0L280.7 195.7L284.4 195.1L288.1 195.1L291.8 195.0L295.4 195.0L299.1 194.9L302.8 194.8L306.5 194.6L310.2 194.6L314.1 194.4L318.1 194.2L322.0 194.2L326.0 194.0L330.0 193.7L333.9 193.3L337.9 193.1L341.9 192.5L345.8 191.9L349.8 191.5L353.8 191.3L357.7 190.8L361.7 190.2L365.6 189.7L369.6 189.3L373.6 188.7L377.5 188.4L381.5 187.9L385.5 187.7L389.4 187.2L393.4 186.7L397.4 186.3L401.3 185.6L405.3 185.3L409.2 184.8L413.2 184.2L417.2 183.7L421.1 183.5L425.1 183.1L429.1 182.4L433.0 181.8L437.0 181.5L441.0 180.7L444.9 180.1L448.9 179.5L452.9 179.2L456.8 178.6L460.8 177.9L464.7 177.2L468.7 176.8L472.3 175.9L476.0 175.0L479.6 174.5L483.2 173.2L486.8 172.4L490.5 171.7L494.1 170.7L497.7 170.3L501.3 169.3L505.0 168.0L508.6 167.5L512.2 166.3L515.8 165.7L519.5 164.1L523.1 162.9L526.7 162.0L530.3 160.3L534.0 159.4L537.6 157.7L541.2 156.6L544.8 156.1L548.5 155.3L552.1 154.4L555.7 153.4L559.4 151.8L563.0 150.2L566.6 148.1L570.2 146.8L573.9 145.7L577.5 143.9L581.1 142.2L584.7 141.5L588.4 140.4L592.0 139.6L595.6 138.5L599.2 137.2L602.9 136.8L606.5 136.0L610.1 135.0L613.7 134.3L617.2 132.9L620.7 132.5L624.1 131.3L627.6 130.3L631.1 129.8L634.5 128.7L638.0 127.9L641.5 126.7L644.9 125.4L648.4 124.7L651.8 123.6L655.3 122.1L658.8 121.8L662.2 121.0L665.7 120.4L669.2 119.4L672.6 117.8L676.1 117.4L679.6 116.3L683.0 115.1L686.5 114.5L690.0 113.2L693.4 112.7L696.9 111.7L700.4 110.8L703.8 110.0L707.3 109.1L710.7 108.6L714.2 107.2L717.7 106.1L721.1 105.2L724.6 104.4L728.1 103.1L731.5 102.6L735.0 101.7L738.5 100.6L741.9 99.9L745.4 98.5L748.9 98.1L752.3 96.9L755.1 96.5L757.9 95.4L760.7 94.8L763.5 94.0L766.3 93.1L769.1 92.6L771.9 92.1L774.7 90.5L777.5 90.1L780.3 89.7L783.1 88.7L785.9 87.5L788.7 87.0L791.5 85.9L794.4 85.5L797.2 84.7L800.0 83.8L802.8 83.3L805.6 82.3L808.4 81.8L811.2 80.9L814.0 80.0L816.8 79.5L819.6 79.0L822.4 77.5L825.2 76.8L828.0 76.2L830.8 75.2L833.6 74.0L836.4 73.4L839.2 72.4L842.0 72.0L844.8 71.1L847.6 70.1L850.4 69.6L853.2 68.8L856.0 67.5L858.8 67.1L861.6 66.0L864.4 65.7L866.6 65.5L868.8 64.2L871.0 63.7L873.2 63.1L875.5 62.5L877.7 62.1L879.9 61.8L882.1 60.8L884.3 59.3L886.5 58.8L888.7 58.4L890.9 57.8L893.1 57.4L895.4 57.0L897.6 56.3L899.8 55.7L902.0 54.5L904.2 54.0L906.4 53.5L908.6 52.3L910.8 51.6L913.0 50.9L915.3 50.2L917.5 48.4L919.7 47.8L921.9 47.2L924.1 46.5L926.3 45.6L928.5 44.9L930.7 44.1L933.0 42.2L935.2 41.5L937.4 39.9L939.6 39.0L941.8 38.1L944.0 37.2L946.2 36.4L948.4 35.5L950.6 33.4L952.9 32.6L954.1 31.9L955.3 31.9L956.5 31.1L957.7 30.4L958.9 30.4L960.1 29.6L961.3 29.6L962.5 28.9L963.7 28.9L964.9 28.2L966.2 27.4L967.4 27.4L968.6 26.7L969.8 26.7L971.0 24.1L972.2 23.5L973.4 23.5L974.6 22.7L975.8 22.7L977.0 22.0L978.2 21.0L979.4 21.0L980.7 19.9L981.9 19.9L983.1 18.8L984.3 17.9L985.5 17.9L986.7 17.0L987.9 17.0L989.1 16.1L990.3 15.1L991.5 15.1L992.7 13.1L994.0 13.1L995.2 12.4L996.4 12.0L997.6 12.0L998.8 12.2L1000.0 12.2L1000.0 12.0"/>
+          </svg>
+          <div class="pf-pins" aria-hidden="true">
+            <span class="pf-pin pf-pin--start" style="left: 0; top: 91.6%;"><b>Guanella Pass</b>≈ 11,650 ft</span>
+            <span class="pf-pin pf-pin--top" style="left: 100.0%; top: 16.1%;"><b>Mt. Bierstadt</b>14,060 ft</span>
+          </div>
+        </div>
+        <figcaption class="wrap"><span class="label">My first fourteener</span><span>Guanella Pass to the top, about 2,400 ft of climbing. Same elevation data as the lines at the top of the page.</span></figcaption>
+      </figure>
     </section>
 
     <!-- 05 CONTACT --------------------------------------------------------->

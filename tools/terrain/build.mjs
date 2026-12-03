@@ -219,7 +219,7 @@ if (cfg.source === 'dem' && cfg.dem.summitLabelShow && field.summit) {
   const ft = Math.round(field.summit.m * 3.28084).toLocaleString('en-US');
   const x = f1(field.summit.gx * sx), y = f1(field.summit.gy * sy);
   // Summit marker: a pulsing ring + dot, and a label with a paper-coloured halo so it reads over the lines
-  label = `<g class="tp-summit" transform="translate(${x} ${y})"><circle class="tp-pulse" r="7"/><circle class="tp-dot" r="4.5"/><text x="16" y="5">${cfg.dem.summitLabel.replace('{ft}', ft)}</text></g>`;
+  label = `<g class="tp-summit" transform="translate(${x} ${y})"><circle class="tp-dot" r="4.5"/><text x="16" y="5">${cfg.dem.summitLabel.replace('{ft}', ft)}</text></g>`;
 }
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="xMaxYMin slice" class="tp" data-source="${cfg.source}" aria-hidden="true" focusable="false">
