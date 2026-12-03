@@ -44,7 +44,7 @@
     .ui-deck { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
     .ui-deck a { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 18px; padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); transition: background-color var(--t-fast) linear, transform var(--t-med) var(--ease); }
     .ui-deck a:hover { background: rgba(255, 255, 255, .14); transform: translateX(-8px); }
-    .ui-deck img { width: 120px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #fff; }
+    .ui-deck img { width: 120px; aspect-ratio: 4 / 3; object-fit: contain; padding: 6px; border-radius: 8px; background: #fff; }
     .ui-deck span { font-weight: 700; font-size: clamp(18px, 1.5vw, 24px); letter-spacing: -.01em; }
     .ui-deck b { display: block; font-size: 13px; color: #A9B8FF; letter-spacing: .1em; margin-bottom: 4px; }
     .ui-minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); }
@@ -70,7 +70,8 @@
     .ui-case { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 72px); align-items: center; }
     .ui-case:nth-child(even) .ui-case__img { order: 2; }
     .ui-case__img { margin: 0; background: var(--paper-2); padding: clamp(16px, 3vw, 48px); }
-    .ui-case__img img { width: 100%; max-height: 72vh; object-fit: contain; }
+    .ui-case__img { aspect-ratio: 1 / 1; display: grid; place-items: center; }
+    .ui-case__img img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
     .ui-case p { color: var(--ink-soft); max-width: 40ch; }
     .ui-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
     .ui-links .btn { height: 44px; padding: 0 18px; font-size: 15px; }
@@ -106,7 +107,7 @@
       <div class="p-hero__media"><img src="UI-UX/UI-Hero.webp" alt="The three interface concepts on iPhone and MacBook mockups" fetchpriority="high"></div>
       <div class="p-hero__body">
         <div class="p-hero__kicker"><span class="label" style="color: #A9B8FF">11 / Interface design</span><span class="label">Concepts</span></div>
-        <h1 class="display display--xl" id="title">Interface concepts</h1>
+        <h1 class="display p-title" id="title">Interface concepts</h1>
         <p class="label" style="margin: 18px 0 clamp(28px, 5vh, 52px); color: rgba(255,255,255,.85); font-size: 14px;">iOS · Web dashboard · Mobile app · Figma prototypes</p>
         <dl class="meta" style="border-color: rgba(255,255,255,.22)"><div><dt class="label">Client</dt><dd>Self-initiated</dd></div><div><dt class="label">Year</dt><dd>2025–2026</dd></div><div><dt class="label">Cases</dt><dd>3 case studies, 3 small studies</dd></div><div><dt class="label">Built in</dt><dd>Figma</dd></div></dl>
       </div>
@@ -126,20 +127,20 @@
       </div>
     </section>
 
-    <section class="section--tight ui-jump" data-tone="light" aria-label="Jump to a case study" style="padding-top: 0;"><div class="wrap"><ol class="ui-deck"><li><a href="#case-1"><img src="UI-UX/iOS Thumbnail.webp" alt=""><span><b>01</b> iOS habit ecosystem</span></a></li><li><a href="#case-2"><img src="UI-UX/WISE Thumbnail.webp" alt=""><span><b>02</b> Wise dashboard</span></a></li><li><a href="#case-3"><img src="UI-UX/KT Thumbnail.webp" alt=""><span><b>03</b> KalorieTrak</span></a></li></ol></div></section>
+    <section class="section--tight ui-jump" data-tone="light" aria-label="Jump to a case study" style="padding-top: 0;"><div class="wrap"><ol class="ui-deck"><li><a href="#case-1"><img src="UI-UX/ui-ios.webp" alt=""><span><b>01</b> iOS habit ecosystem</span></a></li><li><a href="#case-2"><img src="UI-UX/ui-wise.webp" alt=""><span><b>02</b> Wise dashboard</span></a></li><li><a href="#case-3"><img src="UI-UX/ui-kt.webp" alt=""><span><b>03</b> KalorieTrak</span></a></li></ol></div></section>
 
     <section class="section" data-tone="light" aria-label="Case studies" style="padding-top: 0;">
       <div class="wrap ui-cases">
         <article class="ui-case reveal" id="case-1">
-          <figure class="ui-case__img"><img src="UI-UX/iOS Thumbnail.webp" alt="iOS habit ecosystem" loading="lazy" decoding="async" data-lightbox></figure>
+          <figure class="ui-case__img"><img src="UI-UX/ui-ios.webp" alt="iOS habit ecosystem" loading="lazy" decoding="async" data-lightbox></figure>
           <div><span class="ui-num">01</span><span class="label label--accent">2026 · iOS · Widgets · Focus</span><h2 class="display display--m" style="margin: 10px 0 14px;">iOS habit ecosystem</h2><p>Reminders, Lock Screen widgets and Focus working together as one habit loop across devices.</p><div class="ui-links"><a class="btn" href="https://www.figma.com/proto/6uUz9Vnx3JQnb6TEKXB0lE/Ecosystem-Case-Study?node-id=1-2&p=f&viewport=285%2C97%2C0.18&t=M0zisJOCAqMX3oGw-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1%3A2&page-id=0%3A1" rel="noopener" target="_blank">Case study ↗</a></div></div>
         </article>
         <article class="ui-case reveal" id="case-2">
-          <figure class="ui-case__img"><img src="UI-UX/WISE Thumbnail.webp" alt="Wise dashboard" loading="lazy" decoding="async" data-lightbox></figure>
+          <figure class="ui-case__img"><img src="UI-UX/ui-wise.webp" alt="Wise dashboard" loading="lazy" decoding="async" data-lightbox></figure>
           <div><span class="ui-num">02</span><span class="label label--accent">2025 · Desktop · Mobile · Design system</span><h2 class="display display--m" style="margin: 10px 0 14px;">Wise dashboard</h2><p>Taking Wise from one-off currency transfers to a full dashboard with multi-currency accounts and cards.</p><div class="ui-links"><a class="btn" href="https://www.figma.com/proto/e73lxstvISQ5uGFYnZOOOS/Wise-Banking-Dash-Case-Study?node-id=1-2&page-id=0%3A1&starting-point-node-id=1%3A2&scaling=scale-down-width&content-scaling=fixed&t=RoTTcpocSUe5iZQs-1" rel="noopener" target="_blank">Case study ↗</a><a class="btn" href="https://www.figma.com/proto/4qe0TRjqgTmGfm4kcG44uH/Wise-Design-System-MASTER?node-id=2150-2940&page-id=125%3A1802&starting-point-node-id=2150%3A2940&t=4SkG7lGFOJMhLwgp-1" rel="noopener" target="_blank">Desktop prototype ↗</a><a class="btn" href="https://www.figma.com/proto/06Z3boWDUoB3vxWtp3mjth/Wise-Mobile-Dashboard?node-id=3-3412&page-id=0%3A1&t=QcWfE70UrDFl6pip-1" rel="noopener" target="_blank">Mobile prototype ↗</a></div></div>
         </article>
         <article class="ui-case reveal" id="case-3">
-          <figure class="ui-case__img"><img src="UI-UX/KT Thumbnail.webp" alt="KalorieTrak" loading="lazy" decoding="async" data-lightbox></figure>
+          <figure class="ui-case__img"><img src="UI-UX/ui-kt.webp" alt="KalorieTrak" loading="lazy" decoding="async" data-lightbox></figure>
           <div><span class="ui-num">03</span><span class="label label--accent">2025 · iOS app · Tracking</span><h2 class="display display--m" style="margin: 10px 0 14px;">KalorieTrak</h2><p>A food tracker built to be read at a glance, with as little typing as possible.</p><div class="ui-links"><a class="btn" href="https://www.figma.com/proto/xUzNM9LqSACz0XuuJqye13/KalorieTrak-Case-Study?node-id=1-2&p=f&viewport=431%2C25%2C0.06&t=21KN4Pxxcs8Hgg5G-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1%3A2&page-id=0%3A1" rel="noopener" target="_blank">Case study ↗</a><a class="btn" href="https://www.figma.com/proto/lE2UR9lkQUrgT1mAOOBCQK/KalorieTrak?node-id=45-2&p=f&viewport=565%2C25%2C0.09&t=5YI8JYTytwQhwWar-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=103%3A27&show-proto-sidebar=1&page-id=0%3A1" rel="noopener" target="_blank">Prototype ↗</a></div></div>
         </article>
       </div>

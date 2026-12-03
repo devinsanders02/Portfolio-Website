@@ -73,7 +73,7 @@ body {
   color: var(--ink);
   font-family: var(--f-sans);
   font-size: clamp(17px, 1.05vw,19px);
-  line-height: 1.55;
+  line-height: 1.42;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -119,7 +119,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .fit { white-space: nowrap; font-size: min(12.5vw, 230px, calc((100vw - 2 * var(--gutter)) / (var(--chars, 8) * .54))); }
 .h2 { font-family: var(--f-sans); font-weight: 700; font-size: clamp(28px, 3.2vw, 52px); line-height: 1.05; letter-spacing: -.015em; margin: 0; }
 .h3 { font-family: var(--f-sans); font-weight: 600; font-size: clamp(20px, 1.7vw, 28px); line-height: 1.15; margin: 0; }
-.lede { font-size: clamp(19px, 1.6vw, 26px); line-height: 1.42; font-weight: 400; max-width: 38ch; margin: 0; }
+.lede { font-size: clamp(19px, 1.6vw, 26px); line-height: 1.3; font-weight: 400; max-width: 38ch; margin: 0; }
 .prose { max-width: var(--measure); }
 .prose p { margin: 0 0 1em; }
 .prose p:last-child { margin-bottom: 0; }
@@ -523,7 +523,7 @@ html.hide-interim .slot__interim { display: none; }
    The opening of a project page, modelled on WANDRD: one big line, a short
    note, a few real numbers, and a numbered "What I did" list beside it. */
 .brief__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 110px); align-items: start; }
-.brief__lede { margin: 0; font-family: var(--f-guest); font-size: clamp(24px, 2.5vw, 42px); line-height: 1.16; max-width: 24ch; font-weight: 500; }
+.brief__lede { margin: 0; font-family: var(--f-guest); font-size: clamp(24px, 2.5vw, 42px); line-height: 1.08; max-width: 24ch; font-weight: 500; }
 .brief__note { margin-top: clamp(32px, 4.5vw, 64px); max-width: 52ch; }
 .brief__note p { margin: 12px 0 0; color: var(--ink-soft); }
 .brief__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(32px, 4.5vw, 60px); border-top: 1px solid var(--rule); padding-top: 22px; }
@@ -546,3 +546,6 @@ body[class*="p-"] :is(.nav, .footer, .p-hero, .kb-hero, .next, .picker, .contact
   --f-label: var(--f-sans); --f-num: 'Barlow', system-ui, sans-serif; --f-guest: var(--f-sans); --f-body: var(--f-sans); --f-tag: var(--f-sans);
   font-family: var(--f-sans);
 }
+
+/* One title size for every project hero; long names may wrap to two lines. */
+.display.p-title { font-size: clamp(52px, 8vw, 144px); line-height: .88; white-space: normal; text-wrap: balance; }

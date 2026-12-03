@@ -54,7 +54,7 @@
     .kr-view__fig { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; transform: translateY(24px) scale(.985); transition: opacity 600ms var(--ease), transform 800ms var(--ease); pointer-events: none; }
     .kr-view__fig.is-on { opacity: 1; transform: none; pointer-events: auto; }
     .kr-view__fig img { width: 100%; max-height: calc(100% - 60px); object-fit: contain; }
-    .kr-view__fig figcaption { margin-top: 14px; max-width: 56ch; font-family: 'Open Sans', system-ui, sans-serif; font-weight: 300; font-size: 17px; line-height: 1.5; }
+    .kr-view__fig figcaption { margin-top: 14px; max-width: 56ch; font-family: 'Open Sans', system-ui, sans-serif; font-weight: 300; font-size: 17px; line-height: 1.42; }
     @media (max-width: 900px), (prefers-reduced-motion: reduce) {
       .kr-view { height: auto; padding: 70px 0; }
       .kr-view__sticky { position: relative; height: auto; grid-template-columns: 1fr; padding-top: 0; }
@@ -71,8 +71,7 @@
     .kr-feat__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 90px); align-items: center; }
     .kr-feat--flip .kr-feat__grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
     .kr-feat--flip .kr-feat__text { order: 2; }
-    .kr-feat__text p { margin: 22px 0 0; max-width: 36ch; font-family: 'Open Sans', system-ui, sans-serif; font-weight: 300; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.55; opacity: .92; }
-    .kr-feat__text p::first-letter { float: left; font-family: 'Roboto Slab', Rockwell, Georgia, serif; font-weight: 800; font-size: 3.4em; line-height: .78; margin: .08em .12em 0 0; color: var(--accent); }
+    .kr-feat__text p { margin: 22px 0 0; max-width: 36ch; font-family: 'Open Sans', system-ui, sans-serif; font-weight: 300; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.42; opacity: .92; }
     .kr-feat figure { margin: 0; }
     .kr-feat img { width: 100%; border-radius: 4px; }
     .kr-type-head { margin-bottom: clamp(32px, 4vw, 56px); }
@@ -96,12 +95,12 @@
 
   <main id="main">
     <section class="p-hero" data-tone="dark" aria-labelledby="title">
-      <div class="p-hero__media"><img src="KindredRoots/KindredRoots-Hero.webp" alt="Kindred Roots magazine spread" fetchpriority="high"></div>
+      <div class="p-hero__media" style="view-transition-name: hero-kindred"><img src="KindredRoots/KindredRoots-Hero.webp" alt="Kindred Roots magazine spread" fetchpriority="high"></div>
       <div class="p-hero__body">
-        <div class="p-hero__kicker"><span class="label">10 / Editorial</span></div>
-        <h1 class="display fit" id="title" style="--chars: 13">Kindred Roots</h1>
+        <div class="p-hero__kicker"><span class="label">05 / Editorial</span></div>
+        <h1 class="display p-title" id="title">Kindred Roots</h1>
         <p class="label" style="margin: 18px 0 clamp(28px, 5vh, 52px); color: rgba(255,255,255,.85); font-size: 14px;">Magazine layout · Typography · Publication design</p>
-        <dl class="meta" style="border-color: rgba(255,255,255,.22)"><div><dt class="label">Client</dt><dd>Concept</dd></div><div><dt class="label">Year</dt><dd>2026</dd></div><div><dt class="label">Format</dt><dd>Print magazine</dd></div><div><dt class="label">Focus</dt><dd>Community &amp; belonging</dd></div></dl>
+        <dl class="meta" style="border-color: rgba(255,255,255,.22)"><div><dt class="label">Client</dt><dd>Concept</dd></div><div><dt class="label">Year</dt><dd>2025</dd></div><div><dt class="label">Format</dt><dd>Print magazine</dd></div><div><dt class="label">Focus</dt><dd>Community &amp; belonging</dd></div></dl>
       </div>
     </section>
 
@@ -154,9 +153,9 @@
       </div>
     </section>
 
-    <a class="next" href="ui-ux.html" data-tone="dark">
-      <div class="next__media"><img src="UI-UX/iOS Thumbnail.webp" alt="" loading="lazy"></div>
-      <div class="next__body"><span class="label">Next · More work</span><p class="display display--l" style="margin-top: 12px;">Interface concepts</p></div>
+    <a class="next" href="motion-reel.html" data-tone="dark">
+      <div class="next__media"><img src="MotionReel/Motion-Hero.webp" alt="" loading="lazy"></div>
+      <div class="next__body"><span class="label">Next · 06 / 06</span><p class="display display--l" style="margin-top: 12px;">Motion Reel</p></div>
     </a>
 
     <section class="contact" id="contact" data-tone="light" aria-labelledby="contact-title">

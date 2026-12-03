@@ -10,16 +10,21 @@
   /* --------------------------------------------------------- project picker
      After the big "Next" link: every project, so nobody is forced down one path. */
   const PROJECTS = [
-    ['wandrd.html', 'WANDRD', 'assets/thumbs/wandrd.webp'], ['kleenbore.html', 'KleenBore', 'assets/thumbs/kleenbore.webp'],
-    ['gerber-gear.html', 'Gerber Gear', 'assets/thumbs/gerber-gear.webp'], ['rexburg-rapids.html', 'Rexburg Rapids', 'assets/thumbs/rexburg-rapids.webp'],
-    ['about-face.html', 'AboutFace', 'assets/thumbs/about-face.webp'], ['motion-reel.html', 'Motion Reel', 'assets/thumbs/motion-reel.webp'],
-    ['olly-packaging.html', 'Olly', 'assets/thumbs/olly-packaging.webp'], ['identity-system.html', 'Jared Christensen', 'assets/thumbs/identity-system.webp'],
-    ['analog-reboot.html', 'Analog Reboot', 'assets/thumbs/analog-reboot.webp'], ['kindred-roots.html', 'Kindred Roots', 'assets/thumbs/kindred-roots.webp'],
+    ['wandrd.html', 'WANDRD', 'assets/thumbs/wandrd.webp'],
+    ['kleenbore.html', 'KleenBore', 'assets/thumbs/kleenbore.webp'],
+    ['gerber-gear.html', 'Gerber Gear', 'assets/thumbs/gerber-gear.webp'],
+    ['rexburg-rapids.html', 'Rexburg Rapids', 'assets/thumbs/rexburg-rapids.webp'],
+    ['kindred-roots.html', 'Kindred Roots', 'assets/thumbs/kindred-roots.webp'],
+    ['motion-reel.html', 'Motion Reel', 'assets/thumbs/motion-reel.webp'],
+    ['olly-packaging.html', 'Olly', 'assets/thumbs/olly-packaging.webp'],
+    ['identity-system.html', 'Jared Christensen', 'assets/thumbs/identity-system.webp'],
+    ['analog-reboot.html', 'Analog Reboot', 'assets/thumbs/analog-reboot.webp'],
+    ['about-face.html', 'AboutFace', 'assets/thumbs/about-face.webp'],
     ['ui-ux.html', 'Interface concepts', 'assets/thumbs/ui-ux.webp'],
   ];
   const nextLink = $('main > a.next');
   if (nextLink) {
-    const here = location.pathname.split('/').pop() || 'index.html';
+    const here = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') + '.html';
     const nav = document.createElement('nav');
     nav.className = 'picker'; nav.setAttribute('aria-label', 'All projects');
     nav.innerHTML = '<div class="wrap"><div class="picker__head"><span class="label label--accent">Or pick any project</span><a class="label u-line" href="work.html">All work</a></div><ul>' +
