@@ -5,15 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Devin Sanders — Graphic Designer</title>
   <meta name="description" content="Devin Sanders is a graphic designer in Denver, Colorado: brand identity, packaging, Amazon storefronts and infographics.">
-  <meta property="og:title" content="Devin Sanders — Graphic Designer">
-  <meta property="og:description" content="Brand identity, packaging, Amazon storefronts and infographics. Denver, Colorado.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Devin Sanders">
+  <meta property="og:title" content="Devin Sanders — Graphic Designer">
+  <meta property="og:description" content="Devin Sanders is a graphic designer in Denver, Colorado: brand identity, packaging, Amazon storefronts and infographics.">
+  <meta property="og:url" content="https://bysanders.com/">
+  <meta property="og:image" content="https://bysanders.com/assets/og/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F4F5F7">
   <link rel="icon" href="favicon.svg">
   <link rel="apple-touch-icon" href="LogoBlue.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="assets/manifest.js" defer></script>
@@ -52,27 +57,39 @@
     .more { padding: clamp(90px, 12vw, 170px) 0 clamp(60px, 8vw, 110px); }
     .more__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; margin-bottom: clamp(28px, 4vw, 56px); }
 
-    /* Chapters 02-06: each one slides up over the last, image held still inside it (a wipe). */
-    .chap { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: #fff; background: var(--night); --p: 1; --cover: 0; }
-    .js .chap { --p: 0; }
-    .chap__media { position: absolute; inset: 0; transform: translate3d(0, calc((1 - var(--p)) * -42vh), 0); }
-    .chap__media img, .chap__media .slot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .chap__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 14, 20, 0) 35%, rgba(10, 14, 20, .74) 100%); }
-    .chap::before { content: ''; position: absolute; inset: 0; z-index: 4; background: #000; opacity: calc(var(--cover) * .55); pointer-events: none; }
-    .chap__over { position: absolute; left: var(--gutter); right: var(--gutter); top: calc(var(--nav-h) + 8px); display: flex; justify-content: space-between; z-index: 2; }
-    .chap__over .label { color: rgba(255, 255, 255, .72); }
-    .chap__title { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(28px, 6vh, 64px); z-index: 2; }
-    .chap .stage__info { opacity: 1; transform: none; }
-    .chap .slot.is-empty { justify-content: center; align-items: center; text-align: center; color: #E9EDF2; background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(255, 255, 255, .05) 10px 11px), #1B2530; outline: 0; }
-    /* Titles sit on one line and are sized from their own length, so long names never overflow. */
-    @media (prefers-reduced-motion: reduce) { .chap__media { transform: none; } .chap::before { display: none; } }
+    /* Project deck: cards stick under the nav and stack; the one being covered shrinks back a little. */
+    .deck { padding: clamp(24px, 4vw, 56px) 0 clamp(40px, 6vw, 90px); }
+    .card { position: sticky; top: calc(var(--nav-h) + 12px + var(--i) * 8px); height: calc(100vh - var(--nav-h) - 36px); height: calc(100svh - var(--nav-h) - 36px); min-height: 520px; margin: 0 var(--gutter) clamp(40px, 8vh, 90px); --p: 1; --cover: 0; }
+    .js .card { --p: 0; }
+    .card__in { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 3.5vw, 64px); align-items: center; padding: clamp(24px, 3.5vw, 56px); border-radius: 14px; background: var(--bg); color: var(--fg); overflow: hidden; transform-origin: 50% 0; transform: scale(calc(1 - var(--cover) * .06)); filter: brightness(calc(1 - var(--cover) * .35)); box-shadow: 0 -10px 40px -20px rgba(0, 0, 0, .35); }
+    .card__text { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+    .card__text .label { color: color-mix(in srgb, var(--fg) 62%, transparent); }
+    .card__no { color: var(--ac) !important; }
+    .card__title { margin: 0; font-family: var(--f-cond); font-weight: 700; text-transform: uppercase; font-size: clamp(48px, 5.6vw, 104px); line-height: .88; letter-spacing: -.005em; }
+    .card__text p { margin: 0; max-width: 32ch; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.4; }
+    .card__cta { margin-top: 10px; display: inline-flex; gap: 10px; align-items: center; padding: 12px 20px; border-radius: 999px; background: var(--fg); color: var(--bg); font-family: var(--f-label); font-weight: 600; font-size: 14.5px; letter-spacing: .1em; text-transform: uppercase; transition: background-color var(--t-fast) linear, color var(--t-fast) linear; }
+    .card__cta i { font-style: normal; transition: transform var(--t-med) var(--ease); }
+    .card:hover .card__cta { background: var(--ac); color: #fff; }
+    .card:hover .card__cta i { transform: translateX(4px); }
+    .card__media { position: relative; align-self: center; aspect-ratio: 16 / 10; max-height: 100%; width: 100%; border-radius: 8px; overflow: hidden; }
+    .card__media img, .card__media .slot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1200ms var(--ease); }
+    .card:hover .card__media img { transform: scale(1.03); }
+    .card .stage__link { position: absolute; inset: 0; z-index: 5; }
+    .card .slot.is-empty { color: #E9EDF2; background: #1B2530; outline: 0; }
+    @media (min-width: 761px) { .card { margin-right: calc(var(--gutter) + 58px); } }
+    @media (max-width: 860px) {
+      .card { position: relative; top: 0; height: auto; min-height: 0; }
+      .card__in { grid-template-columns: 1fr; transform: none; filter: none; }
+      .card__media { order: -1; }
+    }
+    @media (prefers-reduced-motion: reduce) { .card { position: relative; top: 0; height: auto; } .card__in { transform: none; filter: none; } }
 
     /* Chapter rail: a small dark panel so it reads on any image, light or dark. */
     .rail { position: fixed; right: calc(var(--gutter) - 6px); top: 50%; z-index: 60; transform: translate(12px, -50%); display: grid; gap: 2px; padding: 10px 14px; border-radius: 6px; background: rgba(12, 17, 24, .66); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .5); color: #fff; opacity: 0; visibility: hidden; transition: opacity var(--t-med) var(--ease), transform var(--t-med) var(--ease), visibility 0s linear var(--t-med); }
     .rail.is-on { opacity: 1; visibility: visible; transform: translate(0, -50%); transition: opacity var(--t-med) var(--ease), transform var(--t-med) var(--ease); }
     .rail a { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 7px 0; font-size: 15px; }
     .rail b { font-family: var(--f-label); font-weight: 600; font-size: 13.5px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; max-width: 0; overflow: hidden; opacity: 0; transition: max-width var(--t-med) var(--ease), opacity var(--t-fast) linear; }
-    .rail a:hover b, .rail a:focus-visible b, .rail a.is-active b { max-width: 180px; opacity: 1; }
+    .rail a:hover b, .rail a:focus-visible b { max-width: 180px; opacity: 1; }
     .rail .num { font-weight: 700; opacity: .72; transition: opacity var(--t-fast) linear, color var(--t-fast) linear; }
     .rail a:hover .num { opacity: 1; }
     .rail a.is-active .num { opacity: 1; color: var(--accent); }
@@ -80,25 +97,39 @@
     .rail a.is-active::after { width: 30px; opacity: 1; background: var(--accent); }
     @media (max-width: 760px) { .rail { display: none; } }
 
-    .aside { position: relative; height: 100vh; height: 100svh; max-height: 900px; min-height: 560px; display: flex; align-items: center; padding: 0; background: var(--ink); color: #EEF1F4; overflow: hidden; }
-    .aside .wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 110px); align-items: center; }
-    .aside blockquote { margin: 22px 0 0; font-family: var(--f-sans); font-weight: 500; font-size: clamp(28px, 3.4vw, 56px); line-height: 1.04; letter-spacing: -.015em; max-width: 22ch; }
+    .aside { position: relative; padding: clamp(90px, 11vw, 160px) 0; background: var(--ink); color: #EEF1F4; overflow: hidden; }
+    .aside__top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 110px); align-items: end; }
+    .aside blockquote { margin: 22px 0 0; font-family: var(--f-sans); font-weight: 500; font-size: clamp(28px, 3.4vw, 54px); line-height: 1.06; letter-spacing: -.015em; max-width: 22ch; }
     .aside blockquote::before { content: '“'; display: block; font-family: var(--f-cond); font-weight: 700; font-size: 1.9em; line-height: .6; color: var(--accent); margin-bottom: .1em; }
     .aside .label { color: rgba(238, 241, 244, .6); }
-    .aside__foot { margin-top: clamp(36px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: center; }
-    /* The mark is taller than the band, so its top and bottom run off the edges */
-    .aside .wrap { width: 100%; }
-    .aside__mark { position: static; align-self: stretch; }
-    .aside__mark svg { position: absolute; top: -9%; height: 118%; width: auto; right: max(var(--gutter), calc((100vw - 1500px) / 2 + 2vw)); overflow: visible; }
-    .aside__mark path { stroke-width: 2.4; }
-    .aside__mark path { fill: none; stroke: var(--accent); stroke-width: 2.6; }
+    .now .label { font-weight: 400; letter-spacing: .16em; font-size: 12px; color: rgba(238, 241, 244, .5); }
+    .now li > span:last-child { font-weight: 500; color: #fff; }
+    .now { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, .16); }
+    .now li { display: grid; grid-template-columns: 80px 1fr; gap: 16px; padding: 11px 0; line-height: 1.35; border-bottom: 1px solid rgba(255, 255, 255, .16); font-size: clamp(16px, 1.15vw, 19px); }
+    .aside__foot { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 18px 36px; align-items: center; }
+    /* Elevation profile */
+    .aside__profile { margin: clamp(60px, 8vw, 120px) 0 0; }
+    .pf-box { position: relative; height: clamp(170px, 24vw, 340px); margin-right: calc(var(--gutter) + 10px); }
+    .pf { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .pf-area { fill: rgba(255, 255, 255, .06); }
+    .pf-line { fill: none; stroke: var(--accent); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+    .pf-grid line { stroke: rgba(255, 255, 255, .14); stroke-dasharray: 3 5; vector-effect: non-scaling-stroke; }
+    .pf-grid text { display: none; }
+    .pf-pins { position: absolute; inset: 0; pointer-events: none; }
+    .pf-pin { position: absolute; display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: rgba(238, 241, 244, .75); white-space: nowrap; }
+    .pf-pin b { font-family: var(--f-label); font-weight: 600; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+    .pf-pin--start { transform: translate(var(--gutter), calc(-100% - 14px)); }
+    .pf-pin--top { transform: translate(calc(-100% - 16px), -50%); text-align: right; align-items: flex-end; }
+    .pf-pin--top::after { content: ''; position: absolute; right: -22px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--ink); }
+    .aside__profile figcaption { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 16px; padding-top: 18px; padding-bottom: clamp(40px, 5vw, 64px); border-top: 1px solid rgba(255, 255, 255, .16); font-size: 15px; color: rgba(238, 241, 244, .72); }
     @media (prefers-reduced-motion: no-preference) {
-      .js .aside__mark .base { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2800ms var(--ease-in-out) 200ms; }
-      .js .aside__mark.is-in .base { stroke-dashoffset: 0; }
+      .js .pf-line { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2400ms var(--ease-in-out) 150ms; }
+      .js .aside__profile.is-in .pf-line { stroke-dashoffset: 0; }
+      .js .pf-pin { opacity: 0; transition: opacity 500ms linear; }
+      .js .aside__profile.is-in .pf-pin--start { opacity: 1; transition-delay: 200ms; }
+      .js .aside__profile.is-in .pf-pin--top { opacity: 1; transition-delay: 2300ms; }
     }
-    .now { list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, .16); }
-    .now li { display: grid; grid-template-columns: 90px 1fr; gap: 16px; padding: 11px 0; line-height: 1.35; border-bottom: 1px solid rgba(255, 255, 255, .16); font-size: clamp(17px, 1.15vw,20px); }
-    @media (max-width: 860px) { .aside { height: auto; max-height: none; padding: 90px 0; } .aside .wrap { grid-template-columns: 1fr; position: relative; z-index: 1; } .aside__mark svg { height: 108%; top: -4%; right: -30vw; opacity: .45; } }
+    @media (max-width: 860px) { .aside__top { grid-template-columns: 1fr; } .aside__profile figcaption { grid-template-columns: 1fr; gap: 6px; } .pf-pin--start { transform: translate(var(--gutter), calc(-100% - 10px)); } }
   </style>
 </head>
 <body>
@@ -124,7 +155,7 @@
 
       <div class="home-hero__meta">
         <span class="loc">Denver, CO</span>
-        <span class="label coord" data-scramble title="Summit of Mount Bierstadt, 14,060 ft">39.5826° N · 105.6688° W</span>
+        <span class="label coord" title="Summit of Mount Bierstadt, 14,060 ft">39.5826° N · 105.6688° W</span>
         <span class="label label--accent">Graphic designer · information design, e-commerce, identity</span>
       </div>
 
@@ -132,99 +163,91 @@
 
       <div class="home-hero__foot">
         <!-- DRAFT COPY: rewrite in your own words. Built from your About page. -->
-        <p class="lede">I design infographics, Amazon storefronts and brand identities. My favorite part is watching a blank page turn into a whole system that actually works.</p>
+        <p class="lede">I design infographics, Amazon storefronts and brand identities. I like taking a lot of information and making it easy to read.</p>
         <a class="home-hero__cue label" href="#work"><i aria-hidden="true"></i>Selected work</a>
       </div>
     </section>
 
     <span id="work" aria-hidden="true"></span>
-    <!-- 02 CHAPTERS: each frame opens to full-bleed as you scroll ---------->
-    <section class="stage" id="ch-wandrd" data-tone="dark" aria-labelledby="ch1">
-      <div class="stage__sticky">
-        <div class="stage__frame" style="view-transition-name: hero-wandrd"><div class="slot" data-asset="wan-hero" data-eager></div></div>
-        <div class="stage__ticks" aria-hidden="true"></div>
-        <div class="stage__over" aria-hidden="true"><span class="label">01 / 06</span><span class="label">Client work · RIPPL</span></div>
-        <div class="stage__title">
-          <h2 class="display fit" id="ch1" style="--chars:6">WANDRD</h2>
-          <div class="stage__info">
-            <span class="label">Amazon Brand Store · Infographics · 2025</span>
-            <p>The live Amazon Brand Store, plus the product infographics and graphics around it.</p>
-            <span class="link-arrow">View project</span>
-          </div>
+    <!-- 02 WORK: a deck of project cards. Each slides up over the last. -->
+    <div class="chapters deck">
+    <section class="chap card" id="ch-wandrd" data-tone="light" aria-labelledby="ch1" style="--bg: #F1EEE9; --fg: #070707; --ac: #FF3F28; --i: 0;">
+      <div class="card__in">
+        <div class="card__text">
+          <span class="label card__no">01 / 06 · Client work · RIPPL</span>
+          <h2 class="card__title" id="ch1">WANDRD</h2>
+          <p>Their Amazon Brand Store, the brand story, and infographics for the Rogue Sling V2.</p>
+          <span class="label">Amazon Brand Store · Infographics</span>
+          <span class="card__cta">View project <i aria-hidden="true">→</i></span>
         </div>
-        <a class="stage__link" href="wandrd.html"><span class="sr-only">View the WANDRD project</span></a>
+        <div class="card__media" style="view-transition-name: hero-wandrd"><div class="slot" data-asset="wan-hero" data-eager></div></div>
       </div>
+      <a class="stage__link" href="wandrd.html"><span class="sr-only">View project: WANDRD</span></a>
     </section>
-
-    <div class="chapters">
-    <section class="chap" id="ch-kleenbore" data-tone="dark" aria-labelledby="ch2">
-      <div class="chap__media" style="view-transition-name: hero-kleenbore"><div class="slot" data-asset="kb-cover"></div></div>
-      <div class="chap__over" aria-hidden="true"><span class="label">02 / 06</span><span class="label">Client work · RIPPL</span></div>
-      <div class="chap__title">
-        <h2 class="display fit" id="ch2" style="--chars:9">KleenBore</h2>
-        <div class="stage__info">
-            <span class="label">Amazon infographic system · 2026</span>
-            <p>Listing graphics for a firearm-cleaning brand, built from one template system and scaled across the catalog.</p>
-            <span class="link-arrow">View project</span>
-          </div>
+    <section class="chap card" id="ch-kleenbore" data-tone="dark" aria-labelledby="ch2" style="--bg: #151515; --fg: #FFFFFF; --ac: #E3343B; --i: 1;">
+      <div class="card__in">
+        <div class="card__text">
+          <span class="label card__no">02 / 06 · Client work · RIPPL</span>
+          <h2 class="card__title" id="ch2">KleenBore</h2>
+          <p>60+ listing images for a firearm-cleaning brand, all built off one template.</p>
+          <span class="label">Amazon infographic system</span>
+          <span class="card__cta">View project <i aria-hidden="true">→</i></span>
+        </div>
+        <div class="card__media" style="view-transition-name: hero-kleenbore"><div class="slot" data-asset="kb-cover"></div></div>
       </div>
-      <a class="stage__link" href="kleenbore.html"><span class="sr-only">View the KleenBore project</span></a>
+      <a class="stage__link" href="kleenbore.html"><span class="sr-only">View project: KleenBore</span></a>
     </section>
-
-    <section class="chap" id="ch-gerber" data-tone="dark" aria-labelledby="ch3">
-      <div class="chap__media" style="view-transition-name: hero-gerber"><img src="GerberGear/GG-Hero.webp" alt="Gerber kraft packaging on a forest floor" loading="lazy" decoding="async"></div>
-      <div class="chap__over" aria-hidden="true"><span class="label">03 / 06</span><span class="label">Packaging</span></div>
-      <div class="chap__title">
-        <h2 class="display fit" id="ch3" style="--chars:11">Gerber Gear</h2>
-        <div class="stage__info">
-            <span class="label">Structural packaging · 2026</span>
-            <p>Laser-cut kraft packaging for three field tools: a pocket knife, a hatchet and paracord. No plastic clamshells.</p>
-            <span class="link-arrow">View project</span>
-          </div>
+    <section class="chap card" id="ch-gerber" data-tone="dark" aria-labelledby="ch3" style="--bg: #26302A; --fg: #EFE9DE; --ac: #C6A574; --i: 2;">
+      <div class="card__in">
+        <div class="card__text">
+          <span class="label card__no">03 / 06 · School project</span>
+          <h2 class="card__title" id="ch3">Gerber Gear</h2>
+          <p>Packaging for a knife, a hatchet and a paracord spool that bundle into one set.</p>
+          <span class="label">Structural packaging</span>
+          <span class="card__cta">View project <i aria-hidden="true">→</i></span>
+        </div>
+        <div class="card__media" style="view-transition-name: hero-gerber"><img src="GerberGear/GG-Hero.webp" alt="Gerber packaging on a forest floor" loading="lazy" decoding="async"></div>
       </div>
-      <a class="stage__link" href="gerber-gear.html"><span class="sr-only">View the Gerber Gear project</span></a>
+      <a class="stage__link" href="gerber-gear.html"><span class="sr-only">View project: Gerber Gear</span></a>
     </section>
-
-    <section class="chap" id="ch-rexburg" data-tone="dark" aria-labelledby="ch4">
-      <div class="chap__media" style="view-transition-name: hero-rexburg"><img src="RexburgRapids-Hero.webp" alt="A rider coming off a yellow and blue water slide" loading="lazy" decoding="async"></div>
-      <div class="chap__over" aria-hidden="true"><span class="label">04 / 06</span><span class="label">Identity</span></div>
-      <div class="chap__title">
-        <h2 class="display fit" id="ch4" style="--chars:14">Rexburg Rapids</h2>
-        <div class="stage__info">
-            <span class="label">Brand identity · 2026</span>
-            <p>A full identity for a summer waterpark, from the R mark to the wristbands, signs and billboards.</p>
-            <span class="link-arrow">View project</span>
-          </div>
+    <section class="chap card" id="ch-rexburg" data-tone="dark" aria-labelledby="ch4" style="--bg: #0066CC; --fg: #FFFFFF; --ac: #FFC93C; --i: 3;">
+      <div class="card__in">
+        <div class="card__text">
+          <span class="label card__no">04 / 06 · School project · real client</span>
+          <h2 class="card__title" id="ch4">Rexburg Rapids</h2>
+          <p>A rebrand for Rexburg’s waterpark, from the logo down to the wristbands.</p>
+          <span class="label">Brand identity</span>
+          <span class="card__cta">View project <i aria-hidden="true">→</i></span>
+        </div>
+        <div class="card__media" style="view-transition-name: hero-rexburg"><img src="RexburgRapids-Hero.webp" alt="A rider coming off a yellow and blue water slide" loading="lazy" decoding="async"></div>
       </div>
-      <a class="stage__link" href="rexburg-rapids.html"><span class="sr-only">View the Rexburg Rapids project</span></a>
+      <a class="stage__link" href="rexburg-rapids.html"><span class="sr-only">View project: Rexburg Rapids</span></a>
     </section>
-
-    <section class="chap" id="ch-aboutface" data-tone="dark" aria-labelledby="ch5">
-      <div class="chap__media" style="view-transition-name: hero-aboutface"><img src="AboutFace/AF-Hero2.webp" alt="AboutFace journal covers on a blue surface" loading="lazy" decoding="async"></div>
-      <div class="chap__over" aria-hidden="true"><span class="label">05 / 06</span><span class="label">Typography</span></div>
-      <div class="chap__title">
-        <h2 class="display fit" id="ch5" style="--chars:9">AboutFace</h2>
-        <div class="stage__info">
-            <span class="label">Editorial typography · 2026</span>
-            <p>Five journal covers. Each one unlocks one more typographic variable, from a single size and weight to full freedom.</p>
-            <span class="link-arrow">View project</span>
-          </div>
+    <section class="chap card" id="ch-kindred" data-tone="dark" aria-labelledby="ch5" style="--bg: #48533A; --fg: #EEEAE3; --ac: #D9A441; --i: 4;">
+      <div class="card__in">
+        <div class="card__text">
+          <span class="label card__no">05 / 06 · Editorial</span>
+          <h2 class="card__title" id="ch5">Kindred Roots</h2>
+          <p>A magazine about community and belonging, laid out for long reading.</p>
+          <span class="label">Magazine layout · Typography</span>
+          <span class="card__cta">View project <i aria-hidden="true">→</i></span>
+        </div>
+        <div class="card__media" style="view-transition-name: hero-kindred"><img src="KindredRoots/KindredRoots-Hero.webp" alt="Kindred Roots magazine spread" loading="lazy" decoding="async"></div>
       </div>
-      <a class="stage__link" href="about-face.html"><span class="sr-only">View the AboutFace project</span></a>
+      <a class="stage__link" href="kindred-roots.html"><span class="sr-only">View project: Kindred Roots</span></a>
     </section>
-
-    <section class="chap" id="ch-motion" data-tone="dark" aria-labelledby="ch6">
-      <div class="chap__media" style="view-transition-name: hero-motion"><img src="MotionReel/Motion-Hero.webp" alt="Glowing kinetic type frame from the motion reel" loading="lazy" decoding="async"></div>
-      <div class="chap__over" aria-hidden="true"><span class="label">06 / 06</span><span class="label">Motion</span></div>
-      <div class="chap__title">
-        <h2 class="display fit" id="ch6" style="--chars:11">Motion Reel</h2>
-        <div class="stage__info">
-            <span class="label">Motion design · 2026</span>
-            <p>Kinetic type and logo animation, made in After Effects.</p>
-            <span class="link-arrow">Watch the reel</span>
-          </div>
+    <section class="chap card" id="ch-motion" data-tone="dark" aria-labelledby="ch6" style="--bg: #0B0F16; --fg: #FFFFFF; --ac: #FFD400; --i: 5;">
+      <div class="card__in">
+        <div class="card__text">
+          <span class="label card__no">06 / 06 · After Effects</span>
+          <h2 class="card__title" id="ch6">Motion Reel</h2>
+          <p>Kinetic type and logo animation, made in After Effects.</p>
+          <span class="label">Motion design</span>
+          <span class="card__cta">Watch the reel <i aria-hidden="true">→</i></span>
+        </div>
+        <div class="card__media" style="view-transition-name: hero-motion"><img src="MotionReel/Motion-Hero.webp" alt="Glowing kinetic type frame from the motion reel" loading="lazy" decoding="async"></div>
       </div>
-      <a class="stage__link" href="motion-reel.html"><span class="sr-only">Watch the motion reel</span></a>
+      <a class="stage__link" href="motion-reel.html"><span class="sr-only">Watch the reel: Motion Reel</span></a>
     </section>
     </div>
 
@@ -233,7 +256,7 @@
       <a href="#ch-kleenbore"><b>KleenBore</b><span class="num">02</span></a>
       <a href="#ch-gerber"><b>Gerber Gear</b><span class="num">03</span></a>
       <a href="#ch-rexburg"><b>Rexburg Rapids</b><span class="num">04</span></a>
-      <a href="#ch-aboutface"><b>AboutFace</b><span class="num">05</span></a>
+      <a href="#ch-kindred"><b>Kindred Roots</b><span class="num">05</span></a>
       <a href="#ch-motion"><b>Motion Reel</b><span class="num">06</span></a>
     </nav>
 
@@ -245,33 +268,32 @@
           <a class="link-arrow label" href="work.html">Full index</a>
         </div>
         <ul class="index">
-          <li><a href="olly-packaging.html"><img class="i-bg" src="Olly/Olly-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">07</span><span class="i-name">Olly</span><span class="i-disc">Packaging extension</span><span class="i-year label">2026</span><img class="i-thumb" src="Olly/Olly-Hero.webp" alt="" loading="lazy"></a></li>
+          <li><a href="olly-packaging.html"><img class="i-bg" src="Olly/Olly-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">07</span><span class="i-name">Olly</span><span class="i-disc">Packaging extension</span><span class="i-year label">2024</span><img class="i-thumb" src="Olly/Olly-Hero.webp" alt="" loading="lazy"></a></li>
           <li><a href="identity-system.html"><img class="i-bg" src="Jared/IS-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">08</span><span class="i-name">Jared Christensen</span><span class="i-disc">Personal identity &amp; stationery</span><span class="i-year label">2026</span><img class="i-thumb" src="Jared/IS-Hero.webp" alt="" loading="lazy"></a></li>
-          <li><a href="analog-reboot.html"><img class="i-bg" src="AnalogReboot/AR-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">09</span><span class="i-name">Analog Reboot</span><span class="i-disc">Pattern design &amp; apparel</span><span class="i-year label">2026</span><img class="i-thumb" src="AnalogReboot/AR-Hero.webp" alt="" loading="lazy"></a></li>
-          <li><a href="kindred-roots.html"><img class="i-bg" src="KindredRoots/KindredRoots-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">10</span><span class="i-name">Kindred Roots</span><span class="i-disc">Magazine layout</span><span class="i-year label">2026</span><img class="i-thumb" src="KindredRoots/KindredRoots-Hero.webp" alt="" loading="lazy"></a></li>
+          <li><a href="analog-reboot.html"><img class="i-bg" src="AnalogReboot/AR-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">09</span><span class="i-name">Analog Reboot</span><span class="i-disc">Pattern design &amp; apparel</span><span class="i-year label">2025</span><img class="i-thumb" src="AnalogReboot/AR-Hero.webp" alt="" loading="lazy"></a></li>
+          <li><a href="about-face.html"><img class="i-bg" src="AboutFace/AF-Hero2.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">10</span><span class="i-name">AboutFace</span><span class="i-disc">Editorial typography</span><span class="i-year label">2025</span><img class="i-thumb" src="AboutFace/AF-Hero2.webp" alt="" loading="lazy"></a></li>
         </ul>
       </div>
     </section>
 
-    <!-- 04 ABOUT BAND ---------------------------------------------------->
+    <!-- 04 ABOUT BAND: a quick intro, and an elevation profile of his first fourteener -->
     <section class="aside" data-tone="dark" aria-label="About">
-      <div class="wrap">
+      <div class="wrap aside__top">
         <div>
           <span class="label">About</span>
-          <!-- Your own line, from the About page. -->
+          <!-- His own line, from the About page. -->
           <blockquote class="reveal">I am definitely that person who stops in grocery store aisles just to pick up a box and admire the packaging.</blockquote>
-          <ul class="now reveal" style="--d: 100ms">
+        </div>
+        <div class="reveal" style="--d: 100ms">
+          <ul class="now">
             <li><span class="label">Now</span><span>Graphic designer at RIPPL, working remotely</span></li>
             <li><span class="label">Based</span><span>Denver, Colorado</span></li>
-            <li><span class="label">Into</span><span>Information design: taking a lot of information and making it quick to read.</span></li>
+            <li><span class="label">Into</span><span>Information design</span></li>
           </ul>
-          <div class="aside__foot reveal" style="--d: 160ms">
+          <div class="aside__foot">
             <a class="btn" href="about.html">More about me</a>
             <a class="link-arrow u-line" href="Resume.pdf">Resume (PDF)</a>
           </div>
-        </div>
-        <div class="aside__mark reveal" aria-hidden="true">
-          <svg viewBox="176 80 236 428"><path class="ghost" style="display:none" d="M403.77,303.53c-4.05-7.61-11.58-12.81-20.14-13.89l-169.32-21.4,43.26-85.82,26.47,21.91c2.87,2.37,6.38,3.56,9.88,3.56s7.02-1.19,9.88-3.56l26.47-21.91,39.59,78.54c3.85,7.64,13.18,10.72,20.82,6.86,7.64-3.85,10.72-13.17,6.86-20.82l-69.72-138.3c-6.49-12.88-19.48-20.88-33.91-20.88s-27.41,8-33.91,20.88l-76.21,151.16c-3.88,7.7-3.78,16.85.27,24.46,4.05,7.61,11.58,12.81,20.14,13.89l169.32,21.4-41.96,83.22-27.78-22.99c-5.73-4.75-14.03-4.75-19.77,0l-27.78,22.99-39.49-78.32c-3.85-7.64-13.17-10.72-20.82-6.86-7.64,3.85-10.72,13.17-6.86,20.82l70.92,140.69c6.49,12.88,19.48,20.88,33.91,20.88s27.41-8,33.91-20.88l76.21-151.17c3.88-7.7,3.78-16.84-.27-24.46ZM293.93,118.83c1.6,0,4.54.5,6.22,3.83l15.82,31.38-22.04,18.24-22.04-18.24,15.82-31.38c1.68-3.33,4.62-3.83,6.22-3.83ZM293.93,469.03c-1.6,0-4.54-.5-6.22-3.83l-17.13-33.97,23.35-19.33,23.35,19.33-17.13,33.97c-1.68,3.33-4.62,3.83-6.22,3.83Z"/><path class="base" pathLength="1" d="M403.77,303.53c-4.05-7.61-11.58-12.81-20.14-13.89l-169.32-21.4,43.26-85.82,26.47,21.91c2.87,2.37,6.38,3.56,9.88,3.56s7.02-1.19,9.88-3.56l26.47-21.91,39.59,78.54c3.85,7.64,13.18,10.72,20.82,6.86,7.64-3.85,10.72-13.17,6.86-20.82l-69.72-138.3c-6.49-12.88-19.48-20.88-33.91-20.88s-27.41,8-33.91,20.88l-76.21,151.16c-3.88,7.7-3.78,16.85.27,24.46,4.05,7.61,11.58,12.81,20.14,13.89l169.32,21.4-41.96,83.22-27.78-22.99c-5.73-4.75-14.03-4.75-19.77,0l-27.78,22.99-39.49-78.32c-3.85-7.64-13.17-10.72-20.82-6.86-7.64,3.85-10.72,13.17-6.86,20.82l70.92,140.69c6.49,12.88,19.48,20.88,33.91,20.88s27.41-8,33.91-20.88l76.21-151.17c3.88-7.7,3.78-16.84-.27-24.46ZM293.93,118.83c1.6,0,4.54.5,6.22,3.83l15.82,31.38-22.04,18.24-22.04-18.24,15.82-31.38c1.68-3.33,4.62-3.83,6.22-3.83ZM293.93,469.03c-1.6,0-4.54-.5-6.22-3.83l-17.13-33.97,23.35-19.33,23.35,19.33-17.13,33.97c-1.68,3.33-4.62,3.83-6.22,3.83Z"/></svg>
         </div>
       </div>
     </section>
@@ -288,7 +310,6 @@
   <footer class="footer">
     <div class="wrap">
       <a class="footer__brand" href="index.html"><svg class="mark" viewBox="0 0 236 428" aria-hidden="true"><use href="assets/logo/mark.svg#m"/></svg><span class="label">© <span data-year>2026</span> Devin Sanders · Denver, Colorado</span></a>
-      <span class="label footer__sign" title="The contour lines on the homepage are this mountain"><span class="coord">39.5826° N 105.6688° W</span> · Mt. Bierstadt, 14,060 ft · My first fourteener</span>
       <ul class="label">
         <li><a class="u-line" href="https://www.linkedin.com/in/devin-sanders-6a43a41b6/" rel="noopener">LinkedIn</a></li>
         <li><a class="u-line" href="Resume.pdf">Resume</a></li>

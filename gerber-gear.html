@@ -4,14 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gerber Gear — Structural Packaging — Devin Sanders</title>
-  <meta name="description" content="Laser-cut kraft packaging for three Gerber field tools: a pocket knife, a camp hatchet and utility paracord. By Devin Sanders.">
-  <meta property="og:title" content="Gerber Gear — Structural Packaging">
-  <meta property="og:description" content="Laser-cut kraft packaging for three field tools, with a retail display and a collector box.">
+  <meta name="description" content="Kraft packaging for three Gerber field tools: a pocket knife, a camp hatchet and utility paracord. A school project by Devin Sanders.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Devin Sanders">
+  <meta property="og:title" content="Gerber Gear — Structural Packaging — Devin Sanders">
+  <meta property="og:description" content="Kraft packaging for three Gerber field tools: a pocket knife, a camp hatchet and utility paracord. A school project by Devin Sanders.">
+  <meta property="og:url" content="https://bysanders.com/gerber-gear">
+  <meta property="og:image" content="https://bysanders.com/GerberGear/GG-Hero.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#1C221D">
   <link rel="icon" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wdth,wght@62..125,500..900&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="assets/manifest.js" defer></script>
@@ -21,7 +30,7 @@
        Forest floor and kraft board. The page moves like opening the box:
        product first, then how it is built (the dielines), then the store shelf.
        Guest face: Archivo, the face used on the packaging. */
-    body.p-gerber { --night: #1C221D; --paper: #EFE9DE; --kraft: #C6A574; --kraft-2: #B38F5C; --ink: #1F241F; --ink-soft: rgba(31, 36, 31, .66); --rule: rgba(31, 36, 31, .2); --accent: #E0582A; --f-guest: 'Archivo', var(--f-sans); background: var(--paper); color: var(--ink); }
+    body.p-gerber { --night: #1C221D; --paper: #EFE9DE; --kraft: #C6A574; --kraft-2: #B38F5C; --ink: #1F241F; --ink-soft: rgba(31, 36, 31, .66); --rule: rgba(31, 36, 31, .2); --accent: #8A6A3C; --f-guest: 'Archivo', var(--f-sans); --f-body: 'Archivo', var(--f-sans); background: var(--paper); color: var(--ink); }
     .g-h { font-family: var(--f-guest); font-weight: 800; font-stretch: 75%; text-transform: uppercase; line-height: .9; letter-spacing: -.005em; margin: 0; }
     .p-gerber .tone-dark { background: var(--night); }
     .g-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 110px); }
@@ -40,15 +49,11 @@
     @media (max-width: 900px) { .g-unit { grid-template-columns: 1fr; } .g-unit__text { position: relative; top: 0; } }
 
     /* Dielines on kraft: the flat construction drawings */
-    .g-dielines { background: #34373A; color: #F2EEE6; --ink-soft: rgba(242, 238, 230, .72); } /* onyx */
-    .g-dielines .label { color: rgba(242, 238, 230, .7); }
-    .g-dielines__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 24px); }
+    .g-dielines { background: #E2D9C8; color: var(--ink); --ink-soft: rgba(31, 36, 31, .7); --rule: rgba(31, 36, 31, .2); } /* a step darker than the page */
+    .g-dielines__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 56px); align-items: center; }
     .g-dielines__row figure { margin: 0; }
-    /* Printed sheets laid on a dark table: the white reads as paper, not as a box */
-    .g-dielines__row img { aspect-ratio: 3 / 2; object-fit: contain; width: 100%; background: #F6F2EA; padding: clamp(10px, 1.2vw, 18px); box-shadow: 0 30px 50px -24px rgba(0, 0, 0, .7), 0 2px 0 rgba(0, 0, 0, .25); transform: rotate(var(--r, 0deg)); transition: transform var(--t-med) var(--ease); }
-    .g-dielines__row figure:nth-child(1) img { --r: -1.4deg; } .g-dielines__row figure:nth-child(2) img { --r: .8deg; } .g-dielines__row figure:nth-child(3) img { --r: -.6deg; }
-    .g-dielines__row figure:hover img { --r: 0deg; transform: rotate(0) translateY(-6px); }
-    .g-dielines__row figcaption { color: rgba(242, 238, 230, .78); margin-top: 18px; }
+    .g-dielines__row img { width: 100%; height: auto; filter: drop-shadow(0 14px 18px rgba(31, 36, 31, .18)); }
+    .g-dielines__row figcaption { color: var(--ink-soft); margin-top: 18px; }
     @media (max-width: 900px) { .g-dielines__row { grid-template-columns: 1fr; } }
 
     .g-bleed { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
@@ -64,6 +69,9 @@
     .g-unbox-sec { padding-bottom: clamp(48px, 6vw, 90px); }
     .g-unbox img { width: 100%; object-fit: cover; }
     @media (max-width: 900px) { .g-unbox { grid-template-columns: 1fr; } .g-unbox__main, .g-unbox__main img { height: auto; } }
+    .g-family { margin: 0 auto; max-width: 1080px; }
+    .g-family img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .g-family figcaption { margin-top: 14px; color: var(--ink-soft); }
   </style>
 </head>
 <body class="p-gerber">
@@ -84,22 +92,33 @@
       <div class="p-hero__media" style="view-transition-name: hero-gerber"><img src="GerberGear/GG-Hero.webp" alt="Gerber kraft packaging resting on a forest floor" fetchpriority="high"></div>
       <div class="p-hero__body">
         <div class="p-hero__kicker"><span class="label" style="color: var(--kraft)">03 / Packaging</span><span class="label">School project</span></div>
-        <h1 class="display display--xl" id="title">Gerber Gear</h1>
+        <h1 class="display p-title" id="title">Gerber Gear</h1>
         <p class="label" style="margin: 18px 0 clamp(28px, 5vh, 52px); color: rgba(255,255,255,.82); font-size: 14px;">Structural packaging · Prototyping · Retail display</p>
-        <dl class="meta" style="border-color: rgba(255,255,255,.2)">
-          <div><dt class="label">Brand</dt><dd>Gerber Gear</dd></div>
-          <div><dt class="label">Products</dt><dd>Knife · Hatchet · Paracord</dd></div>
-          <div><dt class="label">Material</dt><dd>Cardboard · heavy paper stock</dd></div>
-          <div><dt class="label">Year</dt><dd>2026</dd></div>
-        </dl>
+        <dl class="meta" style="border-color: rgba(255,255,255,.2)"><div><dt class="label">Client</dt><dd>School project</dd></div><div><dt class="label">Year</dt><dd>2024</dd></div><div><dt class="label">Products</dt><dd>Knife · Hatchet · Paracord</dd></div><div><dt class="label">Material</dt><dd>Cardboard · heavy paper stock</dd></div></dl>
       </div>
     </section>
 
-    <section class="section case-intro" data-tone="light" aria-label="Overview">
+    <section class="section brief" data-tone="light" aria-label="Overview">
+      <div class="wrap brief__grid">
+        <div>
+          <p class="lede brief__lede reveal">A school project: packaging for three Gerber tools that each sell on their own and stack into one set.</p>
+          <div class="brief__note reveal" style="--d: 120ms"><span class="label label--accent">The problem</span><p>Most outdoor gear comes in a plastic clamshell. You can’t recycle it, and you can’t really get a feel for the tool through it.</p></div>
+          <div class="brief__stats reveal" style="--d: 180ms"><div><b>3</b><span>packages, one per tool</span></div><div><b>1</b><span>counter display for the set</span></div><div><b>3</b><span>dielines, all built by hand</span></div></div>
+          <p class="brief__foot reveal" style="--d: 220ms">Not affiliated with Gerber. The tools and the hatchet sheath are theirs; the packaging is mine.</p>
+        </div>
+        <div class="reveal" style="--d: 200ms">
+          <span class="label">What I did</span>
+          <ol class="role-list" style="margin-top: 16px;"><li>Designed the structure and graphics for all three packages</li><li>Built every piece as a working prototype from cardboard and heavy paper</li><li>Laser-engraved the layered insert that holds the knife</li><li>Designed a counter display that holds the whole set</li></ol>
+        </div>
+      </div>
+    </section>
+
+    <section data-tone="light" aria-label="The family" style="padding-bottom: clamp(20px, 3vw, 40px);">
       <div class="wrap">
-        <!-- DRAFT COPY: check it sounds like you. -->
-        <p class="case-intro__lede reveal">Packaging for three Gerber field tools, a knife, a hatchet and a paracord spool, made to sell on their own and bundle as one set.</p>
-        <div class="case-intro__grid"><div class="ci reveal" style="--d: 0ms"><span class="ci__n">01</span><span class="label">The problem</span><p>Outdoor gear usually ships in plastic clamshells that can’t be recycled and hide what the tool feels like.</p></div><div class="ci reveal" style="--d: 90ms"><span class="ci__n">02</span><span class="label">Built from</span><p>Cardboard for the display and unboxing, thick paper stock for the packages. Every piece was a working prototype.</p></div><div class="ci reveal" style="--d: 180ms"><span class="ci__n">03</span><span class="label">Good to know</span><p>A school project. I’m not affiliated with Gerber: the tools, hatchet and sheath included, are theirs. The packaging is mine.</p></div></div>
+        <figure class="g-family" data-gallery>
+          <div class="reveal-img"><img src="GerberGear/GG-Packages.webp" alt="All three Gerber packages together on the forest floor" loading="lazy" data-lightbox></div>
+          <figcaption class="cap">The family: knife, hatchet and paracord, side by side.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -120,7 +139,7 @@
           </div>
         </article>
         <article class="g-unit">
-          <div class="g-unit__text"><div class="g-unit__no">03</div><span class="label">Spool sleeve</span><h2 class="g-h" style="font-size: clamp(30px, 3.4vw, 56px); margin-top: 10px;">Utility<br>Paracord</h2><p>A wraparound sleeve that locks around a 550 cord spool and leaves the cord exposed, so you can feel it on the shelf.</p></div>
+          <div class="g-unit__text"><div class="g-unit__no">03</div><span class="label">Spool sleeve</span><h2 class="g-h" style="font-size: clamp(30px, 3.4vw, 56px); margin-top: 10px;">Utility<br>Paracord</h2><p>A sleeve that wraps around the paracord spool and leaves the cord showing, so you can touch it on the shelf.</p></div>
           <div class="g-unit__media" data-gallery>
             <div class="wide reveal-img"><img src="GerberGear/GG-Paracord1.webp" alt="Paracord spool sleeve" loading="lazy" data-lightbox></div>
             <div class="wide reveal-img" data-from="left"><img src="GerberGear/GG-Paracord2.webp" alt="Paracord sleeve texture detail" loading="lazy" data-lightbox></div>
@@ -129,10 +148,10 @@
       </div>
     </section>
 
-    <section class="section g-dielines" data-tone="dark" aria-labelledby="die-title">
+    <section class="section g-dielines" data-tone="light" aria-labelledby="die-title">
       <div class="wrap">
         <div class="sec-head">
-          <h2 class="g-h" id="die-title" style="font-size: clamp(44px, 6vw, 110px);">Flat, before<br>it’s a box</h2>
+          <h2 class="g-h" id="die-title" style="font-size: clamp(44px, 6vw, 110px); letter-spacing: .02em;">Flat, before<br>it’s a box</h2>
           <p>The dielines for all three, flat before anything is folded or glued.</p>
         </div>
         <div class="g-dielines__row" data-gallery>
@@ -148,7 +167,7 @@
       <div class="g-bleed__body">
         <span class="label g-chip">On the shelf</span>
         <h2 class="g-h" id="pos-title" style="font-size: clamp(40px, 5vw, 92px); margin: 12px 0 14px;">Counter display</h2>
-        <p>A cardboard counter unit that holds all three tools, with tiered shelves so every package stays visible and easy to pick up.</p>
+        <p>A cardboard counter display for all three, with stepped shelves so you can see and grab each one.</p>
       </div>
     </section>
 
@@ -159,21 +178,17 @@
         <div class="g-unbox" data-gallery>
           <div class="reveal-img g-unbox__main"><img src="GerberGear/GG-Unboxing2.webp" alt="Master collector box opened" loading="lazy" data-lightbox></div>
           <div class="g-unbox__side">
-            <div class="reveal-img" data-from="left" style="--d: 120ms"><img src="GerberGear/Unboxing.gif" alt="Animation of the collector box being opened" loading="lazy" style="aspect-ratio: 1; object-fit: cover;"></div>
+            <div class="reveal-img" data-from="left" style="--d: 120ms"><video src="GerberGear/Unboxing.mp4" poster="GerberGear/Unboxing-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Animation of the collector box being opened" style="display: block; width: 100%; aspect-ratio: 1; object-fit: cover;"></video></div>
             <div class="reveal-img" data-from="left" style="--d: 200ms"><img src="GerberGear/GG-Unboxing1.webp" alt="Field insert note card from the collector box" loading="lazy" data-lightbox></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="g-bleed" data-tone="dark" aria-label="The family">
-      <img src="GerberGear/GG-Packages.webp" alt="All three Gerber packages together in the forest" loading="lazy">
-      <div class="g-bleed__body"><span class="label" style="color: var(--kraft)">The family</span></div>
-    </section>
 
     <a class="next" href="rexburg-rapids.html" data-tone="dark">
       <div class="next__media"><img src="RexburgRapids-Hero.webp" alt="" loading="lazy"></div>
-      <div class="next__body"><span class="label">Next · 04 / 06</span><p class="display display--l" style="margin-top: 12px;">Rexburg Rapids</p></div>
+      <div class="next__body"><span class="label">Next · 04 / 11</span><p class="display display--l" style="margin-top: 12px;">Rexburg Rapids</p></div>
     </a>
 
     <section class="contact" id="contact" data-tone="light" aria-labelledby="contact-title">
@@ -183,7 +198,6 @@
   <footer class="footer">
     <div class="wrap">
       <a class="footer__brand" href="index.html"><svg class="mark" viewBox="0 0 236 428" aria-hidden="true"><use href="assets/logo/mark.svg#m"/></svg><span class="label">© <span data-year>2026</span> Devin Sanders · Denver, Colorado</span></a>
-      <span class="label footer__sign" title="The contour lines on the homepage are this mountain"><span class="coord">39.5826° N 105.6688° W</span> · Mt. Bierstadt, 14,060 ft · My first fourteener</span>
       <ul class="label">
         <li><a class="u-line" href="https://www.linkedin.com/in/devin-sanders-6a43a41b6/" rel="noopener">LinkedIn</a></li>
         <li><a class="u-line" href="Resume.pdf">Resume</a></li>

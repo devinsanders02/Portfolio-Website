@@ -5,13 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Work — Devin Sanders</title>
   <meta name="description" content="Every project by Devin Sanders: Amazon storefronts and infographics, packaging, brand identity, editorial and motion design.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Devin Sanders">
   <meta property="og:title" content="Work — Devin Sanders">
-  <meta property="og:description" content="Amazon storefronts and infographics, packaging, brand identity, editorial and motion design.">
+  <meta property="og:description" content="Every project by Devin Sanders: Amazon storefronts and infographics, packaging, brand identity, editorial and motion design.">
+  <meta property="og:url" content="https://bysanders.com/work">
+  <meta property="og:image" content="https://bysanders.com/assets/og/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F4F5F7">
   <link rel="icon" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="assets/manifest.js" defer></script>
@@ -26,7 +32,8 @@
     .index li[hidden] { display: none; }
     .index .i-tag { color: var(--accent); }
     .w-group { margin-top: clamp(64px, 8vw, 120px); }
-    .w-group[hidden] { display: none; }
+    .w-group[hidden], .index[hidden] { display: none; }
+    .w-group.is-first { margin-top: 0; }
   </style>
 </head>
 <body>
@@ -64,20 +71,20 @@
       <div class="wrap">
         <ul class="index">
           <li data-tags="client ecommerce"><a href="wandrd.html"><img class="i-bg" src="WANDRD-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">01</span><span class="i-name">WANDRD</span><span class="i-disc">Amazon Brand Store &amp; infographics · <span class="i-tag">Client · RIPPL</span></span><span class="i-year label">2025</span><img class="i-thumb" src="WANDRD-Hero.webp" alt="" loading="lazy"></a></li>
-          <li data-tags="client ecommerce"><a href="kleenbore.html"><img class="i-bg" src="assets/kleenbore/aplus-05.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">02</span><span class="i-name">KleenBore</span><span class="i-disc">Amazon infographic system · <span class="i-tag">Client · RIPPL</span></span><span class="i-year label">2026</span></a></li>
-          <li data-tags="packaging"><a href="gerber-gear.html"><img class="i-bg" src="GerberGear/GG-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">03</span><span class="i-name">Gerber Gear</span><span class="i-disc">Structural packaging</span><span class="i-year label">2026</span><img class="i-thumb" src="GerberGear/GG-Hero.webp" alt="" loading="lazy"></a></li>
+          <li data-tags="client ecommerce"><a href="kleenbore.html"><img class="i-bg" src="assets/kleenbore/hero-saf400.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">02</span><span class="i-name">KleenBore</span><span class="i-disc">Amazon infographic system · <span class="i-tag">Client · RIPPL</span></span><span class="i-year label">2025</span><img class="i-thumb" src="assets/kleenbore/hero-saf400.webp" alt="" loading="lazy"></a></li>
+          <li data-tags="packaging"><a href="gerber-gear.html"><img class="i-bg" src="GerberGear/GG-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">03</span><span class="i-name">Gerber Gear</span><span class="i-disc">Structural packaging</span><span class="i-year label">2024</span><img class="i-thumb" src="GerberGear/GG-Hero.webp" alt="" loading="lazy"></a></li>
           <li data-tags="identity"><a href="rexburg-rapids.html"><img class="i-bg" src="RexburgRapids-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">04</span><span class="i-name">Rexburg Rapids</span><span class="i-disc">Brand identity</span><span class="i-year label">2026</span><img class="i-thumb" src="RexburgRapids-Hero.webp" alt="" loading="lazy"></a></li>
-          <li data-tags="editorial"><a href="about-face.html"><img class="i-bg" src="AboutFace/AF-Hero2.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">05</span><span class="i-name">AboutFace</span><span class="i-disc">Editorial typography</span><span class="i-year label">2026</span><img class="i-thumb" src="AboutFace/AF-Hero2.webp" alt="" loading="lazy"></a></li>
+          <li data-tags="editorial"><a href="kindred-roots.html"><img class="i-bg" src="KindredRoots/KindredRoots-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">05</span><span class="i-name">Kindred Roots</span><span class="i-disc">Magazine layout</span><span class="i-year label">2025</span><img class="i-thumb" src="KindredRoots/KindredRoots-Hero.webp" alt="" loading="lazy"></a></li>
           <li data-tags="motion"><a href="motion-reel.html"><img class="i-bg" src="MotionReel/Motion-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">06</span><span class="i-name">Motion Reel</span><span class="i-disc">Motion design</span><span class="i-year label">2026</span><img class="i-thumb" src="MotionReel/Motion-Hero.webp" alt="" loading="lazy"></a></li>
-          <li data-tags="packaging"><a href="olly-packaging.html"><img class="i-bg" src="Olly/Olly-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">07</span><span class="i-name">Olly</span><span class="i-disc">Packaging extension</span><span class="i-year label">2026</span><img class="i-thumb" src="Olly/Olly-Hero.webp" alt="" loading="lazy"></a></li>
+          <li data-tags="packaging"><a href="olly-packaging.html"><img class="i-bg" src="Olly/Olly-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">07</span><span class="i-name">Olly</span><span class="i-disc">Packaging extension</span><span class="i-year label">2024</span><img class="i-thumb" src="Olly/Olly-Hero.webp" alt="" loading="lazy"></a></li>
           <li data-tags="identity client"><a href="identity-system.html"><img class="i-bg" src="Jared/IS-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">08</span><span class="i-name">Jared Christensen</span><span class="i-disc">Personal identity &amp; stationery</span><span class="i-year label">2026</span><img class="i-thumb" src="Jared/IS-Hero.webp" alt="" loading="lazy"></a></li>
-          <li data-tags="identity"><a href="analog-reboot.html"><img class="i-bg" src="AnalogReboot/AR-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">09</span><span class="i-name">Analog Reboot</span><span class="i-disc">Pattern design &amp; apparel</span><span class="i-year label">2026</span><img class="i-thumb" src="AnalogReboot/AR-Hero.webp" alt="" loading="lazy"></a></li>
-          <li data-tags="editorial"><a href="kindred-roots.html"><img class="i-bg" src="KindredRoots/KindredRoots-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">10</span><span class="i-name">Kindred Roots</span><span class="i-disc">Magazine layout</span><span class="i-year label">2026</span><img class="i-thumb" src="KindredRoots/KindredRoots-Hero.webp" alt="" loading="lazy"></a></li>
+          <li data-tags="identity"><a href="analog-reboot.html"><img class="i-bg" src="AnalogReboot/AR-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">09</span><span class="i-name">Analog Reboot</span><span class="i-disc">Pattern design &amp; apparel</span><span class="i-year label">2025</span><img class="i-thumb" src="AnalogReboot/AR-Hero.webp" alt="" loading="lazy"></a></li>
+          <li data-tags="editorial"><a href="about-face.html"><img class="i-bg" src="AboutFace/AF-Hero2.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">10</span><span class="i-name">AboutFace</span><span class="i-disc">Editorial typography</span><span class="i-year label">2025</span><img class="i-thumb" src="AboutFace/AF-Hero2.webp" alt="" loading="lazy"></a></li>
         </ul>
         <div class="w-group" data-group="ui">
           <div class="set-head"><h2 class="label label--accent">Interface design</h2><span class="label">Concepts, not shipped products</span></div>
           <ul class="index">
-          <li data-tags="ui"><a href="ui-ux.html"><img class="i-bg" src="UI-UX/iOS Thumbnail.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">11</span><span class="i-name">Interface concepts</span><span class="i-disc">UI / UX</span><span class="i-year label">2026</span><img class="i-thumb" src="UI-UX/iOS Thumbnail.webp" alt="" loading="lazy"></a></li>
+          <li data-tags="ui"><a href="ui-ux.html"><img class="i-bg" src="UI-UX/UI-Hero.webp" alt="" loading="lazy" decoding="async"><span class="i-num label">11</span><span class="i-name">Interface concepts</span><span class="i-disc">UI / UX</span><span class="i-year label">2025–26</span><img class="i-thumb" src="UI-UX/UI-Hero.webp" alt="" loading="lazy"></a></li>
           </ul>
         </div>
       </div>
@@ -90,7 +97,6 @@
   <footer class="footer">
     <div class="wrap">
       <a class="footer__brand" href="index.html"><svg class="mark" viewBox="0 0 236 428" aria-hidden="true"><use href="assets/logo/mark.svg#m"/></svg><span class="label">© <span data-year>2026</span> Devin Sanders · Denver, Colorado</span></a>
-      <span class="label footer__sign" title="The contour lines on the homepage are this mountain"><span class="coord">39.5826° N 105.6688° W</span> · Mt. Bierstadt, 14,060 ft · My first fourteener</span>
       <ul class="label">
         <li><a class="u-line" href="https://www.linkedin.com/in/devin-sanders-6a43a41b6/" rel="noopener">LinkedIn</a></li>
         <li><a class="u-line" href="Resume.pdf">Resume</a></li>
@@ -105,6 +111,10 @@
       const f = b.dataset.f;
       document.querySelectorAll('.index li').forEach(li => { li.hidden = f !== 'all' && !li.dataset.tags.split(' ').includes(f); });
       document.querySelectorAll('.w-group').forEach(g => { g.hidden = !g.querySelector('li:not([hidden])'); });
+      const main = document.querySelector('.wrap > .index');
+      const empty = !main.querySelector('li:not([hidden])');
+      main.hidden = empty;
+      document.querySelectorAll('.w-group').forEach(g => g.classList.toggle('is-first', empty));
     }));
   </script>
 </body>

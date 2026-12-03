@@ -5,13 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jared Christensen Identity — Devin Sanders</title>
   <meta name="description" content="A personal identity and stationery suite for a designer, built around an ellipsis wordmark.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Devin Sanders">
   <meta property="og:title" content="Jared Christensen Identity — Devin Sanders">
   <meta property="og:description" content="A personal identity and stationery suite for a designer, built around an ellipsis wordmark.">
+  <meta property="og:url" content="https://bysanders.com/identity-system">
+  <meta property="og:image" content="https://bysanders.com/Jared/IS-Hero.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F4F5F7">
   <link rel="icon" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="assets/manifest.js" defer></script>
@@ -67,6 +76,7 @@
     .jc-pal b { font-family: var(--f-cond); text-transform: uppercase; font-size: 24px; }
     .jc-pal .coord { font-size: 12.5px; }
     @media (max-width: 900px) { .jc-piece, .jc-std { grid-template-columns: 1fr; }  }
+    @media (max-width: 760px) { .p-jc .p-hero { background: #E63946; } .p-jc .p-hero__media img { object-fit: contain; object-position: 50% 30%; } }
   </style>
 </head>
 <body class="p-jc">
@@ -87,9 +97,23 @@
       <div class="p-hero__media"><img src="Jared/IS-Hero.webp" alt="Jared Christensen wordmark" fetchpriority="high"></div>
       <div class="p-hero__body">
         <div class="p-hero__kicker"><span class="label">08 / Client · Identity</span></div>
-        <h1 class="display fit" id="title" style="--chars: 17">Jared Christensen</h1>
+        <h1 class="display p-title" id="title">Jared Christensen</h1>
         <p class="label" style="margin: 18px 0 clamp(28px, 5vh, 52px); color: rgba(255,255,255,.85); font-size: 14px;">Personal identity · Stationery · Guidelines</p>
-        <dl class="meta" style="border-color: rgba(255,255,255,.22)"><div><dt class="label">Client</dt><dd>Jared Christensen</dd></div><div><dt class="label">Scope</dt><dd>Wordmark &amp; stationery</dd></div><div><dt class="label">Colour</dt><dd>Marathon Red</dd></div><div><dt class="label">Year</dt><dd>2026</dd></div></dl>
+        <dl class="meta" style="border-color: rgba(255,255,255,.22)"><div><dt class="label">Client</dt><dd>Jared Christensen</dd></div><div><dt class="label">Year</dt><dd>2026</dd></div><div><dt class="label">Scope</dt><dd>Wordmark &amp; stationery</dd></div><div><dt class="label">Color</dt><dd>Marathon Red</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="section brief" data-tone="light" aria-label="Overview">
+      <div class="wrap brief__grid">
+        <div>
+          <p class="lede brief__lede reveal">An identity for a designer, built around the idea that the work is never really done.</p>
+          <div class="brief__note reveal" style="--d: 120ms"><span class="label label--accent">The idea</span><p>The wordmark ends in an ellipsis, a “to be continued”. The stationery takes it into print with Marathon Red, black and white, a strict grid and a monospace for the small details.</p></div>
+          <div class="brief__stats reveal" style="--d: 180ms"><div><b>1</b><span>wordmark, ending in an ellipsis</span></div><div><b>3</b><span>colors, nothing else</span></div><div><b>3</b><span>stationery pieces on one grid</span></div></div>
+        </div>
+        <div class="reveal" style="--d: 200ms">
+          <span class="label">What I did</span>
+          <ol class="role-list" style="margin-top: 16px;"><li>Designed the wordmark</li><li>Designed the business cards, envelope, invoice and letterhead</li><li>Put together the brand guidelines</li></ol>
+        </div>
       </div>
     </section>
 
@@ -98,10 +122,7 @@
         <span class="label jc-code">The idea</span>
         <h2 class="jc-big reveal" id="jc-idea">Plenty more in the works<span class="jc-dots" aria-hidden="true"><i></i><i></i><i></i></span></h2>
         <!-- DRAFT COPY: rewritten plainly from your old page. Change anything that doesn't sound like you. -->
-        <div class="jc-why reveal" style="--d: 120ms">
-          <p class="lede">A personal identity for a designer, built around one idea: the work is never finished.</p>
-          <p>The wordmark ends in an ellipsis, a “to be continued”. The stationery takes it into print with Marathon Red, black and white, a strict grid and a monospace for the small details.</p>
-        </div>
+        
       </div>
     </section>
     <section class="jc-red" data-tone="dark" aria-label="Stationery suite">
@@ -121,7 +142,7 @@
       <div class="wrap jc-std">
         <div>
           <span class="label jc-code">Standards</span>
-          <h2 class="h2" id="jc-std" style="margin: 12px 0 28px; color: #fff;">Three colours, nothing else</h2>
+          <h2 class="h2" id="jc-std" style="margin: 12px 0 28px; color: #fff;">Three colors, nothing else</h2>
           <ul class="jc-pal">
             <li style="background: #E63946;"><b>Marathon Red</b><span class="coord">#E63946 · PMS 1795 C</span></li>
             <li style="background: #000; outline: 1px solid rgba(255,255,255,.2);"><b>Black</b><span class="coord">#000000 · Process black</span></li>
@@ -135,7 +156,7 @@
 
     <a class="next" href="analog-reboot.html" data-tone="dark">
       <div class="next__media"><img src="AnalogReboot/AR-Hero.webp" alt="" loading="lazy"></div>
-      <div class="next__body"><span class="label">Next · More work</span><p class="display display--l" style="margin-top: 12px;">Analog Reboot</p></div>
+      <div class="next__body"><span class="label">Next · 09 / 11</span><p class="display display--l" style="margin-top: 12px;">Analog Reboot</p></div>
     </a>
 
     <section class="contact" id="contact" data-tone="light" aria-labelledby="contact-title">
@@ -146,7 +167,6 @@
   <footer class="footer">
     <div class="wrap">
       <a class="footer__brand" href="index.html"><svg class="mark" viewBox="0 0 236 428" aria-hidden="true"><use href="assets/logo/mark.svg#m"/></svg><span class="label">© <span data-year>2026</span> Devin Sanders · Denver, Colorado</span></a>
-      <span class="label footer__sign" title="The contour lines on the homepage are this mountain"><span class="coord">39.5826° N 105.6688° W</span> · Mt. Bierstadt, 14,060 ft · My first fourteener</span>
       <ul class="label">
         <li><a class="u-line" href="https://www.linkedin.com/in/devin-sanders-6a43a41b6/" rel="noopener">LinkedIn</a></li>
         <li><a class="u-line" href="Resume.pdf">Resume</a></li>

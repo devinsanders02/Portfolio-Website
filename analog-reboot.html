@@ -5,13 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Analog Reboot — Devin Sanders</title>
   <meta name="description" content="Twelve surface patterns sampled from vintage electronics, applied to apparel and accessories.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Devin Sanders">
   <meta property="og:title" content="Analog Reboot — Devin Sanders">
   <meta property="og:description" content="Twelve surface patterns sampled from vintage electronics, applied to apparel and accessories.">
+  <meta property="og:url" content="https://bysanders.com/analog-reboot">
+  <meta property="og:image" content="https://bysanders.com/AnalogReboot/AR-Hero.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F4F5F7">
   <link rel="icon" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="assets/manifest.js" defer></script>
@@ -30,21 +36,16 @@
     .mw-bleed__body { position: relative; z-index: 2; padding: 0 var(--gutter) clamp(28px, 6vh, 64px); }
     .mw-bleed__body .label { color: rgba(255, 255, 255, .78); }
     @media (max-width: 900px) { .mw-intro { grid-template-columns: 1fr; } }
-    /* The pattern line's own colours: cream ground, deep blue for type, and the stripe colours as accents. No black, no house orange. */
+    /* The pattern line's own colors: cream ground, deep blue for type, and the stripe colors as accents. No black, no house orange. */
     body.p-ar { --paper: #F7F2E6; --paper-2: #EDE6D4; --ink: #14254F; --ink-soft: rgba(20, 37, 79, .7); --rule: rgba(20, 37, 79, .18); --accent: #3D7CFF; --night: #14254F; --ar-red: #E0503C; --ar-yellow: #F2B33D; --ar-green: #4E9A5B; --ar-blue: #3D7CFF; --ar-pink: #F9968D; --ar-olive: #C5CA57; background: var(--paper); color: var(--ink); }
     .ar-dark { background: #14254F; }
-    .p-ar .case-intro .ci:nth-child(1) { border-color: var(--ar-red); } .p-ar .case-intro .ci:nth-child(1) .ci__n { color: var(--ar-red); }
-    .p-ar .case-intro .ci:nth-child(2) { border-color: var(--ar-yellow); } .p-ar .case-intro .ci:nth-child(2) .ci__n { color: #D69A22; }
-    .p-ar .case-intro .ci:nth-child(3) { border-color: var(--ar-green); } .p-ar .case-intro .ci:nth-child(3) .ci__n { color: var(--ar-green); }
+    .p-ar .case-intro .ci:nth-child(1) { border-left: 4px solid var(--ar-red); padding-left: 14px; } .p-ar .case-intro .ci:nth-child(1) .ci__n { color: var(--ar-red); }
+    .p-ar .case-intro .ci:nth-child(2) { border-left: 4px solid var(--ar-yellow); padding-left: 14px; } .p-ar .case-intro .ci:nth-child(2) .ci__n { color: #D69A22; }
+    .p-ar .case-intro .ci:nth-child(3) { border-left: 4px solid var(--ar-green); padding-left: 14px; } .p-ar .case-intro .ci:nth-child(3) .ci__n { color: var(--ar-green); }
     .ar-pal { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); min-height: clamp(260px, 38vh, 420px); }
     .ar-pal li { list-style: none; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; color: #fff; transform-origin: 50% 100%; }
     .ar-pal li b { font-family: var(--f-cond); font-weight: 700; font-size: clamp(18px, 1.6vw, 26px); text-transform: uppercase; line-height: 1; }
     .ar-pal li span { font-size: 13px; margin-top: 6px; opacity: .85; }
-    @media (prefers-reduced-motion: no-preference) {
-      .js .ar-pal li { transform: scaleY(.15); transition: transform 900ms var(--ease); }
-      .js .ar-pal.is-in li { transform: none; }
-      .js .ar-pal li:nth-child(2) { transition-delay: 70ms; } .js .ar-pal li:nth-child(3) { transition-delay: 140ms; } .js .ar-pal li:nth-child(4) { transition-delay: 210ms; } .js .ar-pal li:nth-child(5) { transition-delay: 280ms; } .js .ar-pal li:nth-child(6) { transition-delay: 350ms; }
-    }
     @media (max-width: 760px) { .ar-pal { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ar-pal li { min-height: 150px; } }
     .ar-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; background: rgba(247, 242, 230, .14); }
     .ar-grid figure { margin: 0; position: relative; background: #14254F; }
@@ -59,6 +60,7 @@
     .ar-bento figcaption { position: absolute; left: 10px; bottom: 10px; font-family: var(--f-label); font-weight: 600; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; background: rgba(255, 255, 255, .92); color: var(--ink); padding: 4px 7px; }
     @media (max-width: 760px) { .ar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ar-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 44vw; } .ar-bento figure, .ar-bento .ar-b0, .ar-bento .ar-b1 { grid-column: span 1; grid-row: span 1; } }
 
+    @media (max-width: 760px) { .p-ar .p-hero { background: #F7F2E6; } .p-ar .p-hero__media img { object-fit: contain; object-position: 50% 30%; } }
   </style>
 </head>
 <body class="p-ar">
@@ -79,17 +81,23 @@
       <div class="p-hero__media"><img src="AnalogReboot/AR-Hero.webp" alt="Analog Reboot patterns" fetchpriority="high"></div>
       <div class="p-hero__body">
         <div class="p-hero__kicker"><span class="label">09 / Pattern design</span></div>
-        <h1 class="display fit" id="title" style="--chars: 13">Analog Reboot</h1>
+        <h1 class="display p-title" id="title">Analog Reboot</h1>
         <p class="label" style="margin: 18px 0 clamp(28px, 5vh, 52px); color: rgba(255,255,255,.85); font-size: 14px;">Surface pattern · Apparel · Accessories</p>
-        <dl class="meta" style="border-color: rgba(255,255,255,.22)"><div><dt class="label">Patterns</dt><dd>12</dd></div><div><dt class="label">Source</dt><dd>Vintage electronics</dd></div><div><dt class="label">Applied to</dt><dd>Apparel &amp; carry goods</dd></div><div><dt class="label">Year</dt><dd>2026</dd></div></dl>
+        <dl class="meta" style="border-color: rgba(255,255,255,.22)"><div><dt class="label">Client</dt><dd>Concept</dd></div><div><dt class="label">Year</dt><dd>2025</dd></div><div><dt class="label">Source</dt><dd>Vintage electronics</dd></div><div><dt class="label">Applied to</dt><dd>Apparel &amp; carry goods</dd></div></dl>
       </div>
     </section>
 
-    <section class="section case-intro" data-tone="light" aria-label="Overview">
-      <div class="wrap">
-        <!-- DRAFT COPY: check it sounds like you. -->
-        <p class="case-intro__lede reveal">Twelve surface patterns sampled from old electronics, made into a small apparel and accessories line.</p>
-        <div class="case-intro__grid"><div class="ci reveal" style="--d: 0ms"><span class="ci__n">01</span><span class="label">The source</span><p>Cassette tape, circuit boards and CRT scan lines.</p></div><div class="ci reveal" style="--d: 90ms"><span class="ci__n">02</span><span class="label">The repeats</span><p>Each one is built as a repeat, so it can run across a jacket, a hat or a pair of socks.</p></div><div class="ci reveal" style="--d: 180ms"><span class="ci__n">03</span><span class="label">The collection</span><p>Every pattern gets its own code, AR-001 to AR-012, so the set reads like a collection.</p></div></div>
+    <section class="section brief" data-tone="light" aria-label="Overview">
+      <div class="wrap brief__grid">
+        <div>
+          <p class="lede brief__lede reveal">Twelve patterns pulled from old electronics, made into a small apparel and accessories line.</p>
+          <div class="brief__note reveal" style="--d: 120ms"><span class="label label--accent">Where they come from</span><p>Cassette tape, circuit boards and the scan lines on old CRT screens.</p></div>
+          <div class="brief__stats reveal" style="--d: 180ms"><div><b>12</b><span>patterns</span></div><div><b>6</b><span>colors shared across the set</span></div><div><b>1</b><span>collection, AR-001 to AR-012</span></div></div>
+        </div>
+        <div class="reveal" style="--d: 200ms">
+          <span class="label">What I did</span>
+          <ol class="role-list" style="margin-top: 16px;"><li>Drew all twelve patterns as seamless repeats</li><li>Built one color palette that every pattern pulls from</li><li>Gave each pattern its own code so the set reads as a collection</li><li>Mocked them up on hats, jackets, socks, slings and skate decks</li></ol>
+        </div>
       </div>
     </section>
     <section class="section ar-dark" data-tone="dark" aria-labelledby="ar-p">
@@ -98,22 +106,11 @@
         <div class="ar-grid" data-gallery><figure class="reveal" style="--d: 0ms"><img src="AnalogReboot/AR-Pattern1.webp" alt="Retro Blueprint pattern" loading="lazy" decoding="async" data-lightbox><figcaption><span class="coord">AR-001</span>Retro Blueprint</figcaption></figure><figure class="reveal" style="--d: 60ms"><img src="AnalogReboot/AR-Pattern2.webp" alt="Polaroid Archive pattern" loading="lazy" decoding="async" data-lightbox><figcaption><span class="coord">AR-002</span>Polaroid Archive</figcaption></figure><figure class="reveal" style="--d: 120ms"><img src="AnalogReboot/AR-Pattern3.webp" alt="Signal Arc pattern" loading="lazy" decoding="async" data-lightbox><figcaption><span class="coord">AR-003</span>Signal Arc</figcaption></figure><figure class="reveal" style="--d: 180ms"><img src="AnalogReboot/AR-Pattern4.webp" alt="Signal Sweep pattern" loading="lazy" decoding="async" data-lightbox><figcaption><span class="coord">AR-004</span>Signal Sweep</figcaption></figure><figure class="reveal" style="--d: 0ms"><img src="AnalogReboot/AR-Pattern5.webp" alt="Mag Tape Repeat pattern" loading="lazy" decoding="async" data-lightbox><figcaption><span class="coord">AR-005</span>Mag Tape Repeat</figcaption></figure><figure class="reveal" style="--d: 60ms"><img src="AnalogReboot/AR-Pattern6.webp" alt="Playback Grid pattern" loading="lazy" decoding="async" data-lightbox><figcaption><span class="coord">AR-006</span>Playback Grid</figcaption></figure><figure class="reveal" style="--d: 120ms"><img src="AnalogReboot/AR-Pattern7.webp" alt="Node Line pattern" loading="lazy" decoding="async" data-lightbox><figcaption><span class="coord">AR-007</span>Node Line</figcaption></figure><figure class="reveal" style="--d: 180ms"><img src="AnalogReboot/AR-Pattern8.webp" alt="Ivory Circuit pattern" loading="lazy" decoding="async" data-lightbox><figcaption><span class="coord">AR-008</span>Ivory Circuit</figcaption></figure><figure class="reveal" style="--d: 0ms"><img src="AnalogReboot/AR-Pattern9.webp" alt="Blue Circuit pattern" loading="lazy" decoding="async" data-lightbox><figcaption><span class="coord">AR-009</span>Blue Circuit</figcaption></figure><figure class="reveal" style="--d: 60ms"><img src="AnalogReboot/AR-Pattern10.webp" alt="Midnight Circuit pattern" loading="lazy" decoding="async" data-lightbox><figcaption><span class="coord">AR-010</span>Midnight Circuit</figcaption></figure><figure class="reveal" style="--d: 120ms"><img src="AnalogReboot/AR-Pattern11.webp" alt="Frequency Grain pattern" loading="lazy" decoding="async" data-lightbox><figcaption><span class="coord">AR-011</span>Frequency Grain</figcaption></figure><figure class="reveal" style="--d: 180ms"><img src="AnalogReboot/AR-Pattern12.webp" alt="Color Horizon pattern" loading="lazy" decoding="async" data-lightbox><figcaption><span class="coord">AR-012</span>Color Horizon</figcaption></figure></div>
       </div>
     </section>
-    <section class="story" data-tone="dark" aria-labelledby="ar-a">
-      <div class="story__bg"><img fetchpriority="low" src="AnalogReboot/AR-Pattern1.webp" alt="" decoding="async"></div>
-      <div class="wrap story__head"><span class="label">Applied</span><h2 class="display display--l" id="ar-a" style="margin-top: 12px;">On things</h2><p>The patterns, out in the world: hats, slings, socks and decks.</p></div>
-      <div class="story__row" data-gallery><figure class="reveal" style="--d: 0ms"><img src="AnalogReboot/AR-Application-1.webp" alt="Bucket hat" loading="eager" decoding="async" data-lightbox><figcaption>Bucket hat</figcaption></figure><figure class="reveal" style="--d: 70ms"><img src="AnalogReboot/AR-Application-8.webp" alt="Windbreakers" loading="eager" decoding="async" data-lightbox><figcaption>Windbreakers</figcaption></figure><figure class="reveal" style="--d: 140ms"><img src="AnalogReboot/AR-Application-12.webp" alt="Carry goods" loading="eager" decoding="async" data-lightbox><figcaption>Carry goods</figcaption></figure><figure class="reveal" style="--d: 210ms"><img src="AnalogReboot/AR-Application-2.webp" alt="Crossbody sling" loading="eager" decoding="async" data-lightbox><figcaption>Crossbody sling</figcaption></figure><figure class="reveal" style="--d: 280ms"><img src="AnalogReboot/AR-Application-3.webp" alt="Air freshener" loading="eager" decoding="async" data-lightbox><figcaption>Air freshener</figcaption></figure><figure class="reveal" style="--d: 350ms"><img src="AnalogReboot/AR-Application-4.webp" alt="Apparel" loading="eager" decoding="async" data-lightbox><figcaption>Apparel</figcaption></figure><figure class="reveal" style="--d: 420ms"><img src="AnalogReboot/AR-Application-5.webp" alt="Socks" loading="eager" decoding="async" data-lightbox><figcaption>Socks</figcaption></figure><figure class="reveal" style="--d: 490ms"><img src="AnalogReboot/AR-Application-6.webp" alt="Bandana" loading="eager" decoding="async" data-lightbox><figcaption>Bandana</figcaption></figure><figure class="reveal" style="--d: 560ms"><img src="AnalogReboot/AR-Application-7.webp" alt="Skate deck" loading="eager" decoding="async" data-lightbox><figcaption>Skate deck</figcaption></figure><figure class="reveal" style="--d: 630ms"><img src="AnalogReboot/AR-Application-9.webp" alt="Applied" loading="eager" decoding="async" data-lightbox></figure><figure class="reveal" style="--d: 700ms"><img src="AnalogReboot/AR-Application-10.webp" alt="Applied" loading="eager" decoding="async" data-lightbox></figure><figure class="reveal" style="--d: 770ms"><img src="AnalogReboot/AR-Application-11.webp" alt="Applied" loading="eager" decoding="async" data-lightbox></figure></div>
-    </section>
-
-    <a class="next" href="kindred-roots.html" data-tone="dark">
-      <div class="next__media"><img src="KindredRoots/KindredRoots-Hero.webp" alt="" loading="lazy"></div>
-      <div class="next__body"><span class="label">Next · More work</span><p class="display display--l" style="margin-top: 12px;">Kindred Roots</p></div>
-    </a>
-
-    <section class="section--tight" data-tone="light" aria-labelledby="ar-palette" style="padding-bottom: 0;">
+    <section class="section--tight" data-tone="light" aria-labelledby="ar-palette" style="padding-top: 0;">
       <div class="wrap">
         <div class="set-head"><h2 class="label label--accent" id="ar-palette">The palette</h2><span class="label">Pulled from the patterns</span></div>
       </div>
-      <ol class="ar-pal reveal" aria-label="Analog Reboot colours">
+      <ol class="ar-pal reveal" aria-label="Analog Reboot colors">
         <li style="background: #14254F;"><b>Deep blue</b><span>#14254F</span></li>
         <li style="background: #3D7CFF;"><b>Signal blue</b><span>#3D7CFF</span></li>
         <li style="background: #4E9A5B;"><b>Circuit green</b><span>#4E9A5B</span></li>
@@ -123,6 +120,18 @@
       </ol>
     </section>
 
+    <section class="story" data-tone="dark" aria-labelledby="ar-a">
+      <div class="story__bg"><img fetchpriority="low" src="AnalogReboot/AR-Pattern1.webp" alt="" decoding="async"></div>
+      <div class="wrap story__head"><span class="label">Applied</span><h2 class="display display--l" id="ar-a" style="margin-top: 12px;">On things</h2><p>The patterns, out in the world: hats, slings, socks and decks.</p></div>
+      <div class="story__row" data-gallery><figure class="reveal" style="--d: 0ms"><img src="AnalogReboot/AR-Application-1.webp" alt="Bucket hat" loading="eager" decoding="async" data-lightbox><figcaption>Bucket hat</figcaption></figure><figure class="reveal" style="--d: 70ms"><img src="AnalogReboot/AR-Application-8.webp" alt="Windbreakers" loading="eager" decoding="async" data-lightbox><figcaption>Windbreakers</figcaption></figure><figure class="reveal" style="--d: 140ms"><img src="AnalogReboot/AR-Application-12.webp" alt="Carry goods" loading="eager" decoding="async" data-lightbox><figcaption>Carry goods</figcaption></figure><figure class="reveal" style="--d: 210ms"><img src="AnalogReboot/AR-Application-2.webp" alt="Crossbody sling" loading="eager" decoding="async" data-lightbox><figcaption>Crossbody sling</figcaption></figure><figure class="reveal" style="--d: 280ms"><img src="AnalogReboot/AR-Application-3.webp" alt="Air freshener" loading="eager" decoding="async" data-lightbox><figcaption>Air freshener</figcaption></figure><figure class="reveal" style="--d: 350ms"><img src="AnalogReboot/AR-Application-4.webp" alt="Apparel" loading="eager" decoding="async" data-lightbox><figcaption>Apparel</figcaption></figure><figure class="reveal" style="--d: 420ms"><img src="AnalogReboot/AR-Application-5.webp" alt="Socks" loading="eager" decoding="async" data-lightbox><figcaption>Socks</figcaption></figure><figure class="reveal" style="--d: 490ms"><img src="AnalogReboot/AR-Application-6.webp" alt="Bandana" loading="eager" decoding="async" data-lightbox><figcaption>Bandana</figcaption></figure><figure class="reveal" style="--d: 560ms"><img src="AnalogReboot/AR-Application-7.webp" alt="Skate deck" loading="eager" decoding="async" data-lightbox><figcaption>Skate deck</figcaption></figure><figure class="reveal" style="--d: 630ms"><img src="AnalogReboot/AR-Application-9.webp" alt="Applied" loading="eager" decoding="async" data-lightbox></figure><figure class="reveal" style="--d: 700ms"><img src="AnalogReboot/AR-Application-10.webp" alt="Applied" loading="eager" decoding="async" data-lightbox></figure><figure class="reveal" style="--d: 770ms"><img src="AnalogReboot/AR-Application-11.webp" alt="Applied" loading="eager" decoding="async" data-lightbox></figure></div>
+    </section>
+
+    <a class="next" href="about-face.html" data-tone="dark">
+      <div class="next__media"><img src="AboutFace/AF-Hero2.webp" alt="" loading="lazy"></div>
+      <div class="next__body"><span class="label">Next · 10 / 11</span><p class="display display--l" style="margin-top: 12px;">AboutFace</p></div>
+    </a>
+
+
     <section class="contact" id="contact" data-tone="light" aria-labelledby="contact-title">
       <div class="wrap"><h2 class="label" id="contact-title">Say hello</h2><p style="margin: 18px 0 0;"><a class="contact__mail" href="mailto:devin.sanders02@gmail.com">devin.sanders02@gmail.com</a></p></div>
     </section>
@@ -131,7 +140,6 @@
   <footer class="footer">
     <div class="wrap">
       <a class="footer__brand" href="index.html"><svg class="mark" viewBox="0 0 236 428" aria-hidden="true"><use href="assets/logo/mark.svg#m"/></svg><span class="label">© <span data-year>2026</span> Devin Sanders · Denver, Colorado</span></a>
-      <span class="label footer__sign" title="The contour lines on the homepage are this mountain"><span class="coord">39.5826° N 105.6688° W</span> · Mt. Bierstadt, 14,060 ft · My first fourteener</span>
       <ul class="label">
         <li><a class="u-line" href="https://www.linkedin.com/in/devin-sanders-6a43a41b6/" rel="noopener">LinkedIn</a></li>
         <li><a class="u-line" href="Resume.pdf">Resume</a></li>

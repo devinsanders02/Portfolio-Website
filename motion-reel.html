@@ -5,13 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Motion Reel — Devin Sanders</title>
   <meta name="description" content="A motion design reel by Devin Sanders: kinetic typography and logo animation made in After Effects.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Devin Sanders">
   <meta property="og:title" content="Motion Reel — Devin Sanders">
-  <meta property="og:description" content="Kinetic type and logo animation, made in After Effects.">
+  <meta property="og:description" content="A motion design reel by Devin Sanders: kinetic typography and logo animation made in After Effects.">
+  <meta property="og:url" content="https://bysanders.com/motion-reel">
+  <meta property="og:image" content="https://bysanders.com/MotionReel/Motion-Hero.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#050506">
   <link rel="icon" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Bungee&family=Share+Tech&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Share+Tech&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="assets/manifest.js" defer></script>
@@ -39,6 +48,11 @@
     .mr-break { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) clamp(14px, 2vw, 32px); }
     .mr-break-head { max-width: 62ch; margin-bottom: clamp(28px, 4vw, 56px); border-top: 1px solid var(--rule); padding-top: 18px; }
     .mr-break-h { font-family: var(--f-cond); font-weight: 700; text-transform: uppercase; font-size: clamp(40px, 5vw, 84px); line-height: .92; margin: 10px 0 0; }
+    .mr-final { margin: clamp(70px, 9vw, 130px) 0 0; }
+    .mr-final__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-bottom: 20px; }
+    .mr-final__head .label { flex-basis: 100%; }
+    .mr-final__head p { margin: 0; color: var(--ink-soft); }
+    .mr-final video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; }
     .mr-break-head p { margin: 12px 0 0; color: var(--ink-soft); }
     .mr-break h3 { font-family: var(--f-cond); text-transform: uppercase; font-size: clamp(22px, 2vw, 32px); margin: 4px 0 4px; }
     .mr-break .label { display: block; margin-top: 16px; color: var(--accent); }
@@ -50,7 +64,8 @@
 
     /* Motion: Bungee headings and Share Tech text (its original pair) */
     .p-mr main > section:not(.p-hero):not(.contact):not(.ui-head):not(.screen) { --f-cond: 'Bungee', sans-serif; --f-label: 'Share Tech', sans-serif; --f-guest: 'Bungee', sans-serif; --f-num: 'Share Tech', sans-serif; }
-    .p-mr main > section:not(.p-hero):not(.contact):not(.ui-head):not(.screen) p { font-family: 'Share Tech', sans-serif; font-size: 1.05em; }
+    .p-mr main > section:not(.p-hero):not(.contact):not(.ui-head):not(.screen) p:not(.lede) { font-family: 'Share Tech', sans-serif; font-size: 1.05em; }
+    .p-mr .brief__lede { font-family: 'Share Tech', sans-serif; font-size: clamp(26px, 2.7vw, 46px); line-height: 1.12; }
     .p-mr main > section:not(.p-hero):not(.contact):not(.ui-head):not(.screen) :is(h2, h3) { font-weight: 400; letter-spacing: 0; }
     /* the hero title stays in Barlow Condensed, as it was */
   </style>
@@ -58,7 +73,7 @@
 <body class="p-mr">
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav" data-tone="dark">
-    <a class="nav__brand" href="index.html" aria-label="Devin Sanders, home"><svg class="mark" viewBox="0 0 236 428" aria-hidden="true"><use href="assets/logo/mark.svg#m"/></svg><span class="nav__name">Devin Sanders</span><span class="nav__coord">06 / Motion</span></a>
+    <a class="nav__brand" href="index.html" aria-label="Devin Sanders, home"><svg class="mark" viewBox="0 0 236 428" aria-hidden="true"><use href="assets/logo/mark.svg#m"/></svg><span class="nav__name">Devin Sanders</span><span class="nav__coord">06 / Motion Reel</span></a>
     <nav aria-label="Main"><ul class="nav__links">
       <li><a href="work.html"><span class="idx">01</span><span class="txt">Work</span></a></li>
       <li><a href="about.html"><span class="idx">02</span><span class="txt">About</span></a></li>
@@ -76,16 +91,22 @@
         <button class="screen__play" type="button" aria-label="Play the reel"><span>▶ Play reel · 0:38</span></button>
       </div>
       <div class="screen__head">
-        <div><span class="label label--accent">06 / Motion</span><h1 class="display display--xl" id="title" style="margin-top: 10px;">Motion Reel</h1></div>
-        <p class="label">After Effects · Illustrator · 2026</p>
+        <div><span class="label label--accent">06 / Motion</span><h1 class="display p-title" id="title" style="margin-top: 10px;">Motion Reel</h1></div>
+        <dl class="meta" style="border-color: rgba(255,255,255,.2); margin-top: 22px;"><div><dt class="label">Client</dt><dd>School project</dd></div><div><dt class="label">Year</dt><dd>2026</dd></div><div><dt class="label">Tools</dt><dd>After Effects · Illustrator</dd></div><div><dt class="label">Length</dt><dd>0:38 reel · 0:10 bumper</dd></div></dl>
       </div>
     </section>
 
-    <section class="section" data-tone="dark" aria-label="About the reel">
-      <div class="wrap mr-notes">
-        <!-- Your existing copy, trimmed. -->
-        <div class="reveal"><span class="label label--accent">What’s in it</span><p>Brand identity animation, type moving through space, and pacing that follows the beat. Every transition is timed to keep things moving.</p></div>
-        <div class="reveal" style="--d: 120ms"><span class="label label--accent">How it’s made</span><p>After Effects and Illustrator, with a lot of attention on easing curves, kinetic type, logos that morph, and cuts that follow the audio.</p></div>
+    <section class="section brief tone-dark" data-tone="dark" aria-label="Overview" style="--ink-soft: rgba(255,255,255,.68); --rule: rgba(255,255,255,.16);">
+      <div class="wrap brief__grid">
+        <div>
+          <p class="lede brief__lede reveal">A reel of logo animation and kinetic type, with every cut timed to the music.</p>
+          <div class="brief__note reveal" style="--d: 120ms"><span class="label label--accent">Where it came from</span><p>A 13-week After Effects class. The reel pulls snippets from my projects and from the exercises we did along the way, each one meant to teach a different part of the program. Most of my time went into the easing, honestly.</p></div>
+          <div class="brief__stats reveal" style="--d: 180ms"><div><b>13</b><span>weeks learning After Effects</span></div><div><b>10+</b><span>exercises along the way</span></div><div><b>3</b><span>projects, the Tron bumper was the third</span></div></div>
+        </div>
+        <div class="reveal" style="--d: 200ms">
+          <span class="label">What I did</span>
+          <ol class="role-list" style="margin-top: 16px;"><li>Designed and animated every piece in the reel</li><li>Built logos up from their parts so they assemble on screen</li><li>Mapped video onto surfaces in 3D space</li><li>Storyboarded and cut animatics before the final pass</li></ol>
+        </div>
       </div>
     </section>
 
@@ -104,7 +125,7 @@
         <div class="mr-break-head">
           <span class="label label--accent">Breakdown · the Tron piece</span>
           <h2 class="mr-break-h" id="break-title">From the animatic</h2>
-          <p>I storyboarded it first, then cut an animatic: a rough pass of still frames to get the timing right before anything moved smoothly. The glow and light effects came last. These four frames are from that animatic stage.</p>
+          <p>I storyboarded it first, then cut an animatic: a rough pass of still frames to get the timing right before anything moved smoothly. The glow and light effects came last. These four frames are from the animatic, and not all of them made it into the final cut.</p>
         </div>
         <ol class="mr-break" data-gallery>
           <li class="reveal"><div class="slot on-dark" data-asset="mo-break-1" data-zoom></div><span class="label">01</span><h3>The bike draws in</h3><p>Lines of light trace out the bike.</p></li>
@@ -112,12 +133,16 @@
           <li class="reveal"><div class="slot on-dark" data-asset="mo-break-3" data-zoom></div><span class="label">03</span><h3>The type</h3><p>The letters, built from the same lines as the bikes.</p></li>
           <li class="reveal" style="--d: 100ms"><div class="slot on-dark" data-asset="mo-break-4" data-zoom></div><span class="label">04</span><h3>The logo lands</h3><p>Where everything settles: the logo, in cool blue.</p></li>
         </ol>
+        <figure class="mr-final reveal" id="final-bumper">
+          <div class="mr-final__head"><span class="label label--accent">The finished piece</span><h3 class="mr-break-h" style="font-size: clamp(30px, 3.4vw, 56px);">The final bumper</h3><p>All 10 seconds, with sound.</p></div>
+          <video src="MotionReel/TRON-Bumper.mp4" poster="MotionReel/TRON-Bumper-poster.webp" controls playsinline preload="none" aria-label="The finished Tron-style AMC+ bumper, 10 seconds"></video>
+        </figure>
       </div>
     </section>
 
     <a class="next" href="olly-packaging.html" data-tone="dark">
       <div class="next__media"><img src="Olly/Olly-Hero.webp" alt="" loading="lazy"></div>
-      <div class="next__body"><span class="label">Next · More work</span><p class="display display--l" style="margin-top: 12px;">Olly</p></div>
+      <div class="next__body"><span class="label">Next · 07 / 11</span><p class="display display--l" style="margin-top: 12px;">Olly</p></div>
     </a>
 
     <section class="contact" id="contact" data-tone="dark" aria-labelledby="contact-title">
@@ -127,7 +152,6 @@
   <footer class="footer">
     <div class="wrap">
       <a class="footer__brand" href="index.html"><svg class="mark" viewBox="0 0 236 428" aria-hidden="true"><use href="assets/logo/mark.svg#m"/></svg><span class="label">© <span data-year>2026</span> Devin Sanders · Denver, Colorado</span></a>
-      <span class="label footer__sign" title="The contour lines on the homepage are this mountain"><span class="coord">39.5826° N 105.6688° W</span> · Mt. Bierstadt, 14,060 ft · My first fourteener</span>
       <ul class="label">
         <li><a class="u-line" href="https://www.linkedin.com/in/devin-sanders-6a43a41b6/" rel="noopener">LinkedIn</a></li>
         <li><a class="u-line" href="Resume.pdf">Resume</a></li>

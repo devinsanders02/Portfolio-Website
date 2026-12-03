@@ -10,20 +10,25 @@
   /* --------------------------------------------------------- project picker
      After the big "Next" link: every project, so nobody is forced down one path. */
   const PROJECTS = [
-    ['wandrd.html', 'WANDRD', 'assets/thumbs/wandrd.webp'], ['kleenbore.html', 'KleenBore', 'assets/thumbs/kleenbore.webp'],
-    ['gerber-gear.html', 'Gerber Gear', 'assets/thumbs/gerber-gear.webp'], ['rexburg-rapids.html', 'Rexburg Rapids', 'assets/thumbs/rexburg-rapids.webp'],
-    ['about-face.html', 'AboutFace', 'assets/thumbs/about-face.webp'], ['motion-reel.html', 'Motion Reel', 'assets/thumbs/motion-reel.webp'],
-    ['olly-packaging.html', 'Olly', 'assets/thumbs/olly-packaging.webp'], ['identity-system.html', 'Jared Christensen', 'assets/thumbs/identity-system.webp'],
-    ['analog-reboot.html', 'Analog Reboot', 'assets/thumbs/analog-reboot.webp'], ['kindred-roots.html', 'Kindred Roots', 'assets/thumbs/kindred-roots.webp'],
+    ['wandrd.html', 'WANDRD', 'assets/thumbs/wandrd.webp'],
+    ['kleenbore.html', 'KleenBore', 'assets/thumbs/kleenbore.webp'],
+    ['gerber-gear.html', 'Gerber Gear', 'assets/thumbs/gerber-gear.webp'],
+    ['rexburg-rapids.html', 'Rexburg Rapids', 'assets/thumbs/rexburg-rapids.webp'],
+    ['kindred-roots.html', 'Kindred Roots', 'assets/thumbs/kindred-roots.webp'],
+    ['motion-reel.html', 'Motion Reel', 'assets/thumbs/motion-reel.webp'],
+    ['olly-packaging.html', 'Olly', 'assets/thumbs/olly-packaging.webp'],
+    ['identity-system.html', 'Jared Christensen', 'assets/thumbs/identity-system.webp'],
+    ['analog-reboot.html', 'Analog Reboot', 'assets/thumbs/analog-reboot.webp'],
+    ['about-face.html', 'AboutFace', 'assets/thumbs/about-face.webp'],
     ['ui-ux.html', 'Interface concepts', 'assets/thumbs/ui-ux.webp'],
   ];
   const nextLink = $('main > a.next');
   if (nextLink) {
-    const here = location.pathname.split('/').pop() || 'index.html';
+    const here = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') + '.html';
     const nav = document.createElement('nav');
     nav.className = 'picker'; nav.setAttribute('aria-label', 'All projects');
     nav.innerHTML = '<div class="wrap"><div class="picker__head"><span class="label label--accent">Or pick any project</span><a class="label u-line" href="work.html">All work</a></div><ul>' +
-      PROJECTS.map(([u, n, img]) => `<li><a href="${u}"${u === here ? ' aria-current="page"' : ''}><img src="${img}" alt="" loading="lazy" decoding="async"><b>${n}</b></a></li>`).join('') + '</ul></div>';
+      PROJECTS.filter(([u]) => u !== here).map(([u, n, img]) => `<li><a href="${u}"><img src="${img}" alt="" loading="lazy" decoding="async"><b>${n}</b></a></li>`).join('') + '</ul></div>';
     nextLink.after(nav);
   }
 
@@ -158,9 +163,10 @@
   // Where a section sits in the page when nothing is stuck (sticky rects stop moving once stuck)
   function flowTop(el) {
     if (!el.classList.contains('chap')) return el.getBoundingClientRect().top + scrollY;
-    const box = el.parentElement.getBoundingClientRect().top + scrollY;
-    let y = box; for (const c of el.parentElement.children) { if (c === el) break; y += c.offsetHeight; }
-    return y;
+    const par = el.parentElement, cs = getComputedStyle(par);
+    let y = par.getBoundingClientRect().top + scrollY + parseFloat(cs.paddingTop);
+    for (const c of par.children) { if (c === el) break; const m = getComputedStyle(c); y += c.offsetHeight + parseFloat(m.marginTop) + parseFloat(m.marginBottom); }
+    return y - (el.classList.contains('card') ? el.offsetHeight * 0 : 0);
   }
   function chapProgress() {
     if (reduce || !chaps.length) return;
@@ -288,5 +294,31 @@
 
   /* ----------------------------------------------------------------- misc */
   $$('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
+
+  /* ------------------------------------------------- copy email on click */
+  const toast = document.createElement('div');
+  toast.className = 'toast'; toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toast);
+  let toastT;
+  const say = msg => { toast.textContent = msg; toast.classList.add('is-on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('is-on'), 1800); };
+  const copy = async text => {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+      const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} t.remove(); return ok;
+    }
+  };
+  $$('a[href^="mailto:"]').forEach(a => {
+    const addr = a.getAttribute('href').slice(7).split('?')[0];
+    a.title = 'Click to copy ' + addr;
+    a.addEventListener('click', async e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      if (await copy(addr)) say('Email copied'); else location.href = a.href;
+    });
+    if (a.classList.contains('contact__mail')) {
+      const hint = document.createElement('p'); hint.className = 'label contact__hint'; hint.textContent = 'Click to copy';
+      a.closest('p, div').after(hint);
+    }
+  });
   if (new URLSearchParams(location.search).has('clean')) doc.classList.add('hide-interim');
 })();
