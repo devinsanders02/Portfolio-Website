@@ -49,9 +49,7 @@
     .g-dielines__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 24px); }
     .g-dielines__row figure { margin: 0; }
     /* Printed sheets laid on a dark table: the white reads as paper, not as a box */
-    .g-dielines__row img { aspect-ratio: 3 / 2; object-fit: contain; width: 100%; background: #F6F2EA; padding: clamp(10px, 1.2vw, 18px); box-shadow: 0 30px 50px -24px rgba(0, 0, 0, .7), 0 2px 0 rgba(0, 0, 0, .25); transform: rotate(var(--r, 0deg)); transition: transform var(--t-med) var(--ease); }
-    .g-dielines__row figure:nth-child(1) img { --r: -1.4deg; } .g-dielines__row figure:nth-child(2) img { --r: .8deg; } .g-dielines__row figure:nth-child(3) img { --r: -.6deg; }
-    .g-dielines__row figure:hover img { --r: 0deg; transform: rotate(0) translateY(-6px); }
+    .g-dielines__row img { aspect-ratio: 3 / 2; object-fit: contain; width: 100%; background: #F6F2EA; padding: clamp(10px, 1.2vw, 18px); box-shadow: 0 30px 50px -24px rgba(0, 0, 0, .7), 0 2px 0 rgba(0, 0, 0, .25); }
     .g-dielines__row figcaption { color: rgba(242, 238, 230, .78); margin-top: 18px; }
     @media (max-width: 900px) { .g-dielines__row { grid-template-columns: 1fr; } }
 
@@ -99,11 +97,18 @@
       </div>
     </section>
 
-    <section class="section case-intro" data-tone="light" aria-label="Overview">
-      <div class="wrap">
-        <!-- DRAFT COPY: check it sounds like you. -->
-        <p class="case-intro__lede reveal">Packaging for three Gerber field tools, a knife, a hatchet and a paracord spool, made to sell on their own and bundle as one set.</p>
-        <div class="case-intro__grid"><div class="ci reveal" style="--d: 0ms"><span class="ci__n">01</span><span class="label">The problem</span><p>Most outdoor gear comes in plastic clamshells. They can’t be recycled and you can’t really get a feel for the tool.</p></div><div class="ci reveal" style="--d: 90ms"><span class="ci__n">02</span><span class="label">Built from</span><p>Cardboard for the display and the unboxing, thick paper stock for the packages. I built every piece as a prototype.</p></div><div class="ci reveal" style="--d: 180ms"><span class="ci__n">03</span><span class="label">Good to know</span><p>A school project. I’m not affiliated with Gerber: the tools, hatchet and sheath included, are theirs. The packaging is mine.</p></div></div>
+    <section class="section brief" data-tone="light" aria-label="Overview">
+      <div class="wrap brief__grid">
+        <div>
+          <p class="lede brief__lede reveal">A school project: packaging for three Gerber tools that each sell on their own and stack into one set.</p>
+          <div class="brief__note reveal" style="--d: 120ms"><span class="label label--accent">The problem</span><p>Most outdoor gear comes in a plastic clamshell. You can’t recycle it, and you can’t really get a feel for the tool through it.</p></div>
+          <div class="brief__stats reveal" style="--d: 180ms"><div><b>3</b><span>packages, one per tool</span></div><div><b>1</b><span>counter display for the set</span></div><div><b>3</b><span>dielines, all built by hand</span></div></div>
+          <p class="brief__foot reveal" style="--d: 220ms">Not affiliated with Gerber. The tools, hatchet and sheath are theirs; the packaging is mine.</p>
+        </div>
+        <div class="reveal" style="--d: 200ms">
+          <span class="label">What I did</span>
+          <ol class="role-list" style="margin-top: 16px;"><li>Designed the structure and graphics for all three packages</li><li>Built every piece as a working prototype from cardboard and heavy paper</li><li>Laser-engraved the layered insert that holds the knife</li><li>Designed a counter display that holds the whole set</li></ol>
+        </div>
       </div>
     </section>
 
@@ -136,7 +141,7 @@
     <section class="section g-dielines" data-tone="dark" aria-labelledby="die-title">
       <div class="wrap">
         <div class="sec-head">
-          <h2 class="g-h" id="die-title" style="font-size: clamp(44px, 6vw, 110px);">Flat, before<br>it’s a box</h2>
+          <h2 class="g-h" id="die-title" style="font-size: clamp(44px, 6vw, 110px); letter-spacing: .02em;">Flat, before<br>it’s a box</h2>
           <p>The dielines for all three, flat before anything is folded or glued.</p>
         </div>
         <div class="g-dielines__row" data-gallery>
@@ -163,7 +168,7 @@
         <div class="g-unbox" data-gallery>
           <div class="reveal-img g-unbox__main"><img src="GerberGear/GG-Unboxing2.webp" alt="Master collector box opened" loading="lazy" data-lightbox></div>
           <div class="g-unbox__side">
-            <div class="reveal-img" data-from="left" style="--d: 120ms"><img src="GerberGear/Unboxing.gif" alt="Animation of the collector box being opened" loading="lazy" style="aspect-ratio: 1; object-fit: cover;"></div>
+            <div class="reveal-img" data-from="left" style="--d: 120ms"><video src="GerberGear/Unboxing.mp4" poster="GerberGear/Unboxing-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Animation of the collector box being opened" style="display: block; width: 100%; aspect-ratio: 1; object-fit: cover;"></video></div>
             <div class="reveal-img" data-from="left" style="--d: 200ms"><img src="GerberGear/GG-Unboxing1.webp" alt="Field insert note card from the collector box" loading="lazy" data-lightbox></div>
           </div>
         </div>

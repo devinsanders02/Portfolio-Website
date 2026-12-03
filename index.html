@@ -53,27 +53,39 @@
     .more { padding: clamp(90px, 12vw, 170px) 0 clamp(60px, 8vw, 110px); }
     .more__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; margin-bottom: clamp(28px, 4vw, 56px); }
 
-    /* Chapters 02-06: each one slides up over the last, image held still inside it (a wipe). */
-    .chap { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: #fff; background: var(--night); --p: 1; --cover: 0; }
-    .js .chap { --p: 0; }
-    .chap__media { position: absolute; inset: 0; transform: translate3d(0, calc((1 - var(--p)) * -42vh), 0); }
-    .chap__media img, .chap__media .slot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .chap__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 14, 20, 0) 35%, rgba(10, 14, 20, .74) 100%); }
-    .chap::before { content: ''; position: absolute; inset: 0; z-index: 4; background: #000; opacity: calc(var(--cover) * .55); pointer-events: none; }
-    .chap__over { position: absolute; left: var(--gutter); right: var(--gutter); top: calc(var(--nav-h) + 8px); display: flex; justify-content: space-between; z-index: 2; }
-    .chap__over .label { color: rgba(255, 255, 255, .72); }
-    .chap__title { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(28px, 6vh, 64px); z-index: 2; }
-    .chap .stage__info { opacity: 1; transform: none; }
-    .chap .slot.is-empty { justify-content: center; align-items: center; text-align: center; color: #E9EDF2; background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(255, 255, 255, .05) 10px 11px), #1B2530; outline: 0; }
-    /* Titles sit on one line and are sized from their own length, so long names never overflow. */
-    @media (prefers-reduced-motion: reduce) { .chap__media { transform: none; } .chap::before { display: none; } }
+    /* Project deck: cards stick under the nav and stack; the one being covered shrinks back a little. */
+    .deck { padding: clamp(24px, 4vw, 56px) 0 clamp(40px, 6vw, 90px); }
+    .card { position: sticky; top: calc(var(--nav-h) + 12px + var(--i) * 8px); height: calc(100vh - var(--nav-h) - 36px); height: calc(100svh - var(--nav-h) - 36px); min-height: 520px; margin: 0 var(--gutter) clamp(40px, 8vh, 90px); --p: 1; --cover: 0; }
+    .js .card { --p: 0; }
+    .card__in { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 3.5vw, 64px); align-items: center; padding: clamp(24px, 3.5vw, 56px); border-radius: 14px; background: var(--bg); color: var(--fg); overflow: hidden; transform-origin: 50% 0; transform: scale(calc(1 - var(--cover) * .06)); filter: brightness(calc(1 - var(--cover) * .35)); box-shadow: 0 -10px 40px -20px rgba(0, 0, 0, .35); }
+    .card__text { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+    .card__text .label { color: color-mix(in srgb, var(--fg) 62%, transparent); }
+    .card__no { color: var(--ac) !important; }
+    .card__title { margin: 0; font-family: var(--f-cond); font-weight: 700; text-transform: uppercase; font-size: clamp(48px, 5.6vw, 104px); line-height: .88; letter-spacing: -.005em; }
+    .card__text p { margin: 0; max-width: 32ch; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.4; }
+    .card__cta { margin-top: 10px; display: inline-flex; gap: 10px; align-items: center; padding: 12px 20px; border-radius: 999px; background: var(--fg); color: var(--bg); font-family: var(--f-label); font-weight: 600; font-size: 14.5px; letter-spacing: .1em; text-transform: uppercase; transition: background-color var(--t-fast) linear, color var(--t-fast) linear; }
+    .card__cta i { font-style: normal; transition: transform var(--t-med) var(--ease); }
+    .card:hover .card__cta { background: var(--ac); color: #fff; }
+    .card:hover .card__cta i { transform: translateX(4px); }
+    .card__media { position: relative; align-self: center; aspect-ratio: 16 / 10; max-height: 100%; width: 100%; border-radius: 8px; overflow: hidden; }
+    .card__media img, .card__media .slot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1200ms var(--ease); }
+    .card:hover .card__media img { transform: scale(1.03); }
+    .card .stage__link { position: absolute; inset: 0; z-index: 5; }
+    .card .slot.is-empty { color: #E9EDF2; background: #1B2530; outline: 0; }
+    @media (min-width: 761px) { .card { margin-right: calc(var(--gutter) + 58px); } }
+    @media (max-width: 860px) {
+      .card { position: relative; top: 0; height: auto; min-height: 0; }
+      .card__in { grid-template-columns: 1fr; transform: none; filter: none; }
+      .card__media { order: -1; }
+    }
+    @media (prefers-reduced-motion: reduce) { .card { position: relative; top: 0; height: auto; } .card__in { transform: none; filter: none; } }
 
     /* Chapter rail: a small dark panel so it reads on any image, light or dark. */
     .rail { position: fixed; right: calc(var(--gutter) - 6px); top: 50%; z-index: 60; transform: translate(12px, -50%); display: grid; gap: 2px; padding: 10px 14px; border-radius: 6px; background: rgba(12, 17, 24, .66); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .5); color: #fff; opacity: 0; visibility: hidden; transition: opacity var(--t-med) var(--ease), transform var(--t-med) var(--ease), visibility 0s linear var(--t-med); }
     .rail.is-on { opacity: 1; visibility: visible; transform: translate(0, -50%); transition: opacity var(--t-med) var(--ease), transform var(--t-med) var(--ease); }
     .rail a { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 7px 0; font-size: 15px; }
     .rail b { font-family: var(--f-label); font-weight: 600; font-size: 13.5px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; max-width: 0; overflow: hidden; opacity: 0; transition: max-width var(--t-med) var(--ease), opacity var(--t-fast) linear; }
-    .rail a:hover b, .rail a:focus-visible b, .rail a.is-active b { max-width: 180px; opacity: 1; }
+    .rail a:hover b, .rail a:focus-visible b { max-width: 180px; opacity: 1; }
     .rail .num { font-weight: 700; opacity: .72; transition: opacity var(--t-fast) linear, color var(--t-fast) linear; }
     .rail a:hover .num { opacity: 1; }
     .rail a.is-active .num { opacity: 1; color: var(--accent); }
@@ -81,11 +93,13 @@
     .rail a.is-active::after { width: 30px; opacity: 1; background: var(--accent); }
     @media (max-width: 760px) { .rail { display: none; } }
 
-    .aside { position: relative; padding: clamp(90px, 11vw, 160px) 0 0; background: var(--ink); color: #EEF1F4; overflow: hidden; }
+    .aside { position: relative; padding: clamp(90px, 11vw, 160px) 0; background: var(--ink); color: #EEF1F4; overflow: hidden; }
     .aside__top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 110px); align-items: end; }
     .aside blockquote { margin: 22px 0 0; font-family: var(--f-sans); font-weight: 500; font-size: clamp(28px, 3.4vw, 54px); line-height: 1.06; letter-spacing: -.015em; max-width: 22ch; }
     .aside blockquote::before { content: '“'; display: block; font-family: var(--f-cond); font-weight: 700; font-size: 1.9em; line-height: .6; color: var(--accent); margin-bottom: .1em; }
     .aside .label { color: rgba(238, 241, 244, .6); }
+    .now .label { font-weight: 400; letter-spacing: .16em; font-size: 12px; color: rgba(238, 241, 244, .5); }
+    .now li > span:last-child { font-weight: 500; color: #fff; }
     .now { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, .16); }
     .now li { display: grid; grid-template-columns: 80px 1fr; gap: 16px; padding: 11px 0; line-height: 1.35; border-bottom: 1px solid rgba(255, 255, 255, .16); font-size: clamp(16px, 1.15vw, 19px); }
     .aside__foot { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 18px 36px; align-items: center; }
@@ -151,93 +165,85 @@
     </section>
 
     <span id="work" aria-hidden="true"></span>
-    <!-- 02 CHAPTERS: each frame opens to full-bleed as you scroll ---------->
-    <section class="stage" id="ch-wandrd" data-tone="dark" aria-labelledby="ch1">
-      <div class="stage__sticky">
-        <div class="stage__frame" style="view-transition-name: hero-wandrd"><div class="slot" data-asset="wan-hero" data-eager></div></div>
-        <div class="stage__ticks" aria-hidden="true"></div>
-        <div class="stage__over" aria-hidden="true"><span class="label">01 / 06</span><span class="label">Client work · RIPPL</span></div>
-        <div class="stage__title">
-          <h2 class="display fit" id="ch1" style="--chars:6">WANDRD</h2>
-          <div class="stage__info">
-            <span class="label">Amazon Brand Store · Infographics · 2025</span>
-            <p>Their Amazon Brand Store, the brand story, and infographics for the Rogue Sling V2.</p>
-            <span class="link-arrow">View project</span>
-          </div>
+    <!-- 02 WORK: a deck of project cards. Each slides up over the last. -->
+    <div class="chapters deck">
+    <section class="chap card" id="ch-wandrd" data-tone="light" aria-labelledby="ch1" style="--bg: #F1EEE9; --fg: #070707; --ac: #FF3F28; --i: 0;">
+      <div class="card__in">
+        <div class="card__text">
+          <span class="label card__no">01 / 06 · Client work · RIPPL</span>
+          <h2 class="card__title" id="ch1">WANDRD</h2>
+          <p>Their Amazon Brand Store, the brand story, and infographics for the Rogue Sling V2.</p>
+          <span class="label">Amazon Brand Store · Infographics</span>
+          <span class="card__cta">View project <i aria-hidden="true">→</i></span>
         </div>
-        <a class="stage__link" href="wandrd.html"><span class="sr-only">View the WANDRD project</span></a>
+        <div class="card__media" style="view-transition-name: hero-wandrd"><div class="slot" data-asset="wan-hero" data-eager></div></div>
       </div>
+      <a class="stage__link" href="wandrd.html"><span class="sr-only">View project: WANDRD</span></a>
     </section>
-
-    <div class="chapters">
-    <section class="chap" id="ch-kleenbore" data-tone="dark" aria-labelledby="ch2">
-      <div class="chap__media" style="view-transition-name: hero-kleenbore"><div class="slot" data-asset="kb-cover"></div></div>
-      <div class="chap__over" aria-hidden="true"><span class="label">02 / 06</span><span class="label">Client work · RIPPL</span></div>
-      <div class="chap__title">
-        <h2 class="display fit" id="ch2" style="--chars:9">KleenBore</h2>
-        <div class="stage__info">
-            <span class="label">Amazon infographic system · 2026</span>
-            <p>60+ listing images for a firearm-cleaning brand, all built off one template.</p>
-            <span class="link-arrow">View project</span>
-          </div>
+    <section class="chap card" id="ch-kleenbore" data-tone="dark" aria-labelledby="ch2" style="--bg: #151515; --fg: #FFFFFF; --ac: #E3343B; --i: 1;">
+      <div class="card__in">
+        <div class="card__text">
+          <span class="label card__no">02 / 06 · Client work · RIPPL</span>
+          <h2 class="card__title" id="ch2">KleenBore</h2>
+          <p>60+ listing images for a firearm-cleaning brand, all built off one template.</p>
+          <span class="label">Amazon infographic system</span>
+          <span class="card__cta">View project <i aria-hidden="true">→</i></span>
+        </div>
+        <div class="card__media" style="view-transition-name: hero-kleenbore"><div class="slot" data-asset="kb-cover"></div></div>
       </div>
-      <a class="stage__link" href="kleenbore.html"><span class="sr-only">View the KleenBore project</span></a>
+      <a class="stage__link" href="kleenbore.html"><span class="sr-only">View project: KleenBore</span></a>
     </section>
-
-    <section class="chap" id="ch-gerber" data-tone="dark" aria-labelledby="ch3">
-      <div class="chap__media" style="view-transition-name: hero-gerber"><img src="GerberGear/GG-Hero.webp" alt="Gerber kraft packaging on a forest floor" loading="lazy" decoding="async"></div>
-      <div class="chap__over" aria-hidden="true"><span class="label">03 / 06</span><span class="label">Packaging</span></div>
-      <div class="chap__title">
-        <h2 class="display fit" id="ch3" style="--chars:11">Gerber Gear</h2>
-        <div class="stage__info">
-            <span class="label">Structural packaging · 2026</span>
-            <p>Packaging for a knife, a hatchet and a paracord spool that bundle into one set.</p>
-            <span class="link-arrow">View project</span>
-          </div>
+    <section class="chap card" id="ch-gerber" data-tone="dark" aria-labelledby="ch3" style="--bg: #26302A; --fg: #EFE9DE; --ac: #C6A574; --i: 2;">
+      <div class="card__in">
+        <div class="card__text">
+          <span class="label card__no">03 / 06 · School project</span>
+          <h2 class="card__title" id="ch3">Gerber Gear</h2>
+          <p>Packaging for a knife, a hatchet and a paracord spool that bundle into one set.</p>
+          <span class="label">Structural packaging</span>
+          <span class="card__cta">View project <i aria-hidden="true">→</i></span>
+        </div>
+        <div class="card__media" style="view-transition-name: hero-gerber"><img src="GerberGear/GG-Hero.webp" alt="Gerber packaging on a forest floor" loading="lazy" decoding="async"></div>
       </div>
-      <a class="stage__link" href="gerber-gear.html"><span class="sr-only">View the Gerber Gear project</span></a>
+      <a class="stage__link" href="gerber-gear.html"><span class="sr-only">View project: Gerber Gear</span></a>
     </section>
-
-    <section class="chap" id="ch-rexburg" data-tone="dark" aria-labelledby="ch4">
-      <div class="chap__media" style="view-transition-name: hero-rexburg"><img src="RexburgRapids-Hero.webp" alt="A rider coming off a yellow and blue water slide" loading="lazy" decoding="async"></div>
-      <div class="chap__over" aria-hidden="true"><span class="label">04 / 06</span><span class="label">Identity</span></div>
-      <div class="chap__title">
-        <h2 class="display fit" id="ch4" style="--chars:14">Rexburg Rapids</h2>
-        <div class="stage__info">
-            <span class="label">Brand identity · 2026</span>
-            <p>A rebrand for Rexburg’s waterpark, from the logo down to the wristbands.</p>
-            <span class="link-arrow">View project</span>
-          </div>
+    <section class="chap card" id="ch-rexburg" data-tone="dark" aria-labelledby="ch4" style="--bg: #0066CC; --fg: #FFFFFF; --ac: #FFC93C; --i: 3;">
+      <div class="card__in">
+        <div class="card__text">
+          <span class="label card__no">04 / 06 · Class project · real client</span>
+          <h2 class="card__title" id="ch4">Rexburg Rapids</h2>
+          <p>A rebrand for Rexburg’s waterpark, from the logo down to the wristbands.</p>
+          <span class="label">Brand identity</span>
+          <span class="card__cta">View project <i aria-hidden="true">→</i></span>
+        </div>
+        <div class="card__media" style="view-transition-name: hero-rexburg"><img src="RexburgRapids-Hero.webp" alt="A rider coming off a yellow and blue water slide" loading="lazy" decoding="async"></div>
       </div>
-      <a class="stage__link" href="rexburg-rapids.html"><span class="sr-only">View the Rexburg Rapids project</span></a>
+      <a class="stage__link" href="rexburg-rapids.html"><span class="sr-only">View project: Rexburg Rapids</span></a>
     </section>
-
-    <section class="chap" id="ch-aboutface" data-tone="dark" aria-labelledby="ch5">
-      <div class="chap__media" style="view-transition-name: hero-aboutface"><img src="AboutFace/AF-Hero2.webp" alt="AboutFace journal covers on a blue surface" loading="lazy" decoding="async"></div>
-      <div class="chap__over" aria-hidden="true"><span class="label">05 / 06</span><span class="label">Typography</span></div>
-      <div class="chap__title">
-        <h2 class="display fit" id="ch5" style="--chars:9">AboutFace</h2>
-        <div class="stage__info">
-            <span class="label">Editorial typography · 2026</span>
-            <p>Five journal covers. Each one lets me use one more type variable than the last.</p>
-            <span class="link-arrow">View project</span>
-          </div>
+    <section class="chap card" id="ch-aboutface" data-tone="light" aria-labelledby="ch5" style="--bg: #FFFFFF; --fg: #0A0A0A; --ac: #1F4BFF; --i: 4;">
+      <div class="card__in">
+        <div class="card__text">
+          <span class="label card__no">05 / 06 · Typography</span>
+          <h2 class="card__title" id="ch5">AboutFace</h2>
+          <p>Five journal covers. Each one lets me use one more type variable than the last.</p>
+          <span class="label">Editorial typography</span>
+          <span class="card__cta">View project <i aria-hidden="true">→</i></span>
+        </div>
+        <div class="card__media" style="view-transition-name: hero-aboutface"><img src="AboutFace/AF-Hero2.webp" alt="AboutFace journal covers on a blue surface" loading="lazy" decoding="async"></div>
       </div>
-      <a class="stage__link" href="about-face.html"><span class="sr-only">View the AboutFace project</span></a>
+      <a class="stage__link" href="about-face.html"><span class="sr-only">View project: AboutFace</span></a>
     </section>
-
-    <section class="chap" id="ch-motion" data-tone="dark" aria-labelledby="ch6">
-      <div class="chap__media" style="view-transition-name: hero-motion"><img src="MotionReel/Motion-Hero.webp" alt="Glowing kinetic type frame from the motion reel" loading="lazy" decoding="async"></div>
-      <div class="chap__over" aria-hidden="true"><span class="label">06 / 06</span><span class="label">Motion</span></div>
-      <div class="chap__title">
-        <h2 class="display fit" id="ch6" style="--chars:11">Motion Reel</h2>
-        <div class="stage__info">
-            <span class="label">Motion design · 2026</span>
-            <p>Kinetic type and logo animation, made in After Effects.</p>
-            <span class="link-arrow">Watch the reel</span>
-          </div>
+    <section class="chap card" id="ch-motion" data-tone="dark" aria-labelledby="ch6" style="--bg: #0B0F16; --fg: #FFFFFF; --ac: #FFD400; --i: 5;">
+      <div class="card__in">
+        <div class="card__text">
+          <span class="label card__no">06 / 06 · After Effects</span>
+          <h2 class="card__title" id="ch6">Motion Reel</h2>
+          <p>Kinetic type and logo animation, made in After Effects.</p>
+          <span class="label">Motion design</span>
+          <span class="card__cta">Watch the reel <i aria-hidden="true">→</i></span>
+        </div>
+        <div class="card__media" style="view-transition-name: hero-motion"><img src="MotionReel/Motion-Hero.webp" alt="Glowing kinetic type frame from the motion reel" loading="lazy" decoding="async"></div>
       </div>
-      <a class="stage__link" href="motion-reel.html"><span class="sr-only">Watch the motion reel</span></a>
+      <a class="stage__link" href="motion-reel.html"><span class="sr-only">Watch the reel: Motion Reel</span></a>
     </section>
     </div>
 
@@ -286,20 +292,6 @@
           </div>
         </div>
       </div>
-      <figure class="aside__profile reveal">
-        <div class="pf-box">
-          <svg class="pf" viewBox="0 -24 1000 224" preserveAspectRatio="none" role="img" aria-label="Elevation profile of the Mount Bierstadt hike: from about 11,650 feet at Guanella Pass to 14,060 feet at the summit">
-            <g class="pf-grid"><line x1="0" x2="1000" y1="156.8" y2="156.8"/><text x="1000" y="150.8">12,000 ft</text></g><g class="pf-grid"><line x1="0" x2="1000" y1="86.4" y2="86.4"/><text x="1000" y="80.4">13,000 ft</text></g><g class="pf-grid"><line x1="0" x2="1000" y1="16.1" y2="16.1"/><text x="1000" y="10.1">14,000 ft</text></g>
-            <path class="pf-area" d="M0.0 181.1L4.1 181.9L8.2 182.5L12.2 182.9L16.3 183.1L20.4 183.1L24.5 183.3L28.5 183.4L32.6 183.6L36.7 183.8L40.8 184.2L44.8 184.6L48.9 185.1L53.0 185.5L57.1 185.5L61.2 185.7L65.2 186.0L69.3 186.4L73.4 186.7L77.5 186.8L81.5 187.1L85.6 187.4L89.7 187.5L93.8 187.4L97.8 187.6L101.9 187.9L106.0 188.2L110.1 188.4L114.2 188.5L118.2 188.7L122.3 188.9L126.4 189.4L130.5 189.6L134.5 189.9L138.6 190.1L142.7 190.3L146.8 190.4L150.9 190.5L154.9 190.8L159.0 190.9L163.1 191.0L166.8 191.1L170.4 191.2L174.1 191.3L177.8 191.3L181.5 191.5L185.1 191.8L188.8 192.2L192.5 192.5L196.2 192.6L199.8 193.0L203.5 193.2L207.2 193.5L210.9 193.8L214.6 194.3L218.2 194.4L221.9 194.5L225.6 194.9L229.3 195.0L232.9 195.0L236.6 195.1L240.3 195.2L244.0 195.2L247.6 195.2L251.3 195.2L255.0 195.2L258.7 195.2L262.4 195.3L266.0 195.4L269.7 195.6L273.4 195.6L277.1 196.0L280.7 195.7L284.4 195.1L288.1 195.1L291.8 195.0L295.4 195.0L299.1 194.9L302.8 194.8L306.5 194.6L310.2 194.6L314.1 194.4L318.1 194.2L322.0 194.2L326.0 194.0L330.0 193.7L333.9 193.3L337.9 193.1L341.9 192.5L345.8 191.9L349.8 191.5L353.8 191.3L357.7 190.8L361.7 190.2L365.6 189.7L369.6 189.3L373.6 188.7L377.5 188.4L381.5 187.9L385.5 187.7L389.4 187.2L393.4 186.7L397.4 186.3L401.3 185.6L405.3 185.3L409.2 184.8L413.2 184.2L417.2 183.7L421.1 183.5L425.1 183.1L429.1 182.4L433.0 181.8L437.0 181.5L441.0 180.7L444.9 180.1L448.9 179.5L452.9 179.2L456.8 178.6L460.8 177.9L464.7 177.2L468.7 176.8L472.3 175.9L476.0 175.0L479.6 174.5L483.2 173.2L486.8 172.4L490.5 171.7L494.1 170.7L497.7 170.3L501.3 169.3L505.0 168.0L508.6 167.5L512.2 166.3L515.8 165.7L519.5 164.1L523.1 162.9L526.7 162.0L530.3 160.3L534.0 159.4L537.6 157.7L541.2 156.6L544.8 156.1L548.5 155.3L552.1 154.4L555.7 153.4L559.4 151.8L563.0 150.2L566.6 148.1L570.2 146.8L573.9 145.7L577.5 143.9L581.1 142.2L584.7 141.5L588.4 140.4L592.0 139.6L595.6 138.5L599.2 137.2L602.9 136.8L606.5 136.0L610.1 135.0L613.7 134.3L617.2 132.9L620.7 132.5L624.1 131.3L627.6 130.3L631.1 129.8L634.5 128.7L638.0 127.9L641.5 126.7L644.9 125.4L648.4 124.7L651.8 123.6L655.3 122.1L658.8 121.8L662.2 121.0L665.7 120.4L669.2 119.4L672.6 117.8L676.1 117.4L679.6 116.3L683.0 115.1L686.5 114.5L690.0 113.2L693.4 112.7L696.9 111.7L700.4 110.8L703.8 110.0L707.3 109.1L710.7 108.6L714.2 107.2L717.7 106.1L721.1 105.2L724.6 104.4L728.1 103.1L731.5 102.6L735.0 101.7L738.5 100.6L741.9 99.9L745.4 98.5L748.9 98.1L752.3 96.9L755.1 96.5L757.9 95.4L760.7 94.8L763.5 94.0L766.3 93.1L769.1 92.6L771.9 92.1L774.7 90.5L777.5 90.1L780.3 89.7L783.1 88.7L785.9 87.5L788.7 87.0L791.5 85.9L794.4 85.5L797.2 84.7L800.0 83.8L802.8 83.3L805.6 82.3L808.4 81.8L811.2 80.9L814.0 80.0L816.8 79.5L819.6 79.0L822.4 77.5L825.2 76.8L828.0 76.2L830.8 75.2L833.6 74.0L836.4 73.4L839.2 72.4L842.0 72.0L844.8 71.1L847.6 70.1L850.4 69.6L853.2 68.8L856.0 67.5L858.8 67.1L861.6 66.0L864.4 65.7L866.6 65.5L868.8 64.2L871.0 63.7L873.2 63.1L875.5 62.5L877.7 62.1L879.9 61.8L882.1 60.8L884.3 59.3L886.5 58.8L888.7 58.4L890.9 57.8L893.1 57.4L895.4 57.0L897.6 56.3L899.8 55.7L902.0 54.5L904.2 54.0L906.4 53.5L908.6 52.3L910.8 51.6L913.0 50.9L915.3 50.2L917.5 48.4L919.7 47.8L921.9 47.2L924.1 46.5L926.3 45.6L928.5 44.9L930.7 44.1L933.0 42.2L935.2 41.5L937.4 39.9L939.6 39.0L941.8 38.1L944.0 37.2L946.2 36.4L948.4 35.5L950.6 33.4L952.9 32.6L954.1 31.9L955.3 31.9L956.5 31.1L957.7 30.4L958.9 30.4L960.1 29.6L961.3 29.6L962.5 28.9L963.7 28.9L964.9 28.2L966.2 27.4L967.4 27.4L968.6 26.7L969.8 26.7L971.0 24.1L972.2 23.5L973.4 23.5L974.6 22.7L975.8 22.7L977.0 22.0L978.2 21.0L979.4 21.0L980.7 19.9L981.9 19.9L983.1 18.8L984.3 17.9L985.5 17.9L986.7 17.0L987.9 17.0L989.1 16.1L990.3 15.1L991.5 15.1L992.7 13.1L994.0 13.1L995.2 12.4L996.4 12.0L997.6 12.0L998.8 12.2L1000.0 12.2L1000.0 12.0L1000 200L0 200Z"/>
-            <path class="pf-line" pathLength="1" d="M0.0 181.1L4.1 181.9L8.2 182.5L12.2 182.9L16.3 183.1L20.4 183.1L24.5 183.3L28.5 183.4L32.6 183.6L36.7 183.8L40.8 184.2L44.8 184.6L48.9 185.1L53.0 185.5L57.1 185.5L61.2 185.7L65.2 186.0L69.3 186.4L73.4 186.7L77.5 186.8L81.5 187.1L85.6 187.4L89.7 187.5L93.8 187.4L97.8 187.6L101.9 187.9L106.0 188.2L110.1 188.4L114.2 188.5L118.2 188.7L122.3 188.9L126.4 189.4L130.5 189.6L134.5 189.9L138.6 190.1L142.7 190.3L146.8 190.4L150.9 190.5L154.9 190.8L159.0 190.9L163.1 191.0L166.8 191.1L170.4 191.2L174.1 191.3L177.8 191.3L181.5 191.5L185.1 191.8L188.8 192.2L192.5 192.5L196.2 192.6L199.8 193.0L203.5 193.2L207.2 193.5L210.9 193.8L214.6 194.3L218.2 194.4L221.9 194.5L225.6 194.9L229.3 195.0L232.9 195.0L236.6 195.1L240.3 195.2L244.0 195.2L247.6 195.2L251.3 195.2L255.0 195.2L258.7 195.2L262.4 195.3L266.0 195.4L269.7 195.6L273.4 195.6L277.1 196.0L280.7 195.7L284.4 195.1L288.1 195.1L291.8 195.0L295.4 195.0L299.1 194.9L302.8 194.8L306.5 194.6L310.2 194.6L314.1 194.4L318.1 194.2L322.0 194.2L326.0 194.0L330.0 193.7L333.9 193.3L337.9 193.1L341.9 192.5L345.8 191.9L349.8 191.5L353.8 191.3L357.7 190.8L361.7 190.2L365.6 189.7L369.6 189.3L373.6 188.7L377.5 188.4L381.5 187.9L385.5 187.7L389.4 187.2L393.4 186.7L397.4 186.3L401.3 185.6L405.3 185.3L409.2 184.8L413.2 184.2L417.2 183.7L421.1 183.5L425.1 183.1L429.1 182.4L433.0 181.8L437.0 181.5L441.0 180.7L444.9 180.1L448.9 179.5L452.9 179.2L456.8 178.6L460.8 177.9L464.7 177.2L468.7 176.8L472.3 175.9L476.0 175.0L479.6 174.5L483.2 173.2L486.8 172.4L490.5 171.7L494.1 170.7L497.7 170.3L501.3 169.3L505.0 168.0L508.6 167.5L512.2 166.3L515.8 165.7L519.5 164.1L523.1 162.9L526.7 162.0L530.3 160.3L534.0 159.4L537.6 157.7L541.2 156.6L544.8 156.1L548.5 155.3L552.1 154.4L555.7 153.4L559.4 151.8L563.0 150.2L566.6 148.1L570.2 146.8L573.9 145.7L577.5 143.9L581.1 142.2L584.7 141.5L588.4 140.4L592.0 139.6L595.6 138.5L599.2 137.2L602.9 136.8L606.5 136.0L610.1 135.0L613.7 134.3L617.2 132.9L620.7 132.5L624.1 131.3L627.6 130.3L631.1 129.8L634.5 128.7L638.0 127.9L641.5 126.7L644.9 125.4L648.4 124.7L651.8 123.6L655.3 122.1L658.8 121.8L662.2 121.0L665.7 120.4L669.2 119.4L672.6 117.8L676.1 117.4L679.6 116.3L683.0 115.1L686.5 114.5L690.0 113.2L693.4 112.7L696.9 111.7L700.4 110.8L703.8 110.0L707.3 109.1L710.7 108.6L714.2 107.2L717.7 106.1L721.1 105.2L724.6 104.4L728.1 103.1L731.5 102.6L735.0 101.7L738.5 100.6L741.9 99.9L745.4 98.5L748.9 98.1L752.3 96.9L755.1 96.5L757.9 95.4L760.7 94.8L763.5 94.0L766.3 93.1L769.1 92.6L771.9 92.1L774.7 90.5L777.5 90.1L780.3 89.7L783.1 88.7L785.9 87.5L788.7 87.0L791.5 85.9L794.4 85.5L797.2 84.7L800.0 83.8L802.8 83.3L805.6 82.3L808.4 81.8L811.2 80.9L814.0 80.0L816.8 79.5L819.6 79.0L822.4 77.5L825.2 76.8L828.0 76.2L830.8 75.2L833.6 74.0L836.4 73.4L839.2 72.4L842.0 72.0L844.8 71.1L847.6 70.1L850.4 69.6L853.2 68.8L856.0 67.5L858.8 67.1L861.6 66.0L864.4 65.7L866.6 65.5L868.8 64.2L871.0 63.7L873.2 63.1L875.5 62.5L877.7 62.1L879.9 61.8L882.1 60.8L884.3 59.3L886.5 58.8L888.7 58.4L890.9 57.8L893.1 57.4L895.4 57.0L897.6 56.3L899.8 55.7L902.0 54.5L904.2 54.0L906.4 53.5L908.6 52.3L910.8 51.6L913.0 50.9L915.3 50.2L917.5 48.4L919.7 47.8L921.9 47.2L924.1 46.5L926.3 45.6L928.5 44.9L930.7 44.1L933.0 42.2L935.2 41.5L937.4 39.9L939.6 39.0L941.8 38.1L944.0 37.2L946.2 36.4L948.4 35.5L950.6 33.4L952.9 32.6L954.1 31.9L955.3 31.9L956.5 31.1L957.7 30.4L958.9 30.4L960.1 29.6L961.3 29.6L962.5 28.9L963.7 28.9L964.9 28.2L966.2 27.4L967.4 27.4L968.6 26.7L969.8 26.7L971.0 24.1L972.2 23.5L973.4 23.5L974.6 22.7L975.8 22.7L977.0 22.0L978.2 21.0L979.4 21.0L980.7 19.9L981.9 19.9L983.1 18.8L984.3 17.9L985.5 17.9L986.7 17.0L987.9 17.0L989.1 16.1L990.3 15.1L991.5 15.1L992.7 13.1L994.0 13.1L995.2 12.4L996.4 12.0L997.6 12.0L998.8 12.2L1000.0 12.2L1000.0 12.0"/>
-          </svg>
-          <div class="pf-pins" aria-hidden="true">
-            <span class="pf-pin pf-pin--start" style="left: 0; top: 91.6%;"><b>Guanella Pass</b>≈ 11,650 ft</span>
-            <span class="pf-pin pf-pin--top" style="left: 100.0%; top: 16.1%;"><b>Mt. Bierstadt</b>14,060 ft</span>
-          </div>
-        </div>
-        <figcaption class="wrap"><span class="label">My first fourteener</span><span>Guanella Pass to the top, about 2,400 ft of climbing. Same elevation data as the lines at the top of the page.</span></figcaption>
-      </figure>
     </section>
 
     <!-- 05 CONTACT --------------------------------------------------------->

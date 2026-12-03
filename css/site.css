@@ -227,7 +227,7 @@ h1, h2, h3, .h2, .h3, .lede { text-wrap: balance; }
   /* The wipe is on the child, not the observed wrapper: a fully clipped element can
      read as invisible to IntersectionObserver and to lazy-loading in Chrome. */
   .js .reveal-img { overflow: hidden; }
-  .js .reveal-img > * { clip-path: inset(0 0 100% 0); transform: scale(1.06); transition: clip-path 1300ms var(--ease), transform 1600ms var(--ease); transition-delay: var(--d, 0ms); }
+  .js .reveal-img > * { clip-path: inset(0 0 100% 0); transform: scale(1.06); transition: clip-path 850ms var(--ease), transform 1100ms var(--ease); transition-delay: var(--d, 0ms); }
   .js .reveal-img[data-from="left"] > * { clip-path: inset(0 100% 0 0); }
   .js .reveal-img[data-from="center"] > * { clip-path: inset(18% 18% 18% 18%); }
   .js .reveal-img.is-in > * { clip-path: inset(0 0 0 0); transform: none; }
@@ -518,3 +518,16 @@ html.hide-interim .slot__interim { display: none; }
 .case-intro--split .ci__n { display: none; }
 .case-intro--split .ci .label { margin: 0; font-size: clamp(16px, 1.2vw, 19px); }
 @media (max-width: 860px) { .case-intro--split .wrap { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------------- brief
+   The opening of a project page, modelled on WANDRD: one big line, a short
+   note, a few real numbers, and a numbered "What I did" list beside it. */
+.brief__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 110px); align-items: start; }
+.brief__lede { margin: 0; font-family: var(--f-guest); font-size: clamp(24px, 2.5vw, 42px); line-height: 1.16; max-width: 24ch; font-weight: 500; }
+.brief__note { margin-top: clamp(32px, 4.5vw, 64px); max-width: 52ch; }
+.brief__note p { margin: 12px 0 0; color: var(--ink-soft); }
+.brief__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(32px, 4.5vw, 60px); border-top: 1px solid var(--rule); padding-top: 22px; }
+.brief__stats b { display: block; font-family: var(--f-num); font-weight: 700; font-size: clamp(42px, 4.6vw, 78px); line-height: .9; color: var(--accent); }
+.brief__stats span { display: block; margin-top: 8px; font-size: 15px; color: var(--ink-soft); max-width: 18ch; }
+.brief__foot { margin: 24px 0 0; font-size: 15px; color: var(--ink-soft); max-width: 52ch; }
+@media (max-width: 900px) { .brief__grid { grid-template-columns: 1fr; } }

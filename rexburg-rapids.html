@@ -91,13 +91,22 @@
       </div>
     </section>
 
-    <section class="section" data-tone="light" aria-label="Overview">
-      <div class="wrap rr-intro">
-        <!-- DRAFT COPY: rewrite in your voice. -->
-        <div><p class="lede reveal">A rebrand for Rexburg’s summer waterpark. The new identity is loud, blue and yellow, and it has to work on everything from a billboard to a wristband.</p>
-        <p class="reveal muted" style="--d: 80ms; margin: 22px 0 0; max-width: 44ch;">A class project with a real client: I worked directly with them, and they gave feedback along the way.</p></div>
-        <figure class="reveal-img" data-from="left" style="--d: 120ms; margin: 0;"><img src="RexburgRapids-Swatch.webp" alt="Moodboard for the Rexburg Rapids identity" loading="lazy" data-lightbox><figcaption class="cap">Moodboard · the feeling I was going for</figcaption></figure>
+    <section class="section brief" data-tone="light" aria-label="Overview">
+      <div class="wrap brief__grid">
+        <div>
+          <p class="lede brief__lede reveal">A rebrand for Rexburg Rapids, the town’s summer waterpark. Loud, blue and yellow, and it had to work on everything from a billboard to a wristband.</p>
+          <div class="brief__note reveal" style="--d: 120ms"><span class="label label--accent">The setup</span><p>A class project with a real client. I worked with them directly, and they gave feedback along the way.</p></div>
+          <div class="brief__stats reveal" style="--d: 180ms"><div><b>3</b><span>core colours</span></div><div><b>2</b><span>typefaces</span></div><div><b>12</b><span>pieces around the park</span></div></div>
+        </div>
+        <div class="reveal" style="--d: 200ms">
+          <span class="label">What I did</span>
+          <ol class="role-list" style="margin-top: 16px;"><li>Designed the logo and the R mark</li><li>Built the colour and type system</li><li>Put it all into a guidelines book, the Rapids Rulebook</li><li>Applied it to signs, passes, wristbands, merch, billboards and social</li></ol>
+        </div>
       </div>
+    </section>
+
+    <section class="section--tight" data-tone="light" aria-label="Moodboard" style="padding-top: 0;">
+      <div class="wrap"><figure class="reveal-img" style="margin: 0;"><img src="RexburgRapids-Swatch.webp" alt="Moodboard for the Rexburg Rapids identity" loading="lazy" data-lightbox><figcaption class="cap">Moodboard · the feeling I was going for before drawing anything</figcaption></figure></div>
     </section>
 
     <section class="rr-mark rr-blue" data-tone="dark" aria-labelledby="mark-title">
@@ -110,24 +119,6 @@
         <span class="label label--accent">The Rapids Rulebook</span>
         <h2 class="rr-h" style="font-size: clamp(40px, 5.4vw, 96px); margin: 12px 0 clamp(32px, 4vw, 56px);">The guidelines</h2>
         <div class="reveal-img"><img src="RexburgRapids-Guide.webp" alt="Pages from the Rapids Rulebook brand guidelines" loading="lazy" data-lightbox></div>
-      </div>
-    </section>
-
-    <section aria-label="Colour palette" data-tone="dark">
-      <div class="rr-palette">
-        <div class="rr-swatch" style="background: var(--blue); color: #fff;"><div><span class="label" style="color: rgba(255,255,255,.75)">Primary</span><h3>Deep Blue</h3><p style="margin: 8px 0 0; opacity: .8;">Wayfinding and signage base</p></div><dl><dt>HEX</dt><dd>#0066CC</dd><dt>PMS</dt><dd>285 C</dd><dt>RGB</dt><dd>0 · 102 · 204</dd><dt>CMYK</dt><dd>100 · 50 · 0 · 0</dd></dl></div>
-        <div class="rr-swatch" style="background: var(--sky); color: var(--ink);"><div><span class="label">Secondary</span><h3>Light Blue</h3><p style="margin: 8px 0 0; opacity: .8;">Highlights and water rails</p></div><dl><dt>HEX</dt><dd>#2DD4FF</dd><dt>PMS</dt><dd>298 C</dd><dt>RGB</dt><dd>45 · 212 · 255</dd><dt>CMYK</dt><dd>60 · 0 · 0 · 0</dd></dl></div>
-        <div class="rr-swatch" style="background: var(--sun); color: var(--ink);"><div><span class="label">Contrast</span><h3>Sun Yellow</h3><p style="margin: 8px 0 0; opacity: .8;">Passes, wristbands, callouts</p></div><dl><dt>HEX</dt><dd>#FFC93C</dd><dt>PMS</dt><dd>123 C</dd><dt>RGB</dt><dd>255 · 201 · 60</dd><dt>CMYK</dt><dd>0 · 21 · 89 · 0</dd></dl></div>
-      </div>
-    </section>
-
-    <section class="section" data-tone="light" aria-labelledby="type-title">
-      <div class="wrap">
-        <h2 class="label label--accent" id="type-title">Typography</h2>
-        <div class="rr-type" style="margin-top: 28px;">
-          <div class="reveal"><span class="label">Display &amp; headlines</span><div class="rr-type__big" style="font-family: 'Plus Jakarta Sans'; font-weight: 800;">Aa Gg</div><h3 class="h3" style="font-family: 'Plus Jakarta Sans'">Plus Jakarta Sans</h3><p>A warm geometric grotesk for park entrances, displays and banners.</p></div>
-          <div class="reveal" style="--d: 120ms"><span class="label">Wayfinding, rules &amp; tickets</span><div class="rr-type__big" style="font-family: 'Rubik'; font-weight: 500;">Aa Rr</div><h3 class="h3" style="font-family: 'Rubik'">Rubik</h3><p>Slightly rounded and easy to read from a distance, on printed tickets and safety signs.</p></div>
-        </div>
       </div>
     </section>
 
@@ -150,6 +141,25 @@
         </div>
       </div>
     </section>
+
+    <section aria-label="Colour palette" data-tone="dark">
+      <div class="rr-palette">
+        <div class="rr-swatch" style="background: var(--blue); color: #fff;"><div><span class="label" style="color: rgba(255,255,255,.75)">Primary</span><h3>Deep Blue</h3><p style="margin: 8px 0 0; opacity: .8;">Wayfinding and signage base</p></div><dl><dt>HEX</dt><dd>#0066CC</dd><dt>PMS</dt><dd>285 C</dd><dt>RGB</dt><dd>0 · 102 · 204</dd><dt>CMYK</dt><dd>100 · 50 · 0 · 0</dd></dl></div>
+        <div class="rr-swatch" style="background: var(--sky); color: var(--ink);"><div><span class="label">Secondary</span><h3>Light Blue</h3><p style="margin: 8px 0 0; opacity: .8;">Highlights and water rails</p></div><dl><dt>HEX</dt><dd>#2DD4FF</dd><dt>PMS</dt><dd>298 C</dd><dt>RGB</dt><dd>45 · 212 · 255</dd><dt>CMYK</dt><dd>60 · 0 · 0 · 0</dd></dl></div>
+        <div class="rr-swatch" style="background: var(--sun); color: var(--ink);"><div><span class="label">Contrast</span><h3>Sun Yellow</h3><p style="margin: 8px 0 0; opacity: .8;">Passes, wristbands, callouts</p></div><dl><dt>HEX</dt><dd>#FFC93C</dd><dt>PMS</dt><dd>123 C</dd><dt>RGB</dt><dd>255 · 201 · 60</dd><dt>CMYK</dt><dd>0 · 21 · 89 · 0</dd></dl></div>
+      </div>
+    </section>
+
+    <section class="section" data-tone="light" aria-labelledby="type-title">
+      <div class="wrap">
+        <h2 class="label label--accent" id="type-title">Typography</h2>
+        <div class="rr-type" style="margin-top: 28px;">
+          <div class="reveal"><span class="label">Display &amp; headlines</span><div class="rr-type__big" style="font-family: 'Plus Jakarta Sans'; font-weight: 800;">Aa Gg</div><h3 class="h3" style="font-family: 'Plus Jakarta Sans'">Plus Jakarta Sans</h3><p>A warm geometric grotesk for park entrances, displays and banners.</p></div>
+          <div class="reveal" style="--d: 120ms"><span class="label">Wayfinding, rules &amp; tickets</span><div class="rr-type__big" style="font-family: 'Rubik'; font-weight: 500;">Aa Rr</div><h3 class="h3" style="font-family: 'Rubik'">Rubik</h3><p>Slightly rounded and easy to read from a distance, on printed tickets and safety signs.</p></div>
+        </div>
+      </div>
+    </section>
+
 
     <a class="next" href="about-face.html" data-tone="dark">
       <div class="next__media"><img src="AboutFace/AF-Hero2.webp" alt="" loading="lazy"></div>

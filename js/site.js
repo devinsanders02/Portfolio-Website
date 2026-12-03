@@ -158,9 +158,10 @@
   // Where a section sits in the page when nothing is stuck (sticky rects stop moving once stuck)
   function flowTop(el) {
     if (!el.classList.contains('chap')) return el.getBoundingClientRect().top + scrollY;
-    const box = el.parentElement.getBoundingClientRect().top + scrollY;
-    let y = box; for (const c of el.parentElement.children) { if (c === el) break; y += c.offsetHeight; }
-    return y;
+    const par = el.parentElement, cs = getComputedStyle(par);
+    let y = par.getBoundingClientRect().top + scrollY + parseFloat(cs.paddingTop);
+    for (const c of par.children) { if (c === el) break; const m = getComputedStyle(c); y += c.offsetHeight + parseFloat(m.marginTop) + parseFloat(m.marginBottom); }
+    return y - (el.classList.contains('card') ? el.offsetHeight * 0 : 0);
   }
   function chapProgress() {
     if (reduce || !chaps.length) return;
